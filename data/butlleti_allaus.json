@@ -1,11 +1,11 @@
 {
-  "timestamp_scraping": "2026-11-29T22:01:35.515702",
+  "timestamp_scraping": "2026-12-01T05:32:45.846300",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "16/07/2026 13:56",
-    "valid_fins": "01/12/2026",
+    "data_elaboracio": "30/11/2026 14:56",
+    "valid_fins": "04/12/2026",
     "pdf_url": "https://www.meteo.adhttps://www.meteo.ad/uploads/neu/estatNeu1675.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_16072026135622.jpg"
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_30112026145639.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -42,13 +42,13 @@
   "gruixos_mantell": {
     "nord": {
       "N": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
-        "gruix_2500m": "0 cm"
+        "gruix_2500m": "5 cm"
       },
       "S": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2800 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -56,13 +56,13 @@
     },
     "centre": {
       "N": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
       },
       "S": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2800 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -70,13 +70,13 @@
     },
     "sud": {
       "N": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
       },
       "S": {
-        "altitud_mantell": "2900 m",
+        "altitud_mantell": "2800 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -84,7 +84,12 @@
     }
   },
   "neu_nova": {},
-  "espais_protegits": {},
+  "espais_protegits": {
+    "Sorteny": {
+      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_30112026145639.jpg"
+    }
+  },
   "estabilitat_text": "La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
   "qualitat_neu_text": ""
 }

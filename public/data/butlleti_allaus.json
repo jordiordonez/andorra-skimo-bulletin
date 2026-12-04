@@ -1,11 +1,11 @@
 {
-  "timestamp_scraping": "2026-12-03T17:02:05.935613",
+  "timestamp_scraping": "2026-12-04T22:20:41.846056",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "30/11/2026 14:56",
-    "valid_fins": "04/12/2026",
+    "data_elaboracio": "04/12/2026 13:36",
+    "valid_fins": "09/12/2026",
     "pdf_url": "https://www.meteo.adhttps://www.meteo.ad/uploads/neu/estatNeu1675.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_30112026145639.jpg"
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_04122026133656.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -86,8 +86,8 @@
   "neu_nova": {},
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_30112026145639.jpg"
+      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que la nit de dissabte a diumenge es preveu una mica de neu, no serà suficient per començar a parlar d´estratificació del mantell.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_04122026133656.jpg"
     }
   },
   "estabilitat_text": "La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",

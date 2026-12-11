@@ -1,10 +1,11 @@
 {
-  "timestamp_scraping": "2026-12-11T07:27:47.446252",
+  "timestamp_scraping": "2026-12-11T09:36:02.334288+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
     "data_elaboracio": "10/12/2026 16:32",
     "valid_fins": "12/12/2026",
-    "pdf_url": "https://www.meteo.adhttps://www.meteo.ad/uploads/neu/estatNeu1677.pdf",
+    "propera_actualitzacio": "12/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1677.pdf",
     "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_10122026163210.jpg"
   },
   "zones": {
@@ -15,7 +16,7 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": 0,
+      "nivell_perill": null,
       "tendencia": "igual"
     },
     "zona_centre": {
@@ -25,7 +26,7 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": 0,
+      "nivell_perill": null,
       "tendencia": "igual"
     },
     "zona_sud": {
@@ -35,7 +36,7 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": 0,
+      "nivell_perill": null,
       "tendencia": "igual"
     }
   },
@@ -91,5 +92,20 @@
     }
   },
   "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Sobretot al nord cauran localment fins a 10 cm de neu per sobre dels 2500 m aproximadament. El vent serà, prop dels cims, de moderat a fort. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
-  "qualitat_neu_text": ""
+  "qualitat_neu_text": "/ col-sm-5 row",
+  "validation": {
+    "status": "partial",
+    "warnings": [
+      "Nivell de perill no disponible: nord",
+      "Nivell de perill no disponible: centre",
+      "Nivell de perill no disponible: sud"
+    ]
+  },
+  "snow_quality": {
+    "source_hash": "f95c5a637b60839c488253613d17b1cbb91d19922d73ee5e34a87caeb56397dc",
+    "source_date": "10/12/2026 16:32",
+    "model": "gpt-4.1-mini",
+    "prompt_version": "1",
+    "status": "insufficient_text"
+  }
 }

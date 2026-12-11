@@ -1,0 +1,964 @@
+{
+  "schema_version": 1,
+  "bulletin": {
+    "timestamp_scraping": "2026-12-11T09:36:02.334288+00:00",
+    "url": "https://www.meteo.ad/estatneu",
+    "metadata": {
+      "data_elaboracio": "10/12/2026 16:32",
+      "valid_fins": "12/12/2026",
+      "propera_actualitzacio": "12/12/2026 16:00",
+      "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1677.pdf",
+      "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_10122026163210.jpg"
+    },
+    "zones": {
+      "zona_nord": {
+        "problemes": [],
+        "orientacions": [
+          "NONE"
+        ],
+        "mides_allaus": [],
+        "tipus_sobrecarga": [],
+        "nivell_perill": null,
+        "tendencia": "igual"
+      },
+      "zona_centre": {
+        "problemes": [],
+        "orientacions": [
+          "NONE"
+        ],
+        "mides_allaus": [],
+        "tipus_sobrecarga": [],
+        "nivell_perill": null,
+        "tendencia": "igual"
+      },
+      "zona_sud": {
+        "problemes": [],
+        "orientacions": [
+          "NONE"
+        ],
+        "mides_allaus": [],
+        "tipus_sobrecarga": [],
+        "nivell_perill": null,
+        "tendencia": "igual"
+      }
+    },
+    "gruixos_mantell": {
+      "nord": {
+        "N": {
+          "altitud_mantell": "2000 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "5 cm"
+        },
+        "S": {
+          "altitud_mantell": "2800 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "0 cm"
+        }
+      },
+      "centre": {
+        "N": {
+          "altitud_mantell": "2000 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "0 cm"
+        },
+        "S": {
+          "altitud_mantell": "2800 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "0 cm"
+        }
+      },
+      "sud": {
+        "N": {
+          "altitud_mantell": "2000 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "0 cm"
+        },
+        "S": {
+          "altitud_mantell": "2800 m",
+          "gruix_1500m": "0 cm",
+          "gruix_2000m": "0 cm",
+          "gruix_2500m": "0 cm"
+        }
+      }
+    },
+    "neu_nova": {},
+    "espais_protegits": {
+      "Sorteny": {
+        "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que divendres es preveu una mica de neu, no serà suficient per començar a parlar d´estratificació del mantell.",
+        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_10122026163210.jpg"
+      }
+    },
+    "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Sobretot al nord cauran localment fins a 10 cm de neu per sobre dels 2500 m aproximadament. El vent serà, prop dels cims, de moderat a fort. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
+    "qualitat_neu_text": "/ col-sm-5 row",
+    "validation": {
+      "status": "partial",
+      "warnings": [
+        "Nivell de perill no disponible: nord",
+        "Nivell de perill no disponible: centre",
+        "Nivell de perill no disponible: sud"
+      ]
+    },
+    "snow_quality": {
+      "source_hash": "f95c5a637b60839c488253613d17b1cbb91d19922d73ee5e34a87caeb56397dc",
+      "source_date": "10/12/2026 16:32",
+      "model": "gpt-4.1-mini",
+      "prompt_version": "1",
+      "status": "insufficient_text"
+    }
+  },
+  "ratings": [
+    {
+      "route_index_global": 0,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 1,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 2,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 3,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 4,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 5,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 6,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 7,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 8,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 9,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 10,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 11,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 12,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 13,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 14,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 15,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 16,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 17,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 18,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 19,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 20,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 21,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 22,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 23,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 24,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 25,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 26,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 27,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 28,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 29,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 30,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 31,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 32,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 33,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 34,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 35,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 36,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 37,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 38,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 39,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 40,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 41,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 42,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 43,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 44,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 45,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 46,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 47,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 48,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 49,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 50,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 51,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 52,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 53,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 54,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 55,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 56,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 57,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 58,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 59,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 60,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 61,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 62,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 63,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 64,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 65,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 66,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 67,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 68,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 69,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 70,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 71,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 72,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 73,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 74,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 75,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 76,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 77,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 78,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 79,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 80,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 81,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 82,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 83,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 84,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 85,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 86,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 87,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 88,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 89,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 90,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 91,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 92,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 93,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 94,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 95,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 96,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 97,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 98,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 99,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 100,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 101,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 102,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 103,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 104,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 105,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 106,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 107,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 108,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 109,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 110,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 111,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 112,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 113,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 114,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 115,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 116,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 117,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 118,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 119,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    },
+    {
+      "route_index_global": 120,
+      "rating_neu": 0,
+      "rating_perill": null,
+      "rating_vent": null,
+      "rating_final": null
+    }
+  ],
+  "source_date": "10/12/2026"
+}

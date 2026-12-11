@@ -179,6 +179,10 @@ route_index_global,rating_neu,rating_perill,rating_vent,rating_final
 
 The dialog reads the same public, anonymous GET endpoints used by visor.allaus.ad. It matches route names and valleys, disambiguates variants with route metrics, and asks the visitor to choose when identity is ambiguous. No arbitrary first-match fallback is used. The truncated Banyell/Sorteny legacy name has a documented exact alias. Differences in published distance are shown explicitly.
 
+**Waypoints**: every waypoint is a numbered pin on the map and carries the same number in the “Punts del recorregut” list. Opening a list entry highlights its pin and opens its popup; “Mostra’l al mapa” scrolls back to the map; clicking a pin opens its entry in the list.
+
+**Methodology**: the “Amb criteri” section documents the full calculation again: terrain–danger matrix (ATES × bulletin level, after Avalanche Canada's Avaluator), snow index thresholds, the conservative orientation rule and the −0.5 adjustment. The matrix is computed in `Legend.jsx` with the same formula as `scripts/generate_butlleti_csv.py`.
+
 **GPX download**: the dialog offers “Descarrega el GPX”. The file is built in the browser (`src/utils/gpx.js`) from the AR+I geometry already loaded for the map: one track per trail (main ascent first, then descents and variants) with elevation, plus the route waypoints. It carries AR+I attribution and no avalanche information. Nothing is stored or uploaded.
 
 Leaflet 1.9.4 is loaded on demand from jsDelivr with integrity checks. The map displays AR+I route geometry and waypoints on OpenStreetMap; it does **not** reproduce official avalanche or ATES layers. Attribution remains visible. External API/CDN failures leave a readable fallback and a link to the official Visor.
@@ -208,6 +212,9 @@ This application uses data from:
 - **Andorra Recerca + Innovació (ARI)** via visor.allaus.ad - ATES route classifications and terrain complexity ratings
 - Original ATES cartographic development by Centre d'Estudis de la Neu i la Muntanya d'Andorra (CENMA) and OBSA Observatori de la Sostenibilitat d'Andorra
 - Route catalog includes difficulty ratings, altitude profiles, and orientation data
+
+**Base Map:**
+- **OpenStreetMap** - Route dialog background map, © OpenStreetMap contributors, data under the Open Database License. See https://www.openstreetmap.org/copyright
 
 **Weather Data:**
 - **Open-Meteo.com** - Free European weather service providing real-time meteorological data

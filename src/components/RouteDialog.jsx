@@ -6,6 +6,7 @@ import {
 } from "../utils/visorRoutes";
 import { downloadGpx } from "../utils/gpx";
 import Icon from "./Icon";
+import { hasPosition, waypointLabel } from "../utils/waypoints";
 import RouteMap from "./RouteMap";
 
 export default function RouteDialog({ route, onClose }) {
@@ -15,6 +16,7 @@ export default function RouteDialog({ route, onClose }) {
   const [copied, setCopied] = useState(false);
   const [shareError, setShareError] = useState(false);
   const [gpxError, setGpxError] = useState(false);
+  const [activePoint, setActivePoint] = useState(null);
   useEffect(() => {
     const element = dialog.current;
     const previousOverflow = document.body.style.overflow;
@@ -116,6 +118,7 @@ export default function RouteDialog({ route, onClose }) {
                 key={item.code}
                 onClick={() => {
                   setState({ loading: true });
+                  setActivePoint(null);
                   setChosen(item.code);
                 }}
               >
@@ -133,7 +136,11 @@ export default function RouteDialog({ route, onClose }) {
         )}
         {detail && (
           <>
-            <RouteMap detail={detail} />
+            <RouteMap
+              detail={detail}
+              active={activePoint}
+              onSelectPoint={(id) => setActivePoint({ id, scroll: false })}
+            />
             <div className="dialog-facts">
               <span>
                 <Icon name="route" size={18} />{" "}
@@ -159,7 +166,15 @@ export default function RouteDialog({ route, onClose }) {
               </p>
             )}
             <p className="map-scope">
-              Traçat orientatiu d’AR+I sobre un mapa de referència. Aquesta
+              Traçat orientatiu d’AR+I sobre un mapa de{" "}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noreferrer"
+              >
+                © col·laboradors d’OpenStreetMap
+              </a>
+              . Aquesta
               vista no inclou les capes de perill ni la cartografia ATES del
               Visor oficial.
             </p>
@@ -190,23 +205,61 @@ export default function RouteDialog({ route, onClose }) {
               detail.waypoints.length > 0 && (
                 <div className="waypoint-list">
                   <h3>Punts del recorregut</h3>
-                  {detail.waypoints.map((point, index) => (
-                    <details key={point.id}>
-                      <summary>
-                        <span>
-                          {index + 1}.{" "}
-                          {point.name ||
-                            (point.kind === "ALERT"
-                              ? "Punt d’atenció"
-                              : "Punt de decisió")}
-                        </span>
-                        <Icon name="chevron" size={16} />
-                      </summary>
-                      <p>
-                        {point.description || "Consulta la posició al mapa."}
-                      </p>
-                    </details>
-                  ))}
+                  <p className="waypoint-hint">
+                    Cada número és el mateix que veus marcat sobre el mapa. Obre
+                    un punt per ressaltar-lo, o toca un número del mapa per
+                    obrir-ne la descripció aquí.
+                  </p>
+                  {detail.waypoints.map((point, index) => {
+                    const located = hasPosition(point);
+                    const open = activePoint?.id === point.id;
+                    return (
+                      <details
+                        key={point.id}
+                        open={open}
+                        className={open ? "is-active" : undefined}
+                      >
+                        <summary
+                          onClick={(event) => {
+                            event.preventDefault();
+                            setActivePoint(
+                              open ? null : { id: point.id, scroll: false },
+                            );
+                          }}
+                        >
+                          <span>
+                            <span
+                              className={`pin-key${point.kind === "ALERT" ? " alert" : ""}${located ? "" : " unlocated"}`}
+                            >
+                              {index + 1}
+                            </span>
+                            {waypointLabel(point)}
+                          </span>
+                          <Icon name="chevron" size={16} />
+                        </summary>
+                        <p>
+                          {point.description ||
+                            (located
+                              ? "Consulta la posició al mapa."
+                              : "Sense descripció.")}
+                        </p>
+                        {located ? (
+                          <button
+                            className="waypoint-locate"
+                            onClick={() =>
+                              setActivePoint({ id: point.id, scroll: true })
+                            }
+                          >
+                            <Icon name="location" size={15} /> Mostra’l al mapa
+                          </button>
+                        ) : (
+                          <p className="waypoint-missing">
+                            AR+I no publica la posició d’aquest punt.
+                          </p>
+                        )}
+                      </details>
+                    );
+                  })}
                 </div>
               )
             )}

@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from "react";
 import { loadLeaflet } from "../utils/leafletLoader";
+import { hasPosition, waypointLabel } from "../utils/waypoints";
 
-export default function RouteMap({ detail }) {
+
+// `active` is { id, scroll }: the waypoint chosen in the list (or on the map).
+export default function RouteMap({ detail, active, onSelectPoint }) {
   const container = useRef(null);
+  const mapRef = useRef(null);
+  const markers = useRef(new Map());
+  const selectPoint = useRef(onSelectPoint);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    selectPoint.current = onSelectPoint;
+  }, [onSelectPoint]);
   const [error, setError] = useState("");
   useEffect(() => {
-    let active = true,
+    let alive = true,
       map,
       observer;
     loadLeaflet()
       .then((L) => {
-        if (!active) return;
+        if (!alive) return;
         const reduced = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
@@ -23,10 +33,10 @@ export default function RouteMap({ detail }) {
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 18,
           attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Traçat: <a href="https://visor.allaus.ad">AR+I</a>',
+            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">col·laboradors d’OpenStreetMap</a> · Traçat: <a href="https://visor.allaus.ad">AR+I</a>',
         })
           .on("tileerror", () => {
-            if (active)
+            if (alive)
               setError(
                 "El mapa de fons no es pot carregar. El traçat continua disponible.",
               );
@@ -48,27 +58,36 @@ export default function RouteMap({ detail }) {
             dashArray: feature.properties.main ? undefined : "7 6",
           }),
         }).addTo(map);
+        // Same numbers as the "Punts del recorregut" list under the map.
         for (const [index, point] of (detail.waypoints || []).entries()) {
-          const xy = point.geometry?.coordinates;
-          if (
-            point.geometry?.type !== "Point" ||
-            !xy ||
-            !Number.isFinite(xy[0]) ||
-            !Number.isFinite(xy[1])
-          )
-            continue;
+          if (!hasPosition(point)) continue;
+          const xy = point.geometry.coordinates;
+          const title = `${index + 1}. ${waypointLabel(point)}`;
           const label = document.createElement("span");
-          label.textContent = `${index + 1}. ${point.name || (point.kind === "ALERT" ? "Punt d’atenció" : "Punt de decisió")}${point.description ? ` — ${point.description}` : ""}`;
-          L.circleMarker([xy[1], xy[0]], {
-            radius: 7,
-            color: "#fff",
-            weight: 2,
-            fillColor: point.kind === "ALERT" ? "#b44e38" : "#183e38",
-            fillOpacity: 1,
+          const strong = document.createElement("strong");
+          strong.textContent = title;
+          label.append(strong);
+          if (point.description)
+            label.append(document.createElement("br"), point.description);
+          const marker = L.marker([xy[1], xy[0]], {
+            icon: L.divIcon({
+              className: `waypoint-pin${point.kind === "ALERT" ? " alert" : ""}`,
+              html: String(index + 1),
+              iconSize: [28, 28],
+              iconAnchor: [14, 14],
+              popupAnchor: [0, -12],
+            }),
+            title,
+            alt: title,
+            riseOnHover: true,
           })
             .bindPopup(label)
+            .on("click", () => selectPoint.current?.(point.id))
             .addTo(map);
+          markers.current.set(point.id, marker);
         }
+        mapRef.current = map;
+        setReady(true);
         map.fitBounds(line.getBounds(), {
           padding: [28, 28],
           maxZoom: 15,
@@ -80,17 +99,43 @@ export default function RouteMap({ detail }) {
       })
       .catch((error) => {
         console.error("Route map could not initialize", error);
-        if (active)
+        if (alive)
           setError(
             "No s’ha pogut carregar el mapa. La descripció de la ruta continua disponible.",
           );
       });
+    const pins = markers.current;
     return () => {
-      active = false;
+      alive = false;
       observer?.disconnect();
+      pins.clear();
+      mapRef.current = null;
+      setReady(false);
       map?.remove();
     };
   }, [detail]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    for (const [id, marker] of markers.current)
+      marker.getElement()?.classList.toggle("is-active", id === active?.id);
+    const marker = markers.current.get(active?.id);
+    if (!marker) {
+      map.closePopup();
+      return;
+    }
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    map.panTo(marker.getLatLng(), { animate: !reduced });
+    marker.openPopup();
+    if (active.scroll)
+      container.current?.scrollIntoView({
+        block: "center",
+        behavior: reduced ? "auto" : "smooth",
+      });
+  }, [active, ready]);
+  const points = detail.waypoints || [];
   return (
     <div className="route-map-wrap">
       <div
@@ -107,6 +152,16 @@ export default function RouteMap({ detail }) {
         <span className="line-key" /> Traçat de pujada{" "}
         <span className="line-key descent" /> Baixada{" "}
         <span className="line-key alternate" /> Variant
+        {points.some((point) => hasPosition(point) && point.kind !== "ALERT") && (
+          <>
+            <span className="pin-key">1</span> Punt de decisió
+          </>
+        )}
+        {points.some((point) => hasPosition(point) && point.kind === "ALERT") && (
+          <>
+            <span className="pin-key alert">1</span> Punt d’atenció
+          </>
+        )}
       </p>
     </div>
   );

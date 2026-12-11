@@ -1236,6 +1236,116 @@ details[open] > summary > svg {
   margin-bottom: 16px;
   padding-right: 24px;
 }
+.method-accordions details > p strong,
+.method-scale strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.method-accordions .method-formula {
+  background: #eef2e6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.method-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+.method-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.method-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.method-table th,
+.method-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-weight: 500;
+}
+.method-table thead th {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.method-table th[scope="row"],
+.method-table thead th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.method-level {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.method-level.level-5,
+.method-level.level-4 {
+  background: #cfe58a;
+}
+.method-level.level-3 {
+  background: #e6eda6;
+}
+.method-level.level-2 {
+  background: #f6df94;
+}
+.method-level.level-1 {
+  background: #f2bf93;
+}
+.method-level.level-0 {
+  background: #e7a393;
+}
+.method-scale {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.method-scale li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.method-figure {
+  margin: 0 0 18px;
+}
+.method-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.method-figure figcaption {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.map-scope a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .method-accordions a {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -2155,6 +2265,96 @@ details[open] > summary > svg {
 .line-key.alternate {
   border-top-style: dashed;
   margin-left: 8px;
+}
+.pin-key,
+.waypoint-pin {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  font:
+    600 12px/1 "DM Sans",
+    sans-serif;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(24 62 56 / 45%);
+}
+.pin-key {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  font-size: 11px;
+}
+.map-legend .pin-key {
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+  margin-left: 8px;
+}
+.pin-key.alert,
+.waypoint-pin.alert {
+  background: #b44e38;
+}
+.pin-key.unlocated {
+  background: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--muted);
+  box-shadow: none;
+}
+/* Leaflet's own stylesheet loads later and sets display: block on markers. */
+.route-map .waypoint-pin {
+  display: grid;
+}
+.waypoint-pin.is-active {
+  outline: 3px solid var(--lime);
+  outline-offset: 1px;
+  z-index: 1000 !important;
+  font-size: 13px;
+}
+.route-map .leaflet-popup-content strong {
+  font-weight: 600;
+}
+.waypoint-hint {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.waypoint-list summary > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.waypoint-list details.is-active {
+  background: #f1f5ea;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  border-radius: 8px;
+}
+.waypoint-locate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px;
+  margin-bottom: 18px;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 500;
+}
+.waypoint-locate:hover {
+  background: var(--forest);
+  color: #fff;
+}
+.waypoint-list details > p.waypoint-missing {
+  font-size: 11px;
+  padding-bottom: 16px;
+}
+.waypoint-list details > p:not(:last-child) {
+  padding-bottom: 12px;
 }
 .map-error,
 .map-scope {

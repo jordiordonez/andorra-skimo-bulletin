@@ -25,7 +25,7 @@ def fixture(quality='Neu dura al matí a les obagues, amb crosta als vessants as
         for aspect in ('N', 'S'):
             html += f'<tr><td>{aspect}</td><td>1800 m</td><td>0 cm</td><td>25 cm</td><td>50 cm</td></tr>'
         html += '</table>'
-    return html + f'<div><h4>Estabilitat del mantell nival</h4><p>Text d’estabilitat separat.</p><hr><h4><b>Qualitat de la neu</b></h4><p>{quality}</p><hr></div><h2>Informació detallada per espais naturals protegits</h2><h4>Sorteny</h4><p>Text local que no ha de contaminar la qualitat.</p><h3>Gruixos de neu nova</h3><p>No barrejar.</p>'
+    return html + f'<div><h4>Estabilitat del mantell nival</h4><p>Text d’estabilitat separat.</p><hr><h4><b>Qualitat de la neu</b></h4><p>{quality}</p><!-- / col-sm-5 row --><hr></div><h2>Informació detallada per espais naturals protegits</h2><h4>Sorteny</h4><p>Text local que no ha de contaminar la qualitat.</p><h3>Gruixos de neu nova</h3><p>No barrejar.</p>'
 
 
 class ScraperTests(unittest.TestCase):

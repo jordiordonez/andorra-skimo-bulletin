@@ -5,7 +5,7 @@ Extreu informació sobre perill d'allaus, gruixos de neu, i condicions
 """
 
 import requests
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -322,7 +322,7 @@ class MeteoAllausScraper:
         for node in header.next_elements:
             if isinstance(node, Tag) and (re.fullmatch(r'h[1-6]', node.name) or node.name in ('hr', 'table', 'footer', 'nav')):
                 break
-            if isinstance(node, NavigableString) and header not in node.parents:
+            if isinstance(node, NavigableString) and not isinstance(node, Comment) and header not in node.parents:
                 if node.parent.name not in ('script', 'style'):
                     parts.append(str(node))
         return ' '.join(' '.join(parts).split()) or None

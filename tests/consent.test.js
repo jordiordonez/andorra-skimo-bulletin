@@ -34,7 +34,9 @@ test("the page itself never requests Google or any font server", () => {
   const root = new URL("..", import.meta.url);
   const page = readFileSync(new URL("index.html", root), "utf8");
   const css = readFileSync(new URL("src/index.css", root), "utf8");
-  assert.ok(!/google|gtag/i.test(page));
+  // The Search Console verification tag is allowed: it is static text.
+  assert.ok(!/<script[^>]*\bsrc=["']https?:/i.test(page));
+  assert.ok(!/googletagmanager|google-analytics|gtag\(/i.test(page));
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|@import url\(/.test(css));
 });
 

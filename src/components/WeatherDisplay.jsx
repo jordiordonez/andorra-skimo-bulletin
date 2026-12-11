@@ -2,7 +2,13 @@ import Icon from "./Icon";
 const value = (number, unit) =>
   Number.isFinite(number) ? `${number}${unit}` : "—";
 
-export default function WeatherDisplay({ weather }) {
+export default function WeatherDisplay({ weather, loading }) {
+  if (!weather && loading)
+    return (
+      <p className="weather-unavailable" role="status">
+        <Icon name="wind" size={16} /> Carregant la previsió del sector…
+      </p>
+    );
   if (!weather)
     return (
       <p className="weather-unavailable">

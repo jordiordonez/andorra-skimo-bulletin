@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { getAllData } from "./utils/dataLoader";
 import { fetchAllWeather } from "./utils/weatherService";
 import { bulletinStatus } from "./utils/bulletinStatus";
@@ -11,6 +11,13 @@ import {
 } from "./utils/explorer";
 import FilterPanel from "./components/FilterPanel";
 import Legend from "./components/Legend";
+import ConsentBanner from "./components/ConsentBanner";
+import {
+  readConsent,
+  saveConsent,
+  startAnalytics,
+  stopAnalytics,
+} from "./utils/consent";
 import RouteList from "./components/RouteList";
 import SnowQuality from "./components/SnowQuality";
 import ConditionsOverview from "./components/ConditionsOverview";
@@ -26,6 +33,7 @@ function App() {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [weatherLoading, setWeatherLoading] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [now, setNow] = useState(() => new Date());
   const [filters, setFilters] = useState({});
@@ -82,16 +90,35 @@ function App() {
           setLoading(false);
         }
       });
-    fetchAllWeather()
-      .then((weather) => {
-        if (active)
-          setData((previous) => ({ ...previous, weatherData: weather }));
-      })
-      .catch(() => {});
     return () => {
       active = false;
     };
   }, [attempt]);
+  // The forecast comes from a third party (Open-Meteo): ask for it only when
+  // a visitor opens a route's details, never on page load.
+  const weatherRequested = useRef(false);
+  const requestWeather = useCallback(() => {
+    if (weatherRequested.current) return;
+    weatherRequested.current = true;
+    setWeatherLoading(true);
+    fetchAllWeather()
+      .then((weather) =>
+        setData((previous) => ({ ...previous, weatherData: weather })),
+      )
+      .catch(() => {})
+      .finally(() => setWeatherLoading(false));
+  }, []);
+  const [consent, setConsent] = useState(() => readConsent());
+  const [askConsent, setAskConsent] = useState(false);
+  useEffect(() => {
+    if (consent === true) startAnalytics();
+  }, [consent]);
+  const chooseConsent = (analytics) => {
+    saveConsent(analytics);
+    setConsent(analytics);
+    setAskConsent(false);
+    if (!analytics) stopAnalytics();
+  };
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(timer);
@@ -375,6 +402,8 @@ function App() {
                 key={JSON.stringify([filters, view, sortBy])}
                 routes={results}
                 weatherData={data.weatherData}
+                weatherLoading={weatherLoading}
+                onNeedWeather={requestWeather}
                 saved={saved}
                 onSave={toggleSaved}
                 onOpen={openRoute}
@@ -452,10 +481,19 @@ function App() {
               terreny.
               <br />
               CC BY-NC-SA 4.0
+              <span className="footer-links">
+                <a href="privacitat.html">Privacitat</a>
+                <button onClick={() => setAskConsent(true)}>
+                  Preferències d’analítica
+                </button>
+              </span>
             </p>
           </div>
         </div>
       </footer>
+      {(consent === null || askConsent) && (
+        <ConsentBanner onChoose={chooseConsent} />
+      )}
     </>
   );
 }

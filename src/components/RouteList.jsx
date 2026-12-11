@@ -6,6 +6,8 @@ import { routeId } from "../utils/explorer";
 export default function RouteList({
   routes,
   weatherData,
+  weatherLoading,
+  onNeedWeather,
   saved,
   onSave,
   onOpen,
@@ -46,6 +48,8 @@ export default function RouteList({
             key={routeId(route)}
             route={route}
             weather={weatherData?.[route.zona_meteo]}
+            weatherLoading={weatherLoading}
+            onNeedWeather={onNeedWeather}
             saved={saved.includes(routeId(route))}
             onSave={onSave}
             onOpen={onOpen}

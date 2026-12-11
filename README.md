@@ -200,6 +200,10 @@ The dialog reads the same public, anonymous GET endpoints used by visor.allaus.a
 
 Leaflet 1.9.4 is loaded on demand from jsDelivr with integrity checks. The map displays AR+I route geometry and waypoints on OpenStreetMap; it does **not** reproduce official avalanche or ATES layers. Attribution remains visible. External API/CDN failures leave a readable fallback and a link to the official Visor.
 
+### Privacy and third parties
+
+Nothing is requested from a third party when the page opens: the font is bundled (`@fontsource-variable/dm-sans`), Google Analytics loads only after the visitor accepts the consent banner (`src/utils/consent.js`, choice kept in `localStorage`, withdrawable from the footer, which also removes Google's cookies), and the Open-Meteo forecast is requested when a visitor first opens a route's details. The map, AR+I route data and jsDelivr are requested when a route dialog is opened. `public/privacitat.html` describes all of it; update that page before adding any new service.
+
 ### Interface
 
 Catalan alpine visual identity; visible accent-insensitive search; sector, valley and ATES filters; numeric sorting; saved routes stored only in the browser; progressively loaded route cards. Bulletin validity and unknown danger levels remain explicit. Weather loads separately so it cannot delay the catalogue.

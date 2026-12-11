@@ -33,7 +33,15 @@ function Stars({ value }) {
   );
 }
 
-export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
+export default function RouteCard({
+  route,
+  weather,
+  weatherLoading,
+  onNeedWeather,
+  saved,
+  onSave,
+  onOpen,
+}) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const available = route.ratings_available === true;
@@ -138,7 +146,10 @@ export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
           </ul>
         )}
       </div>
-      <details className="route-details">
+      <details
+        className="route-details"
+        onToggle={(event) => event.currentTarget.open && onNeedWeather?.()}
+      >
         <summary>
           Detalls de la ruta <Icon name="chevron" size={17} />
         </summary>
@@ -202,7 +213,7 @@ export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
               </a>
             </div>
           )}
-          <WeatherDisplay weather={weather} />
+          <WeatherDisplay weather={weather} loading={weatherLoading} />
           <div className="visor-help">
             <p>Al Visor Allaus, cerca el nom de la ruta.</p>
             <button className="text-button" onClick={copyName}>

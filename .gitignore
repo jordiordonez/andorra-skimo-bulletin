@@ -144,3 +144,6 @@ __pycache__/
 
 # Local environment snapshot (entorn fora de OneDrive)
 requirements-venv-freeze.txt
+
+# Local AI tool settings (may record authorised commands)
+.claude/

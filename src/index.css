@@ -1,6 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap");
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans Variable", "DM Sans", sans-serif;
   color: #203c36;
   background: #f7f8f3;
   font-synthesis: none;
@@ -2372,7 +2371,7 @@ details[open] > summary > svg {
   background: var(--forest);
   color: #fff;
   font:
-    600 12px/1 "DM Sans",
+    600 12px/1 "DM Sans Variable", "DM Sans",
     sans-serif;
   border: 2px solid #fff;
   box-shadow: 0 1px 4px rgb(24 62 56 / 45%);
@@ -2586,7 +2585,7 @@ details[open] > summary > svg {
 }
 .route-map .leaflet-popup-content {
   font:
-    13px/1.65 "DM Sans",
+    13px/1.65 "DM Sans Variable", "DM Sans",
     sans-serif;
   color: var(--ink);
   max-height: 210px;
@@ -2645,5 +2644,79 @@ details[open] > summary > svg {
   .map-legend {
     font-size: 9px;
     gap: 6px;
+  }
+}
+
+.consent-banner {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  z-index: 60;
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: var(--forest);
+  color: #ebf1e8;
+  box-shadow: 0 12px 40px rgb(24 62 56 / 35%);
+}
+.consent-banner h2 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #fff;
+}
+.consent-banner p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.consent-banner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  flex: none;
+}
+/* Same weight for both answers: refusing must be as easy as accepting. */
+.consent-banner .button {
+  min-width: 104px;
+  justify-content: center;
+  background: transparent;
+  color: #fff;
+  border-color: #ebf1e8;
+}
+.consent-banner .button:hover {
+  background: #ebf1e8;
+  color: var(--forest);
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+}
+.footer-links button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .consent-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    inset: auto 8px 8px 8px;
+    padding: 18px;
+  }
+  .consent-actions .button {
+    flex: 1;
   }
 }

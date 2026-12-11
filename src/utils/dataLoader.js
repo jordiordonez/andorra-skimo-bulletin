@@ -1,138 +1,78 @@
-const withCacheBust = (url) => `${url}${url.includes('?') ? '&' : '?'}_=${Date.now()}`;
+import { fetchAllWeather } from './weatherService.js';
+import { bulletinStatus, hasRating } from './bulletinStatus.js';
 
-export const loadButlletiData = async () => {
-  try {
-    const response = await fetch(withCacheBust('https://jordiordonez.github.io/andorra-skimo-bulletin/data/butlleti_allaus.json'), { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return await response.json();
-  } catch (error) {
-    console.error('Error loading butlleti data:', error);
-    return null;
+const dataUrl = (name) => `${import.meta.env?.BASE_URL || './'}data/${name}`;
+const fetchData = async (name, json = true) => {
+  const response = await fetch(`${dataUrl(name)}?_=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${name}`);
+  return json ? response.json() : response.text();
+};
+
+// Supports quoted delimiters, escaped quotes, CRLF and embedded line breaks.
+export function parseCSV(text, separator = ',') {
+  const rows = [];
+  let row = [], value = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') { value += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && (char === separator || char === '\n')) {
+      row.push(value.replace(/\r$/, '')); value = '';
+      if (char === '\n') { rows.push(row); row = []; }
+    } else value += char;
   }
-};
+  if (quoted) throw new Error('Malformed CSV: unterminated quote');
+  if (value || row.length) { row.push(value.replace(/\r$/, '')); rows.push(row); }
+  const headers = (rows.shift() || []).map(h => h.replace(/^\uFEFF/, '').trim());
+  return rows.filter(r => r.some(Boolean)).map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ''])));
+}
 
-export const loadVisorData = async () => {
-  // Visor data not currently used - returning null
-  return null;
-};
+export const loadButlletiData = () => fetchData('butlleti_allaus.json').catch(() => null);
+export const loadRoutesCSV = () => fetchData('routes.csv', false).then(text => parseCSV(text, ';')).catch(() => null);
 
-export const loadRoutesCSV = async () => {
+export async function loadRatingsCSV(bulletin) {
+  // Only load the CSV belonging to this bulletin, never guess 30 URLs or mix dates.
+  const date = bulletin?.metadata?.data_elaboracio?.match(/^(\d{2})\/(\d{2})\/(\d{4}) /);
+  if (!date) return null;
+  const [, day, month, year] = date;
   try {
-    const response = await fetch(withCacheBust('https://jordiordonez.github.io/andorra-skimo-bulletin/data/routes.csv'), { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const text = await response.text();
-    console.log(`Successfully loaded routes from: ${response.url}`);
-    return parseCSV(text, ';');
-  } catch (error) {
-    console.error('Error loading routes CSV:', error);
-    return null;
-  }
-};
+    const rows = parseCSV(await fetchData(`butlleti_${year}_${month}_${day}.csv`, false));
+    if (!rows.length || !Object.hasOwn(rows[0], 'rating_final')) return null;
+    return { data: rows, sourceDate: `${day}/${month}/${year}` };
+  } catch { return null; }
+}
 
-export const loadRatingsCSV = async () => {
+async function loadBulletinSnapshot() {
   try {
-    // Generate potential filenames for a range of dates (30 days back from today)
-    const fileNames = [];
-    const today = new Date();
-    for (let i = 0; i < 30; i++) {
-      const date = new Date(today);
-      date.setDate(date.getDate() - i);
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      fileNames.push({
-        name: `butlleti_${year}_${month}_${day}.csv`,
-        date: new Date(year, date.getMonth(), date.getDate()),
-        dateString: `${day}/${month}/${year}`
-      });
-    }
-
-    // Try to find the most recent available bulletin file
-    let mostRecentData = null;
-    let mostRecentDate = null;
-    let sourceDate = null;
-
-    for (const fileInfo of fileNames) {
-      try {
-        const response = await fetch(withCacheBust(`https://jordiordonez.github.io/andorra-skimo-bulletin/data/${fileInfo.name}`), { cache: 'no-store' });
-        if (!response.ok) continue;
-
-        const text = await response.text();
-        console.log(`Found bulletin file: ${fileInfo.name}`);
-
-        // If this is the first file found, or if it's more recent than our current most recent
-        if (!mostRecentDate || fileInfo.date > mostRecentDate) {
-          mostRecentData = parseCSV(text, ',');
-          mostRecentDate = fileInfo.date;
-          sourceDate = fileInfo.dateString;
-          console.log(`Using most recent bulletin from: ${fileInfo.name} (${sourceDate})`);
-        }
-      } catch {
-        continue;
-      }
-    }
-
-    if (!mostRecentData) {
-      console.error('No bulletin CSV file found');
-      return null;
-    }
-
-    return {
-      data: mostRecentData,
-      sourceDate: sourceDate
-    };
-  } catch (error) {
-    console.error('Error loading ratings CSV:', error);
-    return null;
+    const snapshot = await fetchData('latest.json');
+    if (snapshot.schema_version !== 1 || !snapshot.bulletin || !Array.isArray(snapshot.ratings)) throw new Error('Invalid snapshot');
+    return { butlleti: snapshot.bulletin, ratings: snapshot.ratings, ratingSourceDate: snapshot.source_date };
+  } catch {
+    const butlleti = await loadButlletiData();
+    const result = await loadRatingsCSV(butlleti);
+    return { butlleti, ratings: result?.data, ratingSourceDate: result?.sourceDate };
   }
-};
+}
 
-// Simple CSV parser with configurable separator
-const parseCSV = (text, separator = ',') => {
-  const lines = text.trim().split('\n');
-  const headers = lines[0].split(separator).map(h => h.trim().replace(/"/g, ''));
-
-  return lines.slice(1).map(line => {
-    const values = line.split(separator).map(v => v.trim().replace(/"/g, ''));
-    const obj = {};
-    headers.forEach((header, index) => {
-      obj[header] = values[index] || '';
-    });
-    return obj;
-  });
-};
-
-import { fetchAllWeather } from './weatherService';
-
-export const getAllData = async () => {
-  const [butlleti, visor, routes, ratingResult, weatherData] = await Promise.all([
-    loadButlletiData(),
-    loadVisorData(),
-    loadRoutesCSV(),
-    loadRatingsCSV(),
-    fetchAllWeather() // Fetch weather data in parallel
+export async function getAllData() {
+  const [snapshot, routes, weatherData] = await Promise.all([
+    loadBulletinSnapshot(), loadRoutesCSV(), fetchAllWeather(),
   ]);
-
-  const ratings = ratingResult?.data ?? null;
-  const ratingSourceDate = ratingResult?.sourceDate ?? null;
-
-  // Merge routes with ratings based on route_index_global
-  const mergedRoutes = routes ? routes.map(route => {
-    const rating = ratings ? ratings.find(r => r.route_index_global === route.route_index_global) : null;
+  const status = bulletinStatus(snapshot.butlleti);
+  const ratings = new Map((snapshot.ratings || []).map(r => [String(r.route_index_global), r]));
+  const mergedRoutes = routes?.map(route => {
+    const rating = ratings.get(String(route.route_index_global));
+    const zone = snapshot.butlleti?.zones?.[route.zona_meteo];
+    const level = zone?.nivell_perill;
+    const ratingsAvailable = status.current && Number.isInteger(level) && level >= 1 && level <= 5
+      && hasRating(rating?.rating_final) && hasRating(rating?.rating_perill);
     return {
-      ...route,
-      route_name: route.name, // Map 'name' field to 'route_name' for consistency
-      zona_meteo: route.zona_meteo || route.zone, // Use zona_meteo if available, fallback to zone
-      location: route.zone, // Keep the specific location name
-      ...rating // Merge rating data (rating_neu, rating_perill, rating_vent, rating_final)
+      ...route, ...rating, route_name: route.name, zona_meteo: route.zona_meteo || route.zone,
+      location: route.zone, ratings_available: ratingsAvailable,
+      ...(ratingsAvailable ? {} : { rating_final: null, rating_perill: null, rating_neu: null, rating_vent: null }),
     };
-  }) : null;
-
-  return {
-    butlleti,
-    visor,
-    routes: mergedRoutes,
-    ratingSourceDate: ratingSourceDate,
-    weatherData // Include weather data
-  };
-};
+  }) ?? null;
+  return { butlleti: snapshot.butlleti, routes: mergedRoutes, weatherData,
+    ratingSourceDate: snapshot.ratingSourceDate, bulletinStatus: status };
+}

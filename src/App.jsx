@@ -5,6 +5,7 @@ import FilterPanel from './components/FilterPanel';
 import Legend from './components/Legend';
 import RouteList from './components/RouteList';
 import RatingLegend from './components/RatingLegend';
+import SnowQuality from './components/SnowQuality';
 
 function App() {
   const [data, setData] = useState({
@@ -47,52 +48,8 @@ function App() {
   const bulletinMetadata = data.butlleti?.metadata;
   const ratingSourceDate = data.ratingSourceDate;
 
-  // Format bulletin metadata with updated timing
-  const parseDate = (value) => {
-    if (!value) return null;
-    const [datePart] = value.split(' ');
-    const [day, month, year] = datePart.split('/');
-    if (!year || !month || !day) return null;
-    return new Date(`${year}-${month}-${day}T00:00:00Z`);
-  };
-
-  const formatBulletinTiming = (metadata, fallbackDate) => {
-    if (!metadata && !fallbackDate) return { updatedTime: '—', nextUpdateTime: '—' };
-
-    const metadataDate = metadata?.data_elaboracio ? parseDate(metadata.data_elaboracio) : null;
-    const fallbackDateObj = parseDate(fallbackDate);
-
-    let updatedTime = metadata?.data_elaboracio || fallbackDate || '—';
-
-    if (metadataDate && fallbackDateObj && fallbackDateObj > metadataDate) {
-      updatedTime = fallbackDate;
-    }
-    if (!metadataDate && fallbackDateObj) {
-      updatedTime = fallbackDate;
-    }
-
-    // Replace 16:00 with 16h10 in the updated time
-    if (updatedTime.includes('16:00')) {
-      updatedTime = updatedTime.replace('16:00', '16h10');
-    }
-
-    // Format next update time with 16h10 announcement - should be on valid_fins date
-    let nextUpdateTime = '—';
-    if (metadata?.valid_fins) {
-      const validDate = parseDate(metadata.valid_fins);
-      if (validDate) {
-        const updateDate = new Date(validDate);
-        const day = String(updateDate.getDate()).padStart(2, '0');
-        const month = String(updateDate.getMonth() + 1).padStart(2, '0');
-        const year = updateDate.getFullYear();
-        nextUpdateTime = `${day}/${month}/${year} (16h10)`;
-      }
-    }
-
-    return { updatedTime, nextUpdateTime };
-  };
-
-  const { updatedTime, nextUpdateTime } = formatBulletinTiming(bulletinMetadata, ratingSourceDate);
+  const updatedTime = bulletinMetadata?.data_elaboracio || ratingSourceDate || '—';
+  const nextUpdateTime = bulletinMetadata?.propera_actualitzacio || '—';
 
   // Check if any filters are active
   const hasActiveFilters = filters.search || (filters.zone && filters.zone !== 'all') || filters.minRatingFinal || filters.minRatingPerill || filters.minRatingNeu;
@@ -154,7 +111,7 @@ function App() {
               </div>
               <div className="hidden sm:block w-px bg-white/30 h-12"></div>
               <div className="flex-1 text-center">
-                <div className="text-3xl font-bold text-green-400">LIVE</div>
+                <div className="text-3xl font-bold text-amber-200">{data.bulletinStatus?.label || 'Unavailable'}</div>
                 <div className="text-sm text-blue-200 font-medium">Data</div>
               </div>
             </div>
@@ -220,6 +177,7 @@ function App() {
 
             {/* Main Content */}
             <div className="lg:col-span-3">
+              <SnowQuality bulletin={data.butlleti} />
               {/* View Mode Toggle */}
               <div id="route-explorer" className="mb-8 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl border border-white/20 p-6">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
@@ -311,7 +269,7 @@ function App() {
                 )}
 
                 <div className="text-sm text-gray-600">
-                  Showing {filteredRoutes.length} routes with current avalanche conditions
+                  Showing {filteredRoutes.length} routes · {data.bulletinStatus?.label}
                   {viewMode === 'all' && (
                     <span className="ml-2 text-blue-600 font-medium">
                       • Sorted by {sortBy === 'final' ? 'Recommended' : sortBy === 'safety' ? 'Safety Level' : sortBy === 'snow' ? 'Snow Quantity' : 'Wind Safety'}

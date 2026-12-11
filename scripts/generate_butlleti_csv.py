@@ -7,12 +7,12 @@ import pandas as pd
 
 
 def _parse_cm(value: str) -> float:
-    return float(value.replace("cm", "").strip())
+    return float(value.replace("cm", "").replace(",", ".").strip())
 
 
 def _parse_altitude(value: str) -> float:
     """Parse altitude string like '1400 m' to float 1400.0"""
-    return float(value.replace("m", "").strip())
+    return float(value.replace("m", "").replace(",", ".").strip())
 
 
 def _round_to_5(value: float) -> int:
@@ -98,16 +98,26 @@ def _rating_neu(gruixos: dict, zona_meteo: str, orientation: str, start_alt: flo
     return min(5, math.ceil(start_snow / 5))
 
 
-def _perill_level(zone_data: dict, end_alt: float) -> int:
+def _perill_level(zone_data: dict, end_alt: float):
     if "nivells_perill" in zone_data:
         levels = zone_data["nivells_perill"]
-        alt_critica = float(str(levels.get("altitud_critica", "0").replace("m", "")))
-        return int(levels["alt_altitud"] if end_alt >= alt_critica else levels["baix_altitud"])
-    return int(zone_data.get("nivell_perill", 0))
+        high, low = levels.get("alt_altitud"), levels.get("baix_altitud")
+        if any(type(level) is not int or not 1 <= level <= 5 for level in (high, low)):
+            return None
+        try:
+            altitude = float(str(levels["altitud_critica"]).replace("m", "").strip())
+        except (KeyError, TypeError, ValueError):
+            return max(high, low)
+        return high if end_alt >= altitude else low
+    level = zone_data.get("nivell_perill")
+    return level if type(level) is int and 1 <= level <= 5 else None
 
 
 def _rating_perill(zone_data: dict, end_alt: float, terreny: str) -> int:
     nivell = _perill_level(zone_data, end_alt)
+
+    if nivell is None:
+        return None
 
     if terreny == "SIMPLE":
         rating = 5 - nivell
@@ -131,6 +141,40 @@ def _resolve_path(rel_path: str) -> Path:
         return candidate
 
     raise FileNotFoundError(f"No s'ha trobat {rel_path} ni {candidate}")
+
+
+def generate_records(data, routes):
+    gruixos = data["gruixos_mantell"]
+    records = []
+    for _, row in routes.iterrows():
+        zona_meteo = row["zona_meteo"]
+        zone_data = data["zones"].get(zona_meteo, {})
+        rating_neu = _rating_neu(
+            gruixos,
+            zona_meteo,
+            row["orientation"],
+            float(row["start_altitude"]),
+            float(row["end_altitude"]),
+        )
+        rating_perill = _rating_perill(zone_data, float(row["end_altitude"]), row["terreny"])
+        rating_vent = _rating_vent(zone_data, row["orientation"])
+        base_final = min(rating_neu, rating_perill) if rating_perill is not None else None
+        # If route has dangerous orientations, reduce rating by 0.5
+        if rating_vent and base_final is not None:
+            base_final = base_final - 0.5
+        rating_final = max(0, min(5, base_final)) if base_final is not None else None
+
+        records.append(
+            {
+                "route_index_global": int(row["route_index_global"]),
+                "rating_neu": rating_neu,
+                "rating_perill": rating_perill,
+                "rating_vent": rating_vent if rating_perill is not None else None,
+                "rating_final": rating_final,
+            }
+        )
+
+    return records
 
 
 def main():
@@ -170,42 +214,13 @@ def main():
         raise FileNotFoundError("No s'ha trobat routes_corretgides.xlsx")
 
     data = json.loads(butlleti_path.read_text())
-    gruixos = data["gruixos_mantell"]
-
     data_elaboracio = data["metadata"]["data_elaboracio"]
     dt = datetime.strptime(data_elaboracio, "%d/%m/%Y %H:%M")
     date_tag = dt.strftime("%Y_%m_%d")
 
     routes = pd.read_excel(routes_path)
 
-    records = []
-    for _, row in routes.iterrows():
-        zona_meteo = row["zona_meteo"]
-        zone_data = data["zones"][zona_meteo]
-        rating_neu = _rating_neu(
-            gruixos,
-            zona_meteo,
-            row["orientation"],
-            float(row["start_altitude"]),
-            float(row["end_altitude"]),
-        )
-        rating_perill = _rating_perill(zone_data, float(row["end_altitude"]), row["terreny"])
-        rating_vent = _rating_vent(zone_data, row["orientation"])
-        base_final = min(rating_neu, rating_perill)
-        # If route has dangerous orientations, reduce rating by 0.5
-        if rating_vent:
-            base_final = base_final - 0.5
-        rating_final = max(0, min(5, base_final))
-
-        records.append(
-            {
-                "route_index_global": int(row["route_index_global"]),
-                "rating_neu": rating_neu,
-                "rating_perill": rating_perill,
-                "rating_vent": rating_vent,
-                "rating_final": rating_final,
-            }
-        )
+    records = generate_records(data, routes)
 
     output_dir = routes_path.parent if routes_path.parent.name == "data" else Path(__file__).resolve().parent.parent / "data"
     output_path = output_dir / f"butlleti_{date_tag}.csv"

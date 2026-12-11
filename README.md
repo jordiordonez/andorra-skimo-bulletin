@@ -236,3 +236,100 @@ This project is licensed under CC BY-NC-SA 4.0, which means:
 See LICENSE file for complete terms. For commercial licensing inquiries, please contact the author.
 
 # GitHub Pages Enabled
+
+## Qualitat de la neu i validació del butlletí
+
+L'actualització es fa des de l'arrel d'`andorra-skimo-bulletin`:
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/update_bulletin.py
+```
+
+L'extractor valida dates, les tres taules de gruixos i les dues orientacions.
+Una estructura inesperada provoca un error abans d'escriure cap fitxer. Les
+seccions de text queden delimitades pels seus títols: una qualitat buida no es
+completa amb text de Sorteny, una llegenda o informació d'una altra secció.
+Si no es publica el grau de perill, les valoracions de perill i final són `null`.
+L'absència d'un grau no equival al grau zero.
+
+`public/data/latest.json` conté el butlletí i les valoracions de les 121 rutes en
+una única resposta coherent. La web usa URLs relatives, compatibles amb local i
+GitHub Pages. Els CSV diaris es conserven; la compatibilitat amb dades anteriors
+només consulta el CSV de la data del butlletí. La vigència es comprova amb el
+calendari d'Andorra. Amb dades caducades o desconegudes es pot explorar el catàleg,
+però no es mostren recomanacions ni valoracions actuals. No s'inventen hores de
+publicació: es mostren les metadades oficials.
+
+### Activar la interpretació amb IA
+
+1. A **GitHub → Settings → Secrets and variables → Actions**, afegiu el secret
+   `OPENAI_API_KEY` del projecte d'OpenAI. No l'afegiu mai com a variable `VITE_*`.
+2. Opcionalment, afegiu la variable `OPENAI_MODEL`. El valor per defecte és
+   `gpt-4.1-mini`, configurable sense modificar el codi.
+3. Executeu **Actions → Update Data and Deploy → Run workflow** després de
+   publicar aquests canvis. La programació és a les 16:15 UTC (17:15 a l'hivern,
+   18:15 a l'estiu), després de l'hora habitual d'elaboració del butlletí.
+
+En local, exporteu aquestes variables al procés de Python abans d'executar
+`update_bulletin.py`. El programa no llegeix automàticament un fitxer `.env`.
+
+La petició es fa amb [Responses API i Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+El [model configurable](https://developers.openai.com/api/docs/models/gpt-4.1-mini)
+rep únicament el text públic de qualitat de la neu. La sortida en català inclou
+un resum, suport textual (baix/mitjà/alt), tipus de neu i context de zona,
+orientació, altitud o hora quan el text ho especifica. Cada condició porta un
+fragment literal que el programa comprova contra l'original. La interpretació
+continua sent una inferència del model; la comprovació de cites no garanteix
+que totes les inferències siguin correctes. No genera una puntuació de seguretat
+ni modifica les valoracions de les rutes.
+
+Hi ha com a màxim una petició per execució, amb límit de sortida de 1.800 tokens.
+Una resposta validada es reutilitza si coincideixen font, data, model i versió
+del prompt. L'API té facturació pròpia; no s'ha activat ni fet cap petició real
+durant aquesta revisió. Sense clau, amb text insuficient, refusos o errors de
+l'API, es publica igualment el butlletí i s'indica l'estat de la interpretació.
+La clau no es copia al JSON públic ni al codi del navegador.
+
+### Verificació
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+npm test
+npm run lint
+npm run build
+```
+
+Cal Node >=22.12 (el workflow utilitza Node 24). Les proves Python fan servir
+HTML **sintètic**, no una còpia de l'HTML oficial. Cobreixen seccions buides,
+canvis d'estructura, perill absent, cotes, errors HTTP, errors/refusos de la IA,
+cites inventades, memòria cau i conservació de les dades anteriors. Les proves
+JavaScript cobreixen vigència, lectura CSV i supressió de valoracions caducades.
+
+Per verificar l'extractor amb una captura HTML real, sense xarxa ni despesa d'IA:
+
+```sh
+python3 scripts/scrapper_meteo_allaus.py --html /path/estatneu.html --output /tmp/butlleti-check.json
+```
+
+**Revisió del 11/12/2026:** s'ha consultat la [pàgina oficial](https://meteo.ad/estatneu),
+que mostrava un butlletí elaborat el 10/12/2026 a les 16:32, vàlid fins al
+12/12/2026, amb la secció de qualitat buida. La connexió HTTP directa de
+l'entorn de desenvolupament no ha pogut resoldre el domini; per tant falta
+validar l'execució del scraper sobre l'HTML real actual. No s'han substituït
+les dades històriques del repositori per dades simulades.
+
+Comprovacions locals d'aquesta revisió: proves Python i JavaScript superades,
+validació sintàctica de tots els mòduls del frontend, bundle JavaScript amb
+esbuild i quatre escenaris de renderització React superats. `npm ci` no s'ha
+pogut completar perquè falten paquets a la memòria cau i l'entorn no té accés
+al registre; `npm run build` queda pendent amb les dependències exactes del
+lockfile. La comprovació esbuild utilitza dependències locals de verificació i
+no substitueix el build Vite de producció. No s'ha fet cap desplegament.
+
+Quan es publica codi (`push`), `scripts/check_openai.py` comprova també la clau
+i la sortida estructurada amb una petició curta de text sintètic. Aquesta prova
+pot consumir tokens, però no desa ni publica dades de prova; no s'executa en
+les actualitzacions diàries programades. Un error genera un avís i no impedeix
+publicar les dades oficials. També es pot executar manualment amb les variables
+d'entorn configurades.

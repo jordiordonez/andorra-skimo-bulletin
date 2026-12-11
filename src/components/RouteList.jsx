@@ -11,7 +11,13 @@ const RouteList = ({ routes, showTopOnly = false, weatherData = null }) => {
     );
   }
 
-  const displayRoutes = showTopOnly ? getTopRoutes(routes, 3) : routes;
+  const eligible = routes.filter(route => route.ratings_available && Number(route.rating_final) > 0);
+  const displayRoutes = showTopOnly ? getTopRoutes(eligible, 3) : routes;
+  if (showTopOnly && !displayRoutes.length) return (
+    <p className="rounded-xl bg-amber-100 p-5 text-amber-950" role="status">
+      No current route recommendations are available. The bulletin may be expired, incomplete, or the ratings insufficient. Select All Routes to browse the catalogue.
+    </p>
+  );
 
   return (
     <div className="space-y-4">

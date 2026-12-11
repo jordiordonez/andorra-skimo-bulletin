@@ -1,9 +1,9 @@
 name: Update Data and Deploy
 
 on:
-  # Run daily at 4:05 PM Andorra time (UTC+1 in winter, so 15:05 UTC)
+  # 17:15 Andorra in winter, 18:15 in summer: after usual bulletin publication.
   schedule:
-    - cron: '5 15 * * *'
+    - cron: '15 16 * * *'
 
   # Allow manual trigger
   workflow_dispatch:
@@ -12,9 +12,14 @@ on:
   push:
     branches: [ main ]
 
+concurrency:
+  group: bulletin-pages
+  cancel-in-progress: false
+
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     permissions:
       contents: write
@@ -38,48 +43,37 @@ jobs:
         echo "=== Python packages installed ==="
         pip list | grep -E "(requests|beautifulsoup4|lxml|pandas)"
 
-    - name: Run avalanche data scraper
-      run: |
-        echo "=== Running scraper ==="
-        cd scripts
-        ls -la
-        echo "=== Attempting to run scraper ==="
-        python3 scrapper_meteo_allaus.py || { echo "Scraper failed with exit code $?"; exit 1; }
-        echo "=== Scraper completed, checking output ==="
-        ls -la
-        if [ -f "butlleti_allaus.json" ]; then
-          echo "✓ JSON file created"
-        else
-          echo "✗ JSON file NOT created"
-          exit 1
-        fi
-        # Move the generated JSON to the data directory
-        mkdir -p ../data
-        mv butlleti_allaus.json ../data/
-        echo "✓ JSON moved to data directory"
+    - name: Test data pipeline
+      run: python3 -m unittest discover -s tests -p 'test_*.py' -v
 
-    - name: Generate bulletin CSV
-      run: |
-        echo "=== Generating CSV ==="
-        cd scripts
-        ls -la ../data/
-        python3 generate_butlleti_csv.py
-        echo "=== CSV generation completed ==="
-        ls -la ../data/butlleti_*.csv
+    - name: Check OpenAI integration on code updates
+      if: github.event_name == 'push'
+      continue-on-error: true
+      env:
+        OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      run: python3 scripts/check_openai.py
 
-    - name: Copy new data to public folder
-      run: |
-        # Copy the main JSON file
-        cp data/butlleti_allaus.json public/data/
+    - name: Update validated bulletin and optional snow analysis
+      env:
+        OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      run: python3 scripts/update_bulletin.py
 
-        # Copy any new bulletin CSV files to public/data
-        find data -name "butlleti_*.csv" -newer public/data/butlleti_2025_12_18.csv -exec cp {} public/data/ \; 2>/dev/null || true
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+        cache: 'npm'
 
-        # Always ensure we have the latest bulletin
-        latest_bulletin=$(ls -t data/butlleti_*.csv 2>/dev/null | head -1)
-        if [ -n "$latest_bulletin" ]; then
-          cp "$latest_bulletin" public/data/
-        fi
+    - name: Install Node dependencies
+      run: npm ci
+
+    - name: Test frontend data handling
+      run: npm test
+
+    - name: Build React app
+      run: npm run build
 
     - name: Commit updated data
       run: |
@@ -92,18 +86,6 @@ jobs:
           git commit -m "🤖 Update avalanche data $(date +%Y-%m-%d)"
           git push
         fi
-
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
-
-    - name: Install Node dependencies
-      run: npm ci
-
-    - name: Build React app
-      run: npm run build
 
     - name: Setup Pages
       uses: actions/configure-pages@v4

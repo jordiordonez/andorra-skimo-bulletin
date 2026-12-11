@@ -8,6 +8,10 @@ export default [
     ignores: ['dist/**'],
   },
   {
+    files: ['tests/**/*.js'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 'latest',

@@ -2,6 +2,7 @@ import { getDangerLevel, getSnowRating } from '../utils/routeRanking';
 import WeatherDisplay from './WeatherDisplay';
 
 const RouteCard = ({ route, rank, weather }) => {
+  const available = route.ratings_available !== false;
   const danger = getDangerLevel(route.rating_perill);
   const snow = getSnowRating(route.rating_neu);
 
@@ -155,15 +156,16 @@ const RouteCard = ({ route, rank, weather }) => {
           {/* Recommended Rating Badge */}
           <div className="sm:ml-4 flex-shrink-0">
             <div className={`${getRecommendedColor(route.rating_final)} text-white rounded-full w-16 h-16 sm:w-20 sm:h-20 flex flex-col items-center justify-center font-bold shadow-lg border-2 border-white`}>
-              <div className="text-xl sm:text-2xl">{parseFloat(route.rating_final || 0).toFixed(1)}</div>
+              <div className="text-xl sm:text-2xl">{available ? parseFloat(route.rating_final || 0).toFixed(1) : '—'}</div>
               <div className="text-xs opacity-90">/5</div>
             </div>
-            <div className="text-xs text-center text-gray-700 mt-1 font-bold max-w-[64px] sm:max-w-[80px] break-words">{getRecommendedText(route.rating_final)}</div>
+            <div className="text-xs text-center text-gray-700 mt-1 font-bold max-w-[64px] sm:max-w-[80px] break-words">{available ? getRecommendedText(route.rating_final) : 'Unavailable'}</div>
           </div>
         </div>
       </div>
 
       {/* Ratings Section */}
+      {available ? (
       <div className="px-4 sm:px-6 py-4 bg-white">
         <div className="grid grid-cols-2 gap-3 sm:gap-6">
           {/* Snow Rating */}
@@ -210,12 +212,13 @@ const RouteCard = ({ route, rank, weather }) => {
               <div className={`font-bold ${
                 route.rating_vent ? 'text-orange-700' : 'text-green-700'
               }`}>
-                {route.rating_vent || 'Safe - No problematic exposures'}
+                {route.rating_vent || 'No flagged exposures in this bulletin'}
               </div>
             </div>
           </div>
         </div>
       </div>
+      ) : <p className="bg-amber-50 px-6 py-4 text-sm text-amber-950">Current ratings unavailable: check the official bulletin.</p>}
 
       {/* Weather Display */}
       <div className="px-4 sm:px-6">

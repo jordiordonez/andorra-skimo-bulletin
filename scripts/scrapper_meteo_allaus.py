@@ -5,8 +5,12 @@ Extreu informació sobre perill d'allaus, gruixos de neu, i condicions
 """
 
 import requests
-from bs4 import BeautifulSoup
-from datetime import datetime
+from bs4 import BeautifulSoup, NavigableString, Tag
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 import json
 import re
 
@@ -19,15 +23,23 @@ class MeteoAllausScraper:
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
+        self.session.mount('https://', HTTPAdapter(max_retries=Retry(
+            total=2, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504],
+            allowed_methods=['GET'], respect_retry_after_header=False,
+        )))
     
     def scrape_butlleti(self):
         """Extreu tota la informació del butlletí d'allaus"""
-        response = self.session.get(self.url_estatneu)
+        response = self.session.get(self.url_estatneu, timeout=(10, 30))
         response.raise_for_status()
-        soup = BeautifulSoup(response.content, 'html.parser')
+        return self.parse_html(response.content)
+
+    def parse_html(self, html):
+        """Parse saved or live HTML, rejecting changed/incomplete core structure."""
+        soup = BeautifulSoup(html, 'html.parser')
         
         data = {
-            'timestamp_scraping': datetime.now().isoformat(),
+            'timestamp_scraping': datetime.now(timezone.utc).isoformat(),
             'url': self.url_estatneu,
             'metadata': self._extract_metadata(soup),
             'zones': self._extract_zones_info(soup),
@@ -38,16 +50,39 @@ class MeteoAllausScraper:
             'qualitat_neu_text': self._extract_qualitat_neu_text(soup)
         }
         
+        data['validation'] = self.validate(data)
         return data
+
+    @staticmethod
+    def validate(data):
+        metadata = data.get('metadata', {})
+        for key, fmt in [('data_elaboracio', '%d/%m/%Y %H:%M'), ('valid_fins', '%d/%m/%Y')]:
+            try:
+                datetime.strptime(metadata[key], fmt)
+            except (KeyError, ValueError, TypeError) as exc:
+                raise ValueError(f'Metadada absent o invàlida: {key}') from exc
+        warnings = []
+        for zone in ('nord', 'centre', 'sud'):
+            for aspect in ('N', 'S'):
+                row = data.get('gruixos_mantell', {}).get(zone, {}).get(aspect, {})
+                for key in ('altitud_mantell', 'gruix_1500m', 'gruix_2000m', 'gruix_2500m'):
+                    if not re.fullmatch(r'\d+(?:[.,]\d+)?\s*(?:cm|m)', row.get(key, '')):
+                        raise ValueError(f'Gruix o cota absent/invàlid: {zone}/{aspect}/{key}')
+            level = data.get('zones', {}).get(f'zona_{zone}', {}).get('nivell_perill')
+            if type(level) is not int or not 1 <= level <= 5:
+                warnings.append(f'Nivell de perill no disponible: {zone}')
+        if not data.get('qualitat_neu_text'):
+            warnings.append('El butlletí no conté text de qualitat de la neu.')
+        return {'status': 'partial' if warnings else 'ok', 'warnings': warnings}
     
     def _extract_metadata(self, soup):
         """Extreu les metadades del butlletí"""
         metadata = {}
         
-        # Buscar el text amb la data d'elaboració
+        # Dates may be split across inline elements or paragraphs.
         h1 = soup.find('h1')
         if h1:
-            text_complet = h1.find_next_sibling(string=True)
+            text_complet = ' '.join(soup.get_text(' ', strip=True).split())
             if text_complet:
                 # Exemple: "Elaborat el 17/12/2025 16:00, vàlid fins el 18/12/2025"
                 match = re.search(r'Elaborat el (\d{2}/\d{2}/\d{4} \d{2}:\d{2}).*vàlid fins el (\d{2}/\d{2}/\d{4})', str(text_complet))
@@ -63,12 +98,12 @@ class MeteoAllausScraper:
         # Link al PDF
         pdf_link = soup.find('a', href=re.compile(r'estatNeu.*\.pdf'))
         if pdf_link:
-            metadata['pdf_url'] = self.base_url + pdf_link['href']
+            metadata['pdf_url'] = urljoin(self.base_url, pdf_link['href'])
         
         # Mapa general
         mapa = soup.find('img', alt=re.compile('Mapa', re.IGNORECASE))
         if mapa and mapa.get('src'):
-            metadata['mapa_url'] = self.base_url + mapa['src']
+            metadata['mapa_url'] = urljoin(self.base_url, mapa['src'])
         
         return metadata
     
@@ -113,7 +148,7 @@ class MeteoAllausScraper:
                             altitud_critica = None
                             altitude_spans = iconos_div.find_all('span', string=re.compile(r'\d{4}'))
                             if altitude_spans:
-                                altitud_critica = altitude_spans[0].get_text().strip() + 'm'
+                                altitud_critica = re.search(r'\d{4}', altitude_spans[0].get_text()).group() + 'm'
 
                             # Only create nivells_perill if there's actually a difference
                             if nivel_alt != nivel_baix:
@@ -169,6 +204,8 @@ class MeteoAllausScraper:
                     if '24_' in src:
                         zona_data['tendencia'] = src.split('/')[-1].replace('24_', '').replace('.png', '')
 
+                if zona_data.get('nivell_perill') not in range(1, 6):
+                    zona_data['nivell_perill'] = None
                 zones[zona_key] = zona_data
 
         return zones
@@ -256,40 +293,16 @@ class MeteoAllausScraper:
         espais_noms = ['Sorteny', 'Comapedrosa', 'Madriu-Perafita-Claror']
 
         for nom in espais_noms:
-            # Look for the protected area name in h4 tags with class 'remarcado'
-            header = soup.find('h4', class_='remarcado', string=re.compile(nom, re.IGNORECASE))
-            if not header:
-                # Fallback to any string containing the name
-                header_text = soup.find(string=re.compile(nom, re.IGNORECASE))
-                if header_text:
-                    header = header_text.find_parent()
-
+            header = next((h for h in soup.find_all(re.compile(r'^h[1-6]$'))
+                           if nom.lower() in h.get_text(' ', strip=True).lower()), None)
             if header:
-                # Look for detailed description in next sibling or nearby elements
-                descripcio = ''
-
-                # Check next sibling for detailed text
-                next_sibling = header.find_next_sibling()
-                if next_sibling and len(next_sibling.get_text(strip=True)) > 50:
-                    descripcio = next_sibling.get_text(strip=True)
-                else:
-                    # Fallback: look for any nearby substantial text
-                    nearby_elements = header.find_all_next(['div', 'p'], limit=3)
-                    for element in nearby_elements:
-                        text = element.get_text(strip=True)
-                        if len(text) > 100:  # Just check for substantial content
-                            descripcio = text
-                            break
-
-                    # If still no description, use fallback text
-                    if not descripcio:
-                        descripcio = "Breu guia nivometeorològica"
+                descripcio = self._section_text(soup, header.get_text(' ', strip=True))
 
                 # Look for map
                 mapa_url = None
                 mapa_img = soup.find('img', src=re.compile(f'mapa_{nom.lower().replace("-", "_")}', re.IGNORECASE))
                 if mapa_img and mapa_img.get('src'):
-                    mapa_url = self.base_url + mapa_img['src']
+                    mapa_url = urljoin(self.base_url, mapa_img['src'])
 
                 espais[nom] = {
                     'descripcio': descripcio,
@@ -298,31 +311,28 @@ class MeteoAllausScraper:
 
         return espais
     
+    @staticmethod
+    def _section_text(soup, title):
+        """Read only this heading's section, never the next section or legend."""
+        header = next((h for h in soup.find_all(re.compile(r'^h[1-6]$'))
+                       if h.get_text(' ', strip=True).casefold() == title.casefold()), None)
+        if header is None:
+            return None
+        parts = []
+        for node in header.next_elements:
+            if isinstance(node, Tag) and (re.fullmatch(r'h[1-6]', node.name) or node.name in ('hr', 'table', 'footer', 'nav')):
+                break
+            if isinstance(node, NavigableString) and header not in node.parents:
+                if node.parent.name not in ('script', 'style'):
+                    parts.append(str(node))
+        return ' '.join(' '.join(parts).split()) or None
+
     def _extract_estabilitat_text(self, soup):
-        """Extreu el text sobre l'estabilitat del mantell"""
-        # Look for div containing both header and content
-        divs = soup.find_all('div', class_='col-sm-12')
-        for div in divs:
-            full_text = div.get_text()
-            if 'Estabilitat del mantell nival' in full_text and 'Qualitat de la neu' in full_text:
-                # Split the text to find the estabilitat section
-                parts = full_text.split('Qualitat de la neu')[0]  # Everything before qualitat
-                estabilitat_part = parts.split('Estabilitat del mantell nival')[1]  # Everything after header
-                return estabilitat_part.strip()
-        return None
-    
+        return self._section_text(soup, 'Estabilitat del mantell nival')
+
     def _extract_qualitat_neu_text(self, soup):
-        """Extreu el text sobre la qualitat de la neu"""
-        # Look for div containing both header and content
-        divs = soup.find_all('div', class_='col-sm-12')
-        for div in divs:
-            full_text = div.get_text()
-            if 'Estabilitat del mantell nival' in full_text and 'Qualitat de la neu' in full_text:
-                # Split the text to find the qualitat section
-                qualitat_part = full_text.split('Qualitat de la neu')[1]  # Everything after header
-                return qualitat_part.strip()
-        return None
-    
+        return self._section_text(soup, 'Qualitat de la neu')
+
     def _extract_number_from_img(self, src):
         """Extreu números d'un path d'imatge"""
         match = re.search(r'(\d+)', src.split('/')[-1])
@@ -368,14 +378,22 @@ class MeteoAllausScraper:
     
     def save_to_json(self, data, filename='butlleti_allaus.json'):
         """Guarda les dades en format JSON"""
-        with open(filename, 'w', encoding='utf-8') as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        target = Path(filename)
+        temporary = target.with_suffix('.tmp')
+        temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+        temporary.replace(target)
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--html', type=Path, help='Validate saved HTML without network access')
+    parser.add_argument('--output', default='butlleti_allaus.json')
+    args = parser.parse_args()
     scraper = MeteoAllausScraper()
-    data = scraper.scrape_butlleti()
-    scraper.save_to_json(data)
+    data = scraper.parse_html(args.html.read_bytes()) if args.html else scraper.scrape_butlleti()
+    scraper.save_to_json(data, args.output)
+    print(json.dumps({'metadata': data['metadata'], 'validation': data['validation']}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

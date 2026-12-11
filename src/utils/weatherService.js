@@ -59,7 +59,7 @@ const fetchWeatherForZone = async (zona) => {
       `forecast_days=2&` +
       `timezone=Europe/Madrid`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!response.ok) {
       throw new Error(`Weather API error: ${response.status}`);
     }
@@ -118,7 +118,7 @@ const formatWeatherData = (data, zona) => {
   };
 };
 
-import { loadCache, saveCache, isCacheValid } from './weatherCache';
+import { loadCache, saveCache, isCacheValid } from './weatherCache.js';
 
 // Fetch weather for all zones
 export const fetchAllWeather = async () => {

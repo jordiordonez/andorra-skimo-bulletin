@@ -11,6 +11,7 @@ import pandas as pd
 from generate_butlleti_csv import generate_records
 from scrapper_meteo_allaus import MeteoAllausScraper
 from snow_quality import analyze_snow
+from snow_rules import read_signals
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,10 +33,12 @@ def update(root=ROOT, html=None, offline=False):
         pass
     # Saved HTML checks must never spend API tokens accidentally.
     data['snow_quality'] = ({'status': 'disabled'} if offline else analyze_snow(data, previous))
+    # Rule-based reading of the same text; shown next to each route's snow quality.
+    data['snow_signals'] = read_signals(data.get('qualitat_neu_text'))
     routes = pd.read_csv(root / 'public/data/routes.csv', sep=';', keep_default_na=False)
     records = generate_records(data, routes)
     date = datetime.strptime(data['metadata']['data_elaboracio'], '%d/%m/%Y %H:%M')
-    snapshot = {'schema_version': 1, 'bulletin': data, 'ratings': records,
+    snapshot = {'schema_version': 2, 'bulletin': data, 'ratings': records,
                 'source_date': date.strftime('%d/%m/%Y')}
     # Serialize everything before changing any files; latest.json is one coherent response.
     serialized = json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False)

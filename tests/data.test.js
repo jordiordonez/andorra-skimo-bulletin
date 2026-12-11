@@ -24,7 +24,7 @@ test('legacy loader requests only the CSV for the bulletin date', async (t) => {
   const urls = [];
   t.mock.method(globalThis, 'fetch', async url => {
     urls.push(url);
-    return new Response('route_index_global,rating_final\n0,2');
+    return new Response('route_index_global,rating_final,estrelles\n0,2,3');
   });
   assert.equal((await loadRatingsCSV(bulletin)).sourceDate, '10/12/2026');
   assert.equal(urls.length, 1);
@@ -36,8 +36,8 @@ test('expired snapshots suppress ratings without losing the route catalogue', as
   t.mock.method(console, 'log', () => {});
   const expired = { ...bulletin, metadata: { ...bulletin.metadata, valid_fins: '01/01/2000' } };
   t.mock.method(globalThis, 'fetch', async url => {
-    if (url.includes('latest.json')) return Response.json({ schema_version: 1, bulletin: expired,
-      ratings: [{ route_index_global: 0, rating_final: 4, rating_perill: 4 }], source_date: '10/12/2026' });
+    if (url.includes('latest.json')) return Response.json({ schema_version: 2, bulletin: expired,
+      ratings: [{ route_index_global: 0, rating_final: 4, rating_perill: 4, seguretat: 'normal', neu: 'ben_nevada', estrelles: 4 }], source_date: '10/12/2026' });
     if (url.includes('routes.csv')) return new Response('route_index_global;name;zona_meteo\n0;Example;zona_nord');
     return new Response('', { status: 503 });
   });
@@ -45,18 +45,35 @@ test('expired snapshots suppress ratings without losing the route catalogue', as
   assert.equal(data.routes[0].route_name, 'Example');
   assert.equal(data.routes[0].ratings_available, false);
   assert.equal(data.routes[0].rating_final, null);
+  assert.equal(data.routes[0].estrelles, null);
+  assert.equal(data.routes[0].seguretat, null);
+});
+test('snapshots from the retired 0-5 index are not shown as ratings', async (t) => {
+  for (const method of ['error', 'warn', 'log']) t.mock.method(console, method, () => {});
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('latest.json')) return Response.json({ schema_version: 1,
+      bulletin: { metadata: { data_elaboracio: '10/12/2026 16:32', valid_fins: '12/12/2099' }, zones: { zona_nord: { nivell_perill: 2 } } },
+      ratings: [{ route_index_global: 0, rating_final: 3, rating_perill: 3 }], source_date: '10/12/2026' });
+    if (url.includes('routes.csv')) return new Response('route_index_global;name;zona_meteo\n0;Example;zona_nord');
+    return new Response('', { status: 503 });
+  });
+  const data = await getAllData();
+  assert.equal(data.routes[0].route_name, 'Example');
+  assert.equal(data.routes[0].ratings_available, false);
 });
 test('current data distinguishes known danger from missing danger', async (t) => {
   for (const method of ['error', 'warn', 'log']) t.mock.method(console, method, () => {});
   let level = 2;
   t.mock.method(globalThis, 'fetch', async url => {
-    if (url.includes('latest.json')) return Response.json({ schema_version: 1,
+    if (url.includes('latest.json')) return Response.json({ schema_version: 2,
       bulletin: { metadata: { data_elaboracio: '10/12/2026 16:32', valid_fins: '12/12/2099' }, zones: { zona_nord: { nivell_perill: level } } },
-      ratings: [{ route_index_global: 0, rating_final: 3, rating_perill: 3 }], source_date: '10/12/2026' });
+      ratings: [{ route_index_global: 0, rating_final: 3, rating_perill: 3, seguretat: 'normal', neu: 'suficient', estrelles: 3 }], source_date: '10/12/2026' });
     if (url.includes('routes.csv')) return new Response('route_index_global;name;zona_meteo\n0;Example;zona_nord');
     return new Response('', { status: 503 });
   });
-  assert.equal((await getAllData()).routes[0].ratings_available, true);
+  const current = (await getAllData()).routes[0];
+  assert.equal(current.ratings_available, true);
+  assert.equal(current.estrelles, 3);
   level = null;
   const data = await getAllData();
   assert.equal(data.routes[0].ratings_available, false);

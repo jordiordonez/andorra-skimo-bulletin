@@ -99,7 +99,7 @@ export default function FilterPanel({
             </select>
           </label>
           <label>
-            Índex mínim de neu
+            Neu mínima
             <select
               disabled={!ratingsAvailable}
               value={filters.minSnow || ""}
@@ -110,9 +110,9 @@ export default function FilterPanel({
                   ? "Qualsevol quantitat"
                   : "Sense valoracions vigents"}
               </option>
-              <option value="2">2 / 5 o més</option>
-              <option value="3">3 / 5 o més</option>
-              <option value="4">4 / 5 o més</option>
+              <option value="1">Neu justa o més</option>
+              <option value="3">Neu suficient o més</option>
+              <option value="5">Ben nevada</option>
             </select>
           </label>
         </div>

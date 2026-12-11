@@ -16,7 +16,8 @@ const routes = [
     distance: "6.6km",
     elevation_gain: "1300m",
     ratings_available: true,
-    rating_final: 3,
+    estrelles: 3,
+    seguretat: "extra",
     rating_neu: 4,
   },
   {
@@ -28,7 +29,8 @@ const routes = [
     distance: "4.3km",
     elevation_gain: "746m",
     ratings_available: false,
-    rating_final: 5,
+    estrelles: 5,
+    seguretat: "normal",
     rating_neu: null,
   },
   {
@@ -40,7 +42,8 @@ const routes = [
     distance: "7km",
     elevation_gain: "1400m",
     ratings_available: true,
-    rating_final: 0,
+    estrelles: 0,
+    seguretat: "no",
     rating_neu: 1,
   },
 ];

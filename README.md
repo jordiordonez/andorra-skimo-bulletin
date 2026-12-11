@@ -89,7 +89,20 @@ npm run preview
 - **Weather API**: Open-Meteo REST API with client-side caching
 - **Deployment**: Static site generation for GitHub Pages, Vercel, Netlify, etc.
 
-## 📊 Route Ranking Algorithm
+## ⭐ Rating system (since 2026-12-11)
+
+The 0–5 index was retired: it never reached 5 and was confused with the 1–5 avalanche danger scale. Each route now gets three word ratings and a star summary. The calculation lives in `scripts/route_scales.py` and `scripts/snow_rules.py`; `src/utils/scales.js` mirrors the safety table for the methodology section, and both have tests with the same expected cells.
+
+- **Seguretat** — `Precaució normal`, `Precaució extra`, `No recomanada`: ATES terrain × bulletin danger level, after the three zones of Avalanche Canada's Avaluator. A route with slopes facing the orientations flagged by the bulletin is read one danger level higher.
+- **Neu** — `Sense neu`, `Neu justa` (5–10 cm), `Neu suficient` (15–20 cm), `Ben nevada` (25 cm or more) at the lowest point of the route.
+- **Qualitat** — `Bona`, `Irregular`, `Dolenta` or unknown, read from the bulletin text with fixed sentence rules (no AI), scoped by sector, aspect and altitude. It only orders routes.
+- **Estrelles** — 0 for `No recomanada` or no snow; otherwise safety (2/1) + snow (2/1/0) + quality (+1/−1), between 1 and 5, capped at 3 for `Precaució extra`.
+
+Checked against the 170 bulletins of the 2025-26 season recovered from this repository's history: with snow on the route, 60% of route-days are `No recomanada`, 27% `Precaució extra` and 13% `Precaució normal`, because the bulletin flags most orientations on most days (91% of routes count as exposed). Without the exposed-slope rule the split would be 25/38/37. A five-star route existed on 17 of 170 days. The quality rules are the author's reading of the sentence catalogue and have not been validated in the field.
+
+The daily CSV files keep the old numeric columns next to the new ones so the history stays comparable. `latest.json` is now `schema_version` 2.
+
+## 📊 Route Ranking Algorithm (retired index, kept for reference)
 
 Routes are ranked using a multi-criteria scoring system with advanced snow calculations:
 

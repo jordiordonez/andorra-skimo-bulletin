@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "bulletin": {
-    "timestamp_scraping": "2026-12-11T10:59:28.532505+00:00",
+    "timestamp_scraping": "2026-12-11T11:44:31.536620+00:00",
     "url": "https://www.meteo.ad/estatneu",
     "metadata": {
       "data_elaboracio": "10/12/2026 16:32",
@@ -110,7 +110,8 @@
       "model": "gpt-4.1-mini",
       "prompt_version": "1",
       "status": "insufficient_text"
-    }
+    },
+    "snow_signals": []
   },
   "ratings": [
     {
@@ -118,847 +119,1573 @@
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 1,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 2,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 3,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 4,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 5,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 6,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 7,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 8,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 9,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 10,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 11,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 12,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 13,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 14,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 15,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 16,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 17,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 18,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 19,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 20,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 21,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 22,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 23,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 24,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 25,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 26,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 27,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 28,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 29,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 30,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 31,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 32,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 33,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 34,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 35,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 36,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 37,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 38,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 39,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 40,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 41,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 42,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 43,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 44,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 45,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 46,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 47,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 48,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 49,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 50,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 51,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 52,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 53,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 54,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 55,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 56,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 57,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 58,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 59,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 60,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 61,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 62,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 63,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 64,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 65,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 66,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 67,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 68,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 69,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 70,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 71,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 72,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 73,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 74,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 75,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 76,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 77,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 78,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 79,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 80,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 81,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 82,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 83,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 84,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 85,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 86,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 87,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 88,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 89,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 90,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 91,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 92,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 93,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 94,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 95,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 96,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 97,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 98,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 99,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 100,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 101,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 102,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 103,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 104,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 105,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 106,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 107,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 108,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 109,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 110,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 111,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 112,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 113,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 114,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 115,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 116,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 117,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 118,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 119,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     },
     {
       "route_index_global": 120,
       "rating_neu": 0,
       "rating_perill": null,
       "rating_vent": null,
-      "rating_final": null
+      "rating_final": null,
+      "perill_grau": null,
+      "seguretat": null,
+      "neu": null,
+      "qualitat": null,
+      "qualitat_motius": null,
+      "estrelles": null
     }
   ],
   "source_date": "10/12/2026"

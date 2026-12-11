@@ -346,8 +346,8 @@ function App() {
                   <option value="name">Nom de la ruta</option>
                   <option value="distance">Distància més curta</option>
                   <option value="elevation">Menys desnivell</option>
-                  <option value="final">Índex orientatiu</option>
-                  <option value="snow">Quantitat de neu</option>
+                  <option value="final">Més estrelles</option>
+                  <option value="snow">Més neu</option>
                 </select>
               </label>
             </div>

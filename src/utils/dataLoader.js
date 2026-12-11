@@ -64,7 +64,8 @@ export async function loadRatingsCSV(bulletin) {
     const rows = parseCSV(
       await fetchData(`butlleti_${year}_${month}_${day}.csv`, false),
     );
-    if (!rows.length || !Object.hasOwn(rows[0], "rating_final")) return null;
+    // Older CSV files only carry the retired 0-5 index.
+    if (!rows.length || !Object.hasOwn(rows[0], "estrelles")) return null;
     return { data: rows, sourceDate: `${day}/${month}/${year}` };
   } catch {
     return null;
@@ -75,7 +76,7 @@ async function loadBulletinSnapshot() {
   try {
     const snapshot = await fetchData("latest.json");
     if (
-      snapshot.schema_version !== 1 ||
+      snapshot.schema_version !== 2 ||
       !snapshot.bulletin ||
       !Array.isArray(snapshot.ratings)
     )
@@ -116,11 +117,14 @@ export async function getAllData({ includeWeather = true } = {}) {
         Number.isInteger(level) &&
         level >= 1 &&
         level <= 5 &&
-        hasRating(rating?.rating_final) &&
-        hasRating(rating?.rating_perill);
+        hasRating(rating?.estrelles) &&
+        Boolean(rating?.seguretat);
       return {
         ...route,
         ...rating,
+        estrelles: hasRating(rating?.estrelles)
+          ? Number(rating.estrelles)
+          : null,
         route_name: route.name,
         zona_meteo: route.zona_meteo || route.zone,
         location: route.zone,
@@ -132,6 +136,12 @@ export async function getAllData({ includeWeather = true } = {}) {
               rating_perill: null,
               rating_neu: null,
               rating_vent: null,
+              perill_grau: null,
+              seguretat: null,
+              neu: null,
+              qualitat: null,
+              qualitat_motius: null,
+              estrelles: null,
             }),
       };
     }) ?? null;

@@ -5,6 +5,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from route_scales import safety_level, snow_level, stars
+from snow_rules import read_signals, route_quality
+
 
 def _parse_cm(value: str) -> float:
     return float(value.replace("cm", "").replace(",", ".").strip())
@@ -145,6 +148,7 @@ def _resolve_path(rel_path: str) -> Path:
 
 def generate_records(data, routes):
     gruixos = data["gruixos_mantell"]
+    signals = read_signals(data.get("qualitat_neu_text"))
     records = []
     for _, row in routes.iterrows():
         zona_meteo = row["zona_meteo"]
@@ -164,6 +168,20 @@ def generate_records(data, routes):
             base_final = base_final - 0.5
         rating_final = max(0, min(5, base_final)) if base_final is not None else None
 
+        # Word scales shown on the site (route_scales.py). The numeric columns
+        # above are kept so the daily CSV history stays comparable.
+        end_altitude = float(row["end_altitude"])
+        danger = _perill_level(zone_data, end_altitude)
+        seguretat = safety_level(row["terreny"], danger, bool(rating_vent))
+        neu = snow_level(rating_neu)
+        qualitat, motius = route_quality(
+            signals,
+            float(row["start_altitude"]),
+            end_altitude,
+            _orientation_key(row["orientation"]),
+            zona_meteo.replace("zona_", ""),
+        )
+
         records.append(
             {
                 "route_index_global": int(row["route_index_global"]),
@@ -171,6 +189,12 @@ def generate_records(data, routes):
                 "rating_perill": rating_perill,
                 "rating_vent": rating_vent if rating_perill is not None else None,
                 "rating_final": rating_final,
+                "perill_grau": danger,
+                "seguretat": seguretat,
+                "neu": neu if seguretat is not None else None,
+                "qualitat": qualitat if seguretat is not None else None,
+                "qualitat_motius": " · ".join(motius) if seguretat is not None else None,
+                "estrelles": stars(seguretat, neu, qualitat),
             }
         )
 

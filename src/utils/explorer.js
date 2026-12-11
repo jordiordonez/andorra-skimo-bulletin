@@ -1,3 +1,5 @@
+import { compareByStars } from "./scales.js";
+
 export const SECTORS = [
   { id: "zona_nord", name: "Nord", number: "01" },
   { id: "zona_centre", name: "Centre", number: "02" },
@@ -17,7 +19,7 @@ export const normalizeSearch = (value) =>
     .toLocaleLowerCase("ca")
     .trim();
 export const isRecommended = (route) =>
-  route.ratings_available === true && Number(route.rating_final) > 0;
+  route.ratings_available === true && Number(route.estrelles) > 0;
 
 export function selectRoutes(routes, filters, view, saved) {
   const query = normalizeSearch(filters.search);
@@ -55,10 +57,13 @@ export function sortExplorerRoutes(routes, sort) {
         (parseFloat(a.elevation_gain) || Infinity) -
         (parseFloat(b.elevation_gain) || Infinity)
       );
-    const field = sort === "snow" ? "rating_neu" : "rating_final";
-    const aValue = a.ratings_available ? Number(a[field]) : -1;
-    const bValue = b.ratings_available ? Number(b[field]) : -1;
-    return bValue - aValue || a.route_name.localeCompare(b.route_name, "ca");
+    const byName = a.route_name.localeCompare(b.route_name, "ca");
+    if (a.ratings_available !== b.ratings_available)
+      return a.ratings_available ? -1 : 1;
+    if (!a.ratings_available) return byName;
+    if (sort === "snow")
+      return Number(b.rating_neu) - Number(a.rating_neu) || byName;
+    return compareByStars(a, b) || byName;
   });
 }
 

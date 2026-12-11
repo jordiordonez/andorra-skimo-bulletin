@@ -1,37 +1,48 @@
 import Icon from "./Icon";
+import {
+  DANGER_LABEL,
+  SAFETY_LABEL,
+  TERRAINS,
+  safetyLevel,
+} from "../utils/scales";
 
-// Mirrors scripts/generate_butlleti_csv.py (_rating_perill): keep both in step.
-const DANGER = [
-  [1, "Feble"],
-  [2, "Moderat"],
-  [3, "Marcat"],
-  [4, "Fort"],
-  [5, "Molt fort"],
-];
-const TERRAIN = [
-  ["Simple", 1],
-  ["Exigent", 1.5],
-  ["Complex", 2],
-];
-const terrainIndex = (level, factor) =>
-  Math.max(0, Math.floor(5 - factor * level));
-const SAFETY_SCALE = [
-  [4, "Condicions favorables", "Terreny poc complex i perill baix."],
-  [3, "Cal precaució", "Terreny o perill moderats."],
-  [2, "Molta precaució", "Terreny exigent o perill marcat."],
-  [1, "Condicions perilloses", "Terreny molt exposat amb perill alt."],
-  [0, "No recomanable", "La combinació de terreny i perill és excessiva."],
+const SAFETY_MEANING = [
+  ["normal", "Les condicions habituals de la muntanya hivernal."],
+  ["extra", "Cal més experiència, marges més amplis i triar bé el traçat."],
+  ["no", "La combinació de terreny i perill és excessiva per sortir-hi."],
 ];
 const SNOW_SCALE = [
-  [5, "25 cm o més"],
-  [4, "20 cm"],
-  [3, "15 cm"],
-  [2, "10 cm"],
-  [1, "5 cm"],
-  [0, "Sense neu contínua a la sortida o al cim"],
+  ["ben_nevada", "Ben nevada", "25 cm o més"],
+  ["suficient", "Neu suficient", "15 a 20 cm"],
+  ["justa", "Neu justa", "5 a 10 cm"],
+  ["sense", "Sense neu", "Sense neu contínua a la sortida o al cim"],
+];
+const QUALITY_SCALE = [
+  [
+    "bona",
+    "Bona",
+    "Neu recent (15 cm o més caiguts), mantell tou, o neu primavera amb bon regel nocturn.",
+  ],
+  [
+    "irregular",
+    "Irregular",
+    "Neu treballada pel vent, mantell molt variable, humidificació, una mica de pluja, regel feble o neu recent sobre crosta.",
+  ],
+  [
+    "dolenta",
+    "Dolenta",
+    "Crosta dura o gel, pluja, mantell humit de manera generalitzada o nit sense regel.",
+  ],
+];
+const STAR_EXAMPLES = [
+  [5, "Precaució normal, ben nevada i qualitat bona."],
+  [4, "Precaució normal i ben nevada, sense dades de qualitat."],
+  [3, "Precaució extra i ben nevada: és el màxim amb precaució extra."],
+  [1, "Precaució extra amb neu justa."],
+  [0, "No recomanada, o sense neu a la ruta."],
 ];
 const Level = ({ value }) => (
-  <span className={`method-level level-${value}`}>{value}</span>
+  <span className={`method-word ${value}`}>{SAFETY_LABEL[value]}</span>
 );
 
 export default function Legend() {
@@ -57,92 +68,136 @@ export default function Legend() {
       <div className="method-accordions">
         <details>
           <summary>
-            Com s’ordenen les rutes? <Icon name="chevron" size={18} />
+            Què volen dir les estrelles? <Icon name="chevron" size={18} />
           </summary>
           <p>
-            L’índex orientatiu combina un índex de quantitat de neu i un índex
-            de terreny–perill. Pren el menor dels dos i resta 0,5 si hi ha
-            coincidència amb orientacions assenyalades. No és una probabilitat
-            d’allau ni una certificació de seguretat.
+            Cada ruta rep tres valoracions amb paraules:{" "}
+            <strong>seguretat</strong>, <strong>neu</strong> i{" "}
+            <strong>qualitat</strong>. Les estrelles les resumeixen per poder
+            ordenar les rutes del dia. No són una probabilitat d’allau ni una
+            certificació de seguretat, i no tenen res a veure amb l’escala de
+            perill d’1 a 5 del butlletí.
+          </p>
+          <ul className="method-scale">
+            {STAR_EXAMPLES.map(([value, text]) => (
+              <li key={value}>
+                <span className="method-stars">
+                  {"★".repeat(value)}
+                  <i>{"★".repeat(5 - value)}</i>
+                </span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="method-formula">
+            Precaució normal 2 punts, extra 1 · Ben nevada 2, suficient 1, justa
+            0 · Qualitat bona +1, dolenta −1 · sempre entre 1 i 5, i com a màxim
+            3 amb precaució extra
           </p>
           <p>
-            Si el butlletí ha caducat o falta el nivell de perill, la valoració
-            no es mostra. La selecció del dia inclou només rutes amb valoració
-            vigent superior a zero.
-          </p>
-          <p className="method-formula">
-            índex = mínim (neu, terreny–perill) − 0,5 si hi ha orientacions
-            assenyalades · sempre entre 0 i 5
+            A igualtat d’estrelles, passa al davant la ruta amb el nivell de
+            seguretat més favorable, després la que no té vessants exposats i
+            després la de millor qualitat. Si el butlletí ha caducat o no
+            publica el grau de perill, no es mostra cap valoració.
           </p>
         </details>
         <details>
           <summary>
-            Com es calcula l’índex de terreny–perill?{" "}
-            <Icon name="chevron" size={18} />
+            Com es decideix la seguretat? <Icon name="chevron" size={18} />
           </summary>
           <p>
             Creuem la complexitat del terreny de la ruta (classificació ATES)
-            amb el grau de perill del butlletí del dia, seguint la lògica de
-            l’<strong>Avaluator</strong> d’Avalanche Canada: com més complex és
-            el terreny, més penalitza cada grau de perill.
+            amb el grau de perill del butlletí del dia, seguint les tres zones
+            de l’<strong>Avaluator</strong> d’Avalanche Canada. Cap nivell vol
+            dir «segur».
           </p>
+          <ul className="method-scale">
+            {SAFETY_MEANING.map(([value, text]) => (
+              <li key={value}>
+                <Level value={value} />
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
           <div className="method-table-wrap">
             <table className="method-table">
-              <caption>Índex de terreny–perill segons terreny i perill</caption>
+              <caption>
+                Nivell de seguretat segons perill, terreny i vessants exposats
+              </caption>
               <thead>
                 <tr>
-                  <th scope="col">Perill del butlletí</th>
-                  {TERRAIN.map(([name]) => (
-                    <th scope="col" key={name}>
+                  <th scope="col" rowSpan="2">
+                    Perill
+                  </th>
+                  {TERRAINS.map(([key, name]) => (
+                    <th scope="colgroup" colSpan="2" key={key}>
                       {name}
                     </th>
                   ))}
                 </tr>
+                <tr>
+                  {TERRAINS.flatMap(([key]) => [
+                    <th scope="col" key={`${key}-a`}>
+                      Sense
+                    </th>,
+                    <th scope="col" key={`${key}-b`}>
+                      Exposat
+                    </th>,
+                  ])}
+                </tr>
               </thead>
               <tbody>
-                {DANGER.map(([level, name]) => (
-                  <tr key={level}>
+                {[1, 2, 3, 4, 5].map((danger) => (
+                  <tr key={danger}>
                     <th scope="row">
-                      {level} · {name}
+                      {danger} · {DANGER_LABEL[danger]}
                     </th>
-                    {TERRAIN.map(([terrain, factor]) => (
-                      <td key={terrain}>
-                        <Level value={terrainIndex(level, factor)} />
-                      </td>
-                    ))}
+                    {TERRAINS.flatMap(([key]) =>
+                      [false, true].map((exposed) => {
+                        const value = safetyLevel(key, danger, exposed);
+                        return (
+                          <td
+                            key={`${key}-${exposed}`}
+                            className={`cell-${value}`}
+                            title={SAFETY_LABEL[value]}
+                          >
+                            {
+                              { normal: "Normal", extra: "Extra", no: "No" }[
+                                value
+                              ]
+                            }
+                          </td>
+                        );
+                      }),
+                    )}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
           <p>
-            Càlcul: 5 − grau en terreny simple, 5 − 1,5 × grau en terreny
-            exigent i 5 − 2 × grau en terreny complex, arrodonit cap avall i
-            mai per sota de zero. Quan el butlletí dona un grau diferent per
-            sobre i per sota d’una cota, fem servir el que correspon al punt més
-            alt de la ruta.
+            <strong>Vessants exposats.</strong> El butlletí assenyala en quines
+            orientacions es concentra el perill de cada sector. Si algun vessant
+            de la ruta mira cap a una d’aquestes orientacions, la ruta es valora
+            com si el perill fos un grau més alt: és la columna «Exposat» de la
+            taula. Passa sovint, perquè molts dies el butlletí assenyala gairebé
+            totes les orientacions. La fitxa de cada ruta diu quins vessants hi
+            coincideixen, i el detall és al butlletí oficial.
           </p>
-          <ul className="method-scale">
-            {SAFETY_SCALE.map(([value, title, detail]) => (
-              <li key={value}>
-                <Level value={value} />
-                <span>
-                  <strong>{title}.</strong> {detail}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <p>
+            Quan el butlletí dona un grau diferent per sobre i per sota d’una
+            cota, fem servir el que correspon al punt més alt de la ruta.
+          </p>
           <figure className="method-figure">
             <img
-              src={`${import.meta.env.BASE_URL}assets/avaluator_index.jpg`}
-              alt="Gràfic de l’Avaluator: perill del butlletí a l’eix vertical, complexitat del terreny a l’horitzontal, i les franges diagonals que hi situen els nostres nivells de 0 a 4."
+              src={`${import.meta.env.BASE_URL}assets/avaluator-original.jpg`}
+              alt="Avaluator v2.0 Trip Planner d’Avalanche Canada: el grau de perill a l’eix vertical i la complexitat del terreny a l’horitzontal delimiten tres zones, precaució, precaució extra i no recomanat."
               loading="lazy"
-              width="1062"
-              height="663"
+              width="1200"
+              height="900"
             />
             <figcaption>
-              Els nostres nivells situats sobre l’Avaluator v2.0 Trip Planner.
-              Adaptació pròpia; gràfic original © 2010{" "}
+              Avaluator v2.0 Trip Planner, © 2010{" "}
               <a
                 href="https://www.avalanche.ca"
                 target="_blank"
@@ -150,14 +205,14 @@ export default function Legend() {
               >
                 Avalanche Canada
               </a>
-              .
+              . La nostra taula n’és una adaptació pròpia i no és una eina
+              d’Avalanche Canada.
             </figcaption>
           </figure>
         </details>
         <details>
           <summary>
-            Com es calcula l’índex de quantitat de neu?{" "}
-            <Icon name="chevron" size={18} />
+            Com es valora la neu? <Icon name="chevron" size={18} />
           </summary>
           <p>
             Mirem el gruix de neu al <strong>punt més baix de la ruta</strong>,
@@ -167,48 +222,62 @@ export default function Legend() {
             l’arrodonim a 5 cm.
           </p>
           <ul className="method-scale">
-            {SNOW_SCALE.map(([value, title]) => (
-              <li key={value}>
-                <Level value={value} />
-                <span>{title}</span>
+            {SNOW_SCALE.map(([key, title, detail]) => (
+              <li key={key}>
+                <span className={`method-word snow-${key}`}>{title}</span>
+                <span>{detail}</span>
               </li>
             ))}
           </ul>
           <p>
             <strong>Criteri conservador.</strong> Si la ruta té algun vessant
             amb component sud, fem servir la taula de solana, que sol tenir
-            menys neu; si no, la d’obaga. L’índex és zero quan la sortida queda
-            per sota del límit del mantell continu, o quan no hi ha neu a la
-            sortida o al cim.
+            menys neu; si no, la d’obaga. Sense neu contínua a la sortida o al
+            cim, la ruta té zero estrelles.
           </p>
         </details>
         <details>
           <summary>
-            Què són les orientacions assenyalades?{" "}
+            Com es valora la qualitat de la neu?{" "}
             <Icon name="chevron" size={18} />
           </summary>
           <p>
-            El butlletí indica en quines orientacions es concentren els
-            problemes d’allaus de cada sector. Si alguna orientació de la ruta
-            hi coincideix, la fitxa ho avisa i l’índex orientatiu baixa 0,5
-            punts, perquè una ruta sense vessants assenyalats passi al davant
-            d’una altra d’equivalent que en té.
+            La qualitat surt del text del butlletí, que està escrit amb un
+            catàleg tancat de frases. Reconeixem cada frase amb regles fixes,
+            sense intel·ligència artificial, i en traiem el tipus de neu i on
+            s’aplica: sector, orientació i altitud.
+          </p>
+          <ul className="method-scale">
+            {QUALITY_SCALE.map(([key, title, detail]) => (
+              <li key={key}>
+                <span className={`method-word quality-${key}`}>{title}</span>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+          <p>
+            Una condició compta per a una ruta quan cobreix almenys la meitat
+            del seu desnivell; si n’hi ha de contràries, mana la pitjor. Les
+            previsions de nevada no compten com a neu recent. Si el butlletí no
+            diu res aplicable, la fitxa ho indica i les estrelles no canvien.
+          </p>
+          <p>
+            <strong>Només ordena.</strong> La qualitat suma o resta una estrella
+            però mai canvia el nivell de seguretat: la millor neu pols sol
+            coincidir amb més perill. És una lectura d’un text breu i general, i
+            molts dies és la mateixa per a tot un sector.
           </p>
         </details>
         <details>
           <summary>
-            Què volen dir les dades de neu? <Icon name="chevron" size={18} />
+            Què fa la intel·ligència artificial?{" "}
+            <Icon name="chevron" size={18} />
           </summary>
           <p>
-            El gruix prové de les taules oficials per sector, cota i orientació.
-            L’índex de quantitat estima disponibilitat de neu amb les cotes de
-            la ruta; no mesura la qualitat del lliscament ni garanteix
-            continuïtat del mantell.
-          </p>
-          <p>
-            La interpretació amb IA resumeix el text de qualitat de la neu i
-            conserva fragments de la font. Pot contenir errors i no modifica el
-            grau de perill oficial.
+            Només redacta el resum de la secció «Quina neu hi trobaràs?» a
+            partir del text del butlletí, i hi conserva fragments literals de la
+            font. Pot contenir errors. No intervé en les estrelles, ni en la
+            seguretat, ni en la qualitat de cada ruta.
           </p>
         </details>
         <details>

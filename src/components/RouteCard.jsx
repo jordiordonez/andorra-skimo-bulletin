@@ -2,15 +2,52 @@ import { useState } from "react";
 import Icon from "./Icon";
 import WeatherDisplay from "./WeatherDisplay";
 import { sectorName, terrainName, routeId } from "../utils/explorer";
+import {
+  DANGER_LABEL,
+  QUALITY_LABEL,
+  SAFETY_LABEL,
+  SNOW_LABEL,
+  isExposed,
+} from "../utils/scales";
+
+function Stars({ value }) {
+  return (
+    <span
+      className={`route-stars ${value === 0 ? "none" : ""}`}
+      role="img"
+      aria-label={`${value} de 5 estrelles`}
+    >
+      {[1, 2, 3, 4, 5].map((star) => (
+        <svg
+          key={star}
+          className={star <= value ? "on" : ""}
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          aria-hidden="true"
+        >
+          <path d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9Z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
 
 export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const available = route.ratings_available === true;
   const id = routeId(route);
-  const score = available
-    ? Number(route.rating_final).toFixed(1).replace(".", ",")
-    : "—";
+  const exposed = isExposed(route);
+  const verdict = !available
+    ? "Sense valoració actual"
+    : route.seguretat === "no"
+      ? "No recomanada avui"
+      : route.neu === "sense"
+        ? "Sense neu a la ruta"
+        : route.estrelles >= 4
+          ? "Bona opció avui"
+          : "Possible amb reserves";
   const copyName = async () => {
     try {
       await navigator.clipboard.writeText(route.route_name);
@@ -71,18 +108,35 @@ export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
         </div>
       </dl>
       <div className={`route-assessment ${available ? "assessed" : ""}`}>
-        <div>
-          <span className="detail-label">Índex orientatiu</span>
-          <p>
-            {available
-              ? "Calculat amb el butlletí vigent"
-              : "Sense valoració actual"}
-          </p>
+        <div className="assessment-head">
+          <div>
+            <span className="detail-label">Valoració del dia</span>
+            <p>{verdict}</p>
+          </div>
+          {available ? (
+            <Stars value={route.estrelles} />
+          ) : (
+            <span className="route-score">—</span>
+          )}
         </div>
-        <span className="route-score">
-          {score}
-          {available && <small>/5</small>}
-        </span>
+        {available && (
+          <ul className="assessment-tags">
+            <li className={`tag-safety ${route.seguretat}`}>
+              {SAFETY_LABEL[route.seguretat]}
+            </li>
+            <li className={`tag-snow ${route.neu}`}>{SNOW_LABEL[route.neu]}</li>
+            {route.qualitat && route.neu !== "sense" && (
+              <li className={`tag-quality ${route.qualitat}`}>
+                {QUALITY_LABEL[route.qualitat]}
+              </li>
+            )}
+            {exposed && (
+              <li className="tag-exposed">
+                <Icon name="alert" size={13} /> Vessants exposats
+              </li>
+            )}
+          </ul>
+        )}
       </div>
       <details className="route-details">
         <summary>
@@ -109,19 +163,42 @@ export default function RouteCard({ route, weather, saved, onSave, onOpen }) {
           {available && (
             <div className="assessment-detail">
               <p>
-                Quantitat de neu <strong>{route.rating_neu}/5</strong>
+                Seguretat <strong>{SAFETY_LABEL[route.seguretat]}</strong>
+                <small>
+                  Terreny {terrainName(route.terreny).toLowerCase()} amb perill{" "}
+                  {route.perill_grau} ({DANGER_LABEL[route.perill_grau]})
+                  {exposed && ", llegit un grau més pels vessants exposats"}
+                </small>
               </p>
               <p>
-                Índex terreny–perill <strong>{route.rating_perill}/5</strong>
-              </p>
-              <p>
-                Orientacions assenyalades{" "}
+                Vessants exposats{" "}
                 <strong>
-                  {route.rating_vent || "Cap coincidència indicada"}
+                  {exposed
+                    ? route.rating_vent.replaceAll("+", " · ")
+                    : "Cap segons el butlletí"}
                 </strong>
               </p>
+              <p>
+                Neu <strong>{SNOW_LABEL[route.neu]}</strong>
+                <small>Gruix estimat al punt més baix de la ruta</small>
+              </p>
+              <p>
+                Qualitat{" "}
+                <strong>
+                  {route.neu === "sense"
+                    ? "—"
+                    : route.qualitat
+                      ? { bona: "Bona", irregular: "Irregular", dolenta: "Dolenta" }[
+                          route.qualitat
+                        ]
+                      : "El butlletí no en parla"}
+                </strong>
+                {route.qualitat && route.qualitat_motius && (
+                  <small>Segons el butlletí: {route.qualitat_motius}</small>
+                )}
+              </p>
               <a href="#metodologia">
-                Com llegir aquests índexs <Icon name="arrow" size={15} />
+                Com es calculen les estrelles <Icon name="arrow" size={15} />
               </a>
             </div>
           )}

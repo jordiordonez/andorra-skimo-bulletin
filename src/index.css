@@ -1003,10 +1003,6 @@ h2 {
   color: var(--muted);
 }
 .route-assessment {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
   background: #f4f5f1;
   border-radius: 6px;
   padding: 12px 13px;
@@ -1031,7 +1027,95 @@ h2 {
   padding-left: 2px;
 }
 .route-assessment.assessed {
-  background: #edf3dd;
+  background: #f1f4e8;
+}
+.assessment-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.route-stars {
+  display: inline-flex;
+  gap: 1px;
+  flex: none;
+}
+.route-stars svg {
+  fill: #d3d9cb;
+}
+.route-stars svg.on {
+  fill: #c98a12;
+}
+.assessment-tags {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.assessment-tags li,
+.method-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  background: #e4e9dc;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tag-safety.normal,
+.method-word.normal,
+.cell-normal {
+  background: #cfe58a;
+}
+.tag-safety.extra,
+.method-word.extra,
+.cell-extra {
+  background: #f6df94;
+}
+.tag-safety.no,
+.method-word.no,
+.cell-no {
+  background: #e7a393;
+}
+.tag-snow.sense,
+.method-word.snow-sense {
+  background: #e7a393;
+}
+.tag-quality.bona,
+.method-word.quality-bona,
+.method-word.snow-ben_nevada {
+  background: #d6ebf0;
+}
+.tag-quality.dolenta,
+.method-word.quality-dolenta {
+  background: #ead9cf;
+}
+.assessment-tags .tag-exposed {
+  background: transparent;
+  border: 1px solid #b44e38;
+  color: #8f3a28;
+}
+.method-word {
+  flex: none;
+  min-width: 108px;
+  justify-content: center;
+}
+.method-stars {
+  flex: none;
+  min-width: 84px;
+  color: #c98a12;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+.method-stars i {
+  font-style: normal;
+  color: #d3d9cb;
 }
 .route-details {
   margin-top: 9px;
@@ -1084,9 +1168,15 @@ details[open] > summary > svg {
 }
 .assessment-detail p {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 0 10px;
   margin-bottom: 8px;
+}
+.assessment-detail p small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 10px;
 }
 .assessment-detail p strong {
   font-weight: 500;
@@ -1266,9 +1356,17 @@ details[open] > summary > svg {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.method-table td {
+  font-size: 11px;
+  border-left: 2px solid #f7f8f3;
+}
+.method-table thead tr:last-child th {
+  font-size: 9px;
+  padding-top: 0;
+}
 .method-table th,
 .method-table td {
-  padding: 8px 10px;
+  padding: 8px 8px;
   border-bottom: 1px solid var(--line);
   text-align: center;
   font-weight: 500;

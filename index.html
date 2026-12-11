@@ -4,17 +4,66 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Skimo Andorra — Neu, condicions i rutes de muntanya</title>
+    <title>Skimo Andorra — Neu, allaus i rutes d’esquí de muntanya</title>
 
     <meta
       name="description"
-      content="Abans de pujar, llegeix la muntanya. Consulta la neu i el perill d’allaus d’Andorra, explora 121 itineraris i desa les teves rutes."
+      content="Abans de pujar, llegeix la muntanya. Consulta la neu i el perill d’allaus d’Andorra, explora 121 itineraris d’esquí de muntanya amb mapa i GPX."
     />
     <meta name="theme-color" content="#183e38" />
+
+    <!-- Public address: when a custom domain replaces it, change it here,
+         in public/sitemap.xml and in public/privacitat.html. -->
+    <link rel="canonical" href="https://jordiordonez.github.io/andorra-skimo-bulletin/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skimo Andorra" />
+    <meta property="og:locale" content="ca_ES" />
+    <meta property="og:url" content="https://jordiordonez.github.io/andorra-skimo-bulletin/" />
+    <meta
+      property="og:title"
+      content="Skimo Andorra — Neu, condicions i rutes d’esquí de muntanya"
+    />
+    <meta
+      property="og:description"
+      content="Consulta la neu i el perill d’allaus d’Andorra i explora 121 itineraris d’esquí de muntanya amb mapa, GPX i valoració del dia."
+    />
+    <meta property="og:image" content="https://jordiordonez.github.io/andorra-skimo-bulletin/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Un grup d’esquiadors de muntanya puja en fila per un vessant nevat."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Skimo Andorra",
+        "alternateName": "Andorra Skimo Bulletin",
+        "url": "https://jordiordonez.github.io/andorra-skimo-bulletin/",
+        "inLanguage": "ca",
+        "description": "Neu, perill d’allaus i 121 itineraris d’esquí de muntanya a Andorra, amb mapa, GPX i valoració del dia a partir del butlletí oficial.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Solucions Digitals JOA, SLU"
+        }
+      }
+    </script>
 
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Skimo Andorra</h1>
+      <p>
+        Neu, perill d’allaus i 121 itineraris d’esquí de muntanya a Andorra.
+        Aquesta eina necessita JavaScript per mostrar el butlletí i les rutes.
+        El butlletí oficial és a
+        <a href="https://meteo.ad/estatneu">meteo.ad/estatneu</a>.
+      </p>
+      <p><a href="privacitat.html">Política de privacitat</a></p>
+    </noscript>
     <script type="module" src="src/main.jsx"></script>
   </body>
 </html>

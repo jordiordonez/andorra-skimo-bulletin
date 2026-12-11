@@ -204,6 +204,10 @@ Leaflet 1.9.4 is loaded on demand from jsDelivr with integrity checks. The map d
 
 Nothing is requested from a third party when the page opens: the font is bundled (`@fontsource-variable/dm-sans`), Google Analytics loads only after the visitor accepts the consent banner (`src/utils/consent.js`, choice kept in `localStorage`, withdrawable from the footer, which also removes Google's cookies), and the Open-Meteo forecast is requested when a visitor first opens a route's details. The map, AR+I route data and jsDelivr are requested when a route dialog is opened. `public/privacitat.html` describes all of it; update that page before adding any new service.
 
+### Search engines
+
+`index.html` carries the canonical address, Open Graph tags, a sharing image (`public/og-image.jpg`) and `WebSite` structured data; `public/sitemap.xml` lists the two pages. The public address is written in three files (`index.html`, `public/sitemap.xml`, `public/privacitat.html`): change all three when a custom domain is added. A `robots.txt` here would be ignored, because crawlers only read it at the root of the host (`jordiordonez.github.io/robots.txt`), which belongs to another repository; without one, everything may be crawled. The site is a single page, so routes have no address of their own and are not indexed individually.
+
 ### Interface
 
 Catalan alpine visual identity; visible accent-insensitive search; sector, valley and ATES filters; numeric sorting; saved routes stored only in the browser; progressively loaded route cards. Bulletin validity and unknown danger levels remain explicit. Weather loads separately so it cannot delay the catalogue.

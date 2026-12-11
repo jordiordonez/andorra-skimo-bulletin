@@ -1,5 +1,5 @@
 {
-  "timestamp_scraping": "2026-12-11T09:36:02.334288+00:00",
+  "timestamp_scraping": "2026-12-11T09:39:44.863492+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
     "data_elaboracio": "10/12/2026 16:32",
@@ -92,17 +92,18 @@
     }
   },
   "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Sobretot al nord cauran localment fins a 10 cm de neu per sobre dels 2500 m aproximadament. El vent serà, prop dels cims, de moderat a fort. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
-  "qualitat_neu_text": "/ col-sm-5 row",
+  "qualitat_neu_text": null,
   "validation": {
     "status": "partial",
     "warnings": [
       "Nivell de perill no disponible: nord",
       "Nivell de perill no disponible: centre",
-      "Nivell de perill no disponible: sud"
+      "Nivell de perill no disponible: sud",
+      "El butlletí no conté text de qualitat de la neu."
     ]
   },
   "snow_quality": {
-    "source_hash": "f95c5a637b60839c488253613d17b1cbb91d19922d73ee5e34a87caeb56397dc",
+    "source_hash": "784df86da9925de2b7ac68213ba7505e34192e1f1aa3ff88301d83639cf6b697",
     "source_date": "10/12/2026 16:32",
     "model": "gpt-4.1-mini",
     "prompt_version": "1",

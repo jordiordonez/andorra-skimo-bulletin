@@ -1,11 +1,11 @@
 {
-  "timestamp_scraping": "2026-12-10T05:30:07.639978",
+  "timestamp_scraping": "2026-12-11T07:27:47.446252",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "04/12/2026 13:36",
-    "valid_fins": "09/12/2026",
-    "pdf_url": "https://www.meteo.adhttps://www.meteo.ad/uploads/neu/estatNeu1675.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_04122026133656.jpg"
+    "data_elaboracio": "10/12/2026 16:32",
+    "valid_fins": "12/12/2026",
+    "pdf_url": "https://www.meteo.adhttps://www.meteo.ad/uploads/neu/estatNeu1677.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_10122026163210.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -86,10 +86,10 @@
   "neu_nova": {},
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que la nit de dissabte a diumenge es preveu una mica de neu, no serà suficient per començar a parlar d´estratificació del mantell.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_04122026133656.jpg"
+      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que divendres es preveu una mica de neu, no serà suficient per començar a parlar d´estratificació del mantell.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_10122026163210.jpg"
     }
   },
-  "estabilitat_text": "La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
+  "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Sobretot al nord cauran localment fins a 10 cm de neu per sobre dels 2500 m aproximadament. El vent serà, prop dels cims, de moderat a fort. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
   "qualitat_neu_text": ""
 }

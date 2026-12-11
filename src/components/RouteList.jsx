@@ -1,53 +1,71 @@
-import RouteCard from './RouteCard';
-import { getTopRoutes } from '../utils/routeRanking';
+import { useState } from "react";
+import RouteCard from "./RouteCard";
+import Icon from "./Icon";
+import { routeId } from "../utils/explorer";
 
-const RouteList = ({ routes, showTopOnly = false, weatherData = null }) => {
-  if (!routes || routes.length === 0) {
+export default function RouteList({
+  routes,
+  weatherData,
+  saved,
+  onSave,
+  onOpen,
+  view,
+  onReset,
+}) {
+  const [limit, setLimit] = useState(12);
+  if (!routes.length)
     return (
-      <div className="text-center py-8">
-        <div className="text-gray-500 mb-2">🏔️</div>
-        <p className="text-gray-600">No routes found matching your filters.</p>
+      <div className="empty-state">
+        <span className="empty-icon">
+          <Icon name={view === "saved" ? "bookmark" : "compass"} size={30} />
+        </span>
+        <h3>
+          {view === "saved"
+            ? "La teva propera sortida comença aquí."
+            : view === "recommended"
+              ? "Avui no hi ha una selecció disponible."
+              : "Cap ruta amb aquests filtres."}
+        </h3>
+        <p>
+          {view === "saved"
+            ? "Toca el marcador d’una ruta per guardar-la i tornar-hi fàcilment des d’aquest navegador."
+            : view === "recommended"
+              ? "Calen dades vigents i suficients per ordenar les rutes. Pots continuar explorant el catàleg."
+              : "Prova un altre sector o una cerca més curta."}
+        </p>
+        <button className="button button-dark" onClick={onReset}>
+          Explora totes les rutes <Icon name="arrow" size={17} />
+        </button>
       </div>
     );
-  }
-
-  const eligible = routes.filter(route => route.ratings_available && Number(route.rating_final) > 0);
-  const displayRoutes = showTopOnly ? getTopRoutes(eligible, 3) : routes;
-  if (showTopOnly && !displayRoutes.length) return (
-    <p className="rounded-xl bg-amber-100 p-5 text-amber-950" role="status">
-      No current route recommendations are available. The bulletin may be expired, incomplete, or the ratings insufficient. Select All Routes to browse the catalogue.
-    </p>
-  );
-
   return (
-    <div className="space-y-4">
-      {showTopOnly && (
-        <div className="bg-gradient-to-r from-green-500 to-blue-600 text-white p-4 rounded-lg">
-          <h2 className="text-xl font-bold mb-1">🏆 Top 3 Recommended Routes</h2>
-          <p className="text-green-100 text-sm">Based on current conditions and ratings</p>
-        </div>
-      )}
-
-      <div className="grid gap-4">
-        {displayRoutes.map((route, index) => (
+    <>
+      <div className="route-grid">
+        {routes.slice(0, limit).map((route) => (
           <RouteCard
-            key={route.route_index_global || index}
+            key={routeId(route)}
             route={route}
-            rank={showTopOnly ? index + 1 : null}
-            weather={weatherData ? weatherData[route.zona_meteo] : null}
+            weather={weatherData?.[route.zona_meteo]}
+            saved={saved.includes(routeId(route))}
+            onSave={onSave}
+            onOpen={onOpen}
           />
         ))}
       </div>
-
-      {showTopOnly && routes.length > 3 && (
-        <div className="text-center">
-          <p className="text-white text-sm">
-            Showing top 3 of {routes.length} routes. Use filters to see more.
+      {routes.length > limit && (
+        <div className="load-more">
+          <p>
+            {limit} de {routes.length} rutes
           </p>
+          <button
+            className="button button-outline"
+            onClick={() => setLimit((value) => value + 12)}
+          >
+            Mostra’n {Math.min(12, routes.length - limit)} més{" "}
+            <Icon name="chevron" size={17} />
+          </button>
         </div>
       )}
-    </div>
+    </>
   );
-};
-
-export default RouteList;
+}

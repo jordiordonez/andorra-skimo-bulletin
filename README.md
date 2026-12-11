@@ -175,10 +175,17 @@ route_index_global,rating_neu,rating_perill,rating_vent,rating_final
 
 ### Known Limitations
 
-**Route Linking**: Cannot directly automate search on visor.allaus.ad due to browser security restrictions. Current implementation:
-- Opens visor.allaus.ad in new tab
-- Copies route name to clipboard
-- User manually pastes into search field
+**Route access**: “Veure ruta i mapa” opens an in-app dialog with the selected official trail, description and waypoints, without requiring a second search. Links such as `#ruta-0` reopen that route and can be shared. The public Visor itself currently does not consume a route URL parameter (checked 2026-12-11); its external link opens the general map.
+
+The dialog reads the same public, anonymous GET endpoints used by visor.allaus.ad. It matches route names and valleys, disambiguates variants with route metrics, and asks the visitor to choose when identity is ambiguous. No arbitrary first-match fallback is used. The truncated Banyell/Sorteny legacy name has a documented exact alias. Differences in published distance are shown explicitly.
+
+**GPX download**: the dialog offers “Descarrega el GPX”. The file is built in the browser (`src/utils/gpx.js`) from the AR+I geometry already loaded for the map: one track per trail (main ascent first, then descents and variants) with elevation, plus the route waypoints. It carries AR+I attribution and no avalanche information. Nothing is stored or uploaded.
+
+Leaflet 1.9.4 is loaded on demand from jsDelivr with integrity checks. The map displays AR+I route geometry and waypoints on OpenStreetMap; it does **not** reproduce official avalanche or ATES layers. Attribution remains visible. External API/CDN failures leave a readable fallback and a link to the official Visor.
+
+### Interface
+
+Catalan alpine visual identity; visible accent-insensitive search; sector, valley and ATES filters; numeric sorting; saved routes stored only in the browser; progressively loaded route cards. Bulletin validity and unknown danger levels remain explicit. Weather loads separately so it cannot delay the catalogue.
 
 ## ⚠️ Safety Disclaimer
 
@@ -333,3 +340,20 @@ pot consumir tokens, però no desa ni publica dades de prova; no s'executa en
 les actualitzacions diàries programades. Un error genera un avís i no impedeix
 publicar les dades oficials. També es pot executar manualment amb les variables
 d'entorn configurades.
+
+**Revisió de l'11/12/2026 (tarda):** completat el que quedava pendent.
+
+- L'extractor s'ha executat sobre l'HTML real de [meteo.ad/estatneu](https://meteo.ad/estatneu)
+  baixat aquell dia: dates, tres taules de gruixos i dues orientacions llegides
+  correctament. El butlletí no publicava grau de perill ni text de qualitat (no
+  hi havia prou neu), i així consta a `validation`.
+- `scripts/update_bulletin.py` executat de veritat: `latest.json` generat amb
+  les 121 rutes. Sense text de qualitat, la IA queda en `insufficient_text` i no
+  es fa cap petició.
+- `npm ci`, `npm test` (24 proves), `npm run lint` i `npm run build` superats
+  en una còpia fora de OneDrive. Amb Node 22.11 el build funciona però Vite
+  avisa: cal Node 22.12 o superior.
+- Exportació GPX provada amb les 128 rutes del catàleg públic d'AR+I: totes
+  generen XML vàlid amb altitud.
+- Pendent: la interpretació amb IA no s'ha vist mai amb una resposta real,
+  perquè encara no hi ha hagut cap butlletí amb text de qualitat.

@@ -1,311 +1,454 @@
-import { useState, useEffect } from 'react';
-import { getAllData } from './utils/dataLoader';
-import { filterRoutes, getUniqueZones, sortRoutes } from './utils/routeRanking';
-import FilterPanel from './components/FilterPanel';
-import Legend from './components/Legend';
-import RouteList from './components/RouteList';
-import RatingLegend from './components/RatingLegend';
-import SnowQuality from './components/SnowQuality';
+import { useState, useEffect } from "react";
+import { getAllData } from "./utils/dataLoader";
+import { fetchAllWeather } from "./utils/weatherService";
+import { bulletinStatus } from "./utils/bulletinStatus";
+import { getUniqueZones } from "./utils/routeRanking";
+import {
+  isRecommended,
+  readSavedRoutes,
+  selectRoutes,
+  sortExplorerRoutes,
+} from "./utils/explorer";
+import FilterPanel from "./components/FilterPanel";
+import Legend from "./components/Legend";
+import RouteList from "./components/RouteList";
+import SnowQuality from "./components/SnowQuality";
+import ConditionsOverview from "./components/ConditionsOverview";
+import Icon from "./components/Icon";
+import RouteDialog from "./components/RouteDialog";
+import heroImage from "./assets/hero.png";
 
 function App() {
   const [data, setData] = useState({
     butlleti: null,
-    visor: null,
-    routes: null,
-    weatherData: null
+    routes: [],
+    weatherData: null,
   });
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [now, setNow] = useState(() => new Date());
   const [filters, setFilters] = useState({});
   const [showFilters, setShowFilters] = useState(false);
-  const [showLegend, setShowLegend] = useState(false);
-  const [viewMode, setViewMode] = useState('top3'); // 'top3' or 'all'
-  const [sortBy, setSortBy] = useState('final'); // 'final', 'safety', 'snow', 'wind'
+  const [view, setView] = useState("all");
+  const [sortBy, setSortBy] = useState("name");
+  const [saved, setSaved] = useState(() => {
+    try {
+      return readSavedRoutes(globalThis.localStorage);
+    } catch {
+      return [];
+    }
+  });
+  const [storageError, setStorageError] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [selectedId, setSelectedId] = useState(
+    () => window.location.hash.match(/^#ruta-(\d+)$/)?.[1] || null,
+  );
+  useEffect(() => {
+    const sync = () =>
+      setSelectedId(window.location.hash.match(/^#ruta-(\d+)$/)?.[1] || null);
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
+  const openRoute = (route) => {
+    const id = String(route.route_index_global);
+    history.pushState(null, "", `#ruta-${id}`);
+    setSelectedId(id);
+  };
+  const closeRoute = () => {
+    history.replaceState(null, "", "#rutes");
+    setSelectedId(null);
+  };
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        const allData = await getAllData();
-        setData(allData);
-
-        if (!allData.routes) {
-          setError('Could not load route data');
-        }
-      } catch (err) {
-        setError('Failed to load data: ' + err.message);
-      } finally {
+    let active = true;
+    getAllData({ includeWeather: false })
+      .then((result) => {
+        if (!active) return;
+        setData((previous) => ({
+          ...result,
+          weatherData: previous.weatherData,
+        }));
+        setError(!result.routes);
         setLoading(false);
-      }
+      })
+      .catch(() => {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+      });
+    fetchAllWeather()
+      .then((weather) => {
+        if (active)
+          setData((previous) => ({ ...previous, weatherData: weather }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
     };
-
-    loadData();
+  }, [attempt]);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(timer);
   }, []);
 
-  const filteredRoutes = data.routes ? filterRoutes(data.routes, filters) : [];
-  const sortedRoutes = filteredRoutes.length > 0 ? sortRoutes(filteredRoutes, sortBy) : [];
-  const zones = data.routes ? getUniqueZones(data.routes) : [];
-  const bulletinMetadata = data.butlleti?.metadata;
-  const ratingSourceDate = data.ratingSourceDate;
-
-  const updatedTime = bulletinMetadata?.data_elaboracio || ratingSourceDate || '—';
-  const nextUpdateTime = bulletinMetadata?.propera_actualitzacio || '—';
-
-  // Check if any filters are active
-  const hasActiveFilters = filters.search || (filters.zone && filters.zone !== 'all') || filters.minRatingFinal || filters.minRatingPerill || filters.minRatingNeu;
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-6xl mb-4">🏔️</div>
-          <div className="text-lg text-gray-600">Loading avalanche data...</div>
-        </div>
-      </div>
+  const toggleSaved = (id) => {
+    const next = saved.includes(id)
+      ? saved.filter((value) => value !== id)
+      : [...saved, id];
+    setSaved(next);
+    setSaveMessage(
+      next.includes(id)
+        ? "Ruta afegida a les teves desades."
+        : "Ruta retirada de les desades.",
     );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-        <div className="text-center">
-          <div className="text-6xl mb-4">⚠️</div>
-          <div className="text-lg text-red-600">{error}</div>
-        </div>
-      </div>
-    );
-  }
+    try {
+      localStorage.setItem("skimo-saved-routes", JSON.stringify(next));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
+  };
+  const current = bulletinStatus(data.butlleti, now).current;
+  const routes = (data.routes || []).map((route) =>
+    current ? route : { ...route, ratings_available: false },
+  );
+  const recommendations = routes.filter(isRecommended).length;
+  const results = sortExplorerRoutes(
+    selectRoutes(routes, filters, view, saved),
+    sortBy,
+  );
+  const metadata = data.butlleti?.metadata;
+  const savedCount = routes.filter((route) =>
+    saved.includes(String(route.route_index_global)),
+  ).length;
+  const reset = () => {
+    setFilters({});
+    setView("all");
+  };
+  const exploreSector = (sector) => {
+    setFilters({ sector });
+    setView("all");
+    document.getElementById("rutes")?.scrollIntoView({ behavior: "smooth" });
+  };
+  const openSaved = () => {
+    setView("saved");
+    setFilters({});
+    document.getElementById("rutes")?.scrollIntoView({ behavior: "smooth" });
+  };
+  const retry = () => {
+    setLoading(true);
+    setError(false);
+    setAttempt((value) => value + 1);
+  };
 
   return (
-    <div className="min-h-screen bg-blue-900">
-      {/* Hero Header */}
-      <header className="relative overflow-hidden min-h-screen flex items-center">
-        {/* Full-width Hero Background Image */}
-        <div className="absolute inset-0 bg-blue-900">
-          {/* You can replace this with your hero.png background */}
-          <div className="absolute inset-0 bg-[url('/src/assets/hero.png')] bg-cover bg-center bg-no-repeat opacity-30"></div>
-          <div className="absolute inset-0 bg-blue-800/40"></div>
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
-        </div>
-
-        <div className="relative w-full max-w-7xl mx-auto px-6 py-16 lg:py-20">
-          <div className="text-center">
-            <h1 className="text-6xl lg:text-8xl font-black mb-8 text-white">
-              Andorra Skimo Bulletin
-            </h1>
-            <p className="text-2xl lg:text-3xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-light">
-              Intelligent avalanche risk assessment and route recommendations
-              for the Pyrenees
-            </p>
-
-            {/* Stats Bar */}
-            <div className="flex flex-col sm:flex-row bg-white/10 backdrop-blur-md rounded-2xl px-6 sm:px-10 py-6 sm:space-x-10 text-white mb-8 w-full max-w-2xl mx-auto border border-white/15">
-              <div className="flex-1 text-center mb-4 sm:mb-0">
-                <div className="text-3xl font-bold">{data.routes?.length || 0}</div>
-                <div className="text-sm text-blue-200 font-medium">Routes</div>
-              </div>
-              <div className="hidden sm:block w-px bg-white/30 h-12"></div>
-              <div className="flex-1 text-center mb-4 sm:mb-0">
-                <div className="text-3xl font-bold">{zones.length}</div>
-                <div className="text-sm text-blue-200 font-medium">Zones</div>
-              </div>
-              <div className="hidden sm:block w-px bg-white/30 h-12"></div>
-              <div className="flex-1 text-center">
-                <div className="text-3xl font-bold text-amber-200">{data.bulletinStatus?.label || 'Unavailable'}</div>
-                <div className="text-sm text-blue-200 font-medium">Data</div>
-              </div>
-            </div>
-
-            {/* Bulletin Info */}
-            {bulletinMetadata && (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl text-white shadow-lg border border-white/10">
-                  <span className="text-2xl">📡</span>
-                  <div className="text-left leading-tight">
-                    <div className="text-sm uppercase tracking-wide text-blue-200">Updated</div>
-                    <div className="text-lg font-semibold">{updatedTime}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-5 py-3 rounded-2xl text-white shadow-lg border border-white/10">
-                  <span className="text-2xl">⏭️</span>
-                  <div className="text-left leading-tight">
-                    <div className="text-sm uppercase tracking-wide text-blue-200">Next update</div>
-                    <div className="text-lg font-semibold">{nextUpdateTime}</div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Scroll to Routes Button */}
-            <button
-              onClick={() => {
-                document.getElementById('route-explorer').scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'start'
-                });
-              }}
-              className="inline-flex items-center space-x-3 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-bold text-lg shadow-2xl transform hover:scale-105 transition-all duration-300"
-            >
-              <span>🏔️ Today's Top Recommended Routes</span>
-              <span className="text-xl">↓</span>
-            </button>
-          </div>
+    <>
+      <a className="skip-link" href="#rutes">
+        Salta a les rutes
+      </a>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#inici" aria-label="Skimo Andorra, inici">
+            <span className="brand-mark">
+              <Icon name="mountain" size={28} />
+            </span>
+            <span>
+              skimo<span className="brand-place">ANDORRA</span>
+            </span>
+          </a>
+          <nav aria-label="Navegació principal">
+            <a href="#condicions">Condicions</a>
+            <a href="#rutes">Rutes</a>
+            <a href="#metodologia">Com funciona</a>
+          </nav>
+          <button className="saved-nav" onClick={openSaved}>
+            <Icon name="bookmark" size={18} />
+            <span>Desades</span>
+            <span className="saved-count">{savedCount}</span>
+          </button>
         </div>
       </header>
-
-      {/* Main Content */}
-      <div className="relative -mt-8">
-        <div className="max-w-7xl mx-auto px-6 pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-
-            {/* Sidebar */}
-            <div className="lg:col-span-1 space-y-6">
-              <FilterPanel
-                filters={filters}
-                onFiltersChange={setFilters}
-                zones={zones}
-                allRoutes={data.routes}
-                isOpen={showFilters}
-                onToggle={() => setShowFilters(!showFilters)}
-              />
-
-              <Legend
-                isOpen={showLegend}
-                onToggle={() => setShowLegend(!showLegend)}
-              />
+      <main id="inici">
+        <section className="hero page-width" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <div className="eyebrow">
+              <span className="tiny-cross">+</span> EL TEU PUNT DE PARTIDA
             </div>
-
-            {/* Main Content */}
-            <div className="lg:col-span-3">
-              <SnowQuality bulletin={data.butlleti} />
-              {/* View Mode Toggle */}
-              <div id="route-explorer" className="mb-8 bg-white/90 backdrop-blur-md rounded-2xl shadow-xl border border-white/20 p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
-                  <div className="flex items-center flex-wrap gap-2 sm:gap-4">
-                    <h2 className="text-2xl font-bold text-gray-800">Route Explorer</h2>
-                    {/* Clear Filters Button - only show when filters are active */}
-                    {hasActiveFilters && (
-                      <button
-                        onClick={() => setFilters({})}
-                        className="px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                      >
-                        🔄 Clear Filters
-                      </button>
-                    )}
-                  </div>
-                  <div className="flex bg-gray-100 rounded-full p-1 self-start sm:self-auto">
-                    <button
-                      onClick={() => setViewMode('top3')}
-                      className={`px-3 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
-                        viewMode === 'top3'
-                          ? 'bg-blue-600 text-white shadow-lg transform scale-105'
-                          : 'text-gray-700 hover:bg-white hover:shadow-md'
-                      }`}
-                    >
-                      🏔️ Top Picks
-                    </button>
-                    <button
-                      onClick={() => setViewMode('all')}
-                      className={`px-3 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
-                        viewMode === 'all'
-                          ? 'bg-blue-600 text-white shadow-lg transform scale-105'
-                          : 'text-gray-700 hover:bg-white hover:shadow-md'
-                      }`}
-                    >
-                      🗺️ All Routes
-                    </button>
-                  </div>
-                </div>
-
-                {/* Sorting Controls - Only show when viewing all routes */}
-                {viewMode === 'all' && (
-                  <div className="mb-4 p-4 bg-blue-50 rounded-xl">
-                    <div className="flex items-center space-x-4">
-                      <span className="text-sm font-semibold text-gray-700">📊 Sort by:</span>
-                      <div className="flex flex-wrap gap-2">
-                        <button
-                          onClick={() => setSortBy('final')}
-                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                            sortBy === 'final'
-                              ? 'bg-green-500 text-white shadow-md transform scale-105'
-                              : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
-                          }`}
-                        >
-                          🏔️ Recommended
-                        </button>
-                        <button
-                          onClick={() => setSortBy('safety')}
-                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                            sortBy === 'safety'
-                              ? 'bg-orange-500 text-white shadow-md transform scale-105'
-                              : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
-                          }`}
-                        >
-                          ⚠️ Safety Level
-                        </button>
-                        <button
-                          onClick={() => setSortBy('snow')}
-                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                            sortBy === 'snow'
-                              ? 'bg-blue-500 text-white shadow-md transform scale-105'
-                              : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
-                          }`}
-                        >
-                          ❄️ Snow Quantity
-                        </button>
-                        <button
-                          onClick={() => setSortBy('wind')}
-                          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                            sortBy === 'wind'
-                              ? 'bg-green-600 text-white shadow-md transform scale-105'
-                              : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200'
-                          }`}
-                        >
-                          🌬️ Wind Safe First
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                <div className="text-sm text-gray-600">
-                  Showing {filteredRoutes.length} routes · {data.bulletinStatus?.label}
-                  {viewMode === 'all' && (
-                    <span className="ml-2 text-blue-600 font-medium">
-                      • Sorted by {sortBy === 'final' ? 'Recommended' : sortBy === 'safety' ? 'Safety Level' : sortBy === 'snow' ? 'Snow Quantity' : 'Wind Safety'}
-                    </span>
-                  )}
-                </div>
+            <h1 id="hero-title">
+              Abans de pujar,
+              <br />
+              llegeix la
+              <br />
+              <em>muntanya.</em>
+            </h1>
+            <p>
+              Neu, perill d’allaus i rutes d’Andorra.
+              <br />
+              La perspectiva que necessites abans de posar-te les pells.
+            </p>
+            <a className="button button-dark" href="#rutes">
+              Troba la teva ruta <Icon name="arrow" size={19} />
+            </a>
+            <span className="hero-footnote">
+              {loading ? "Carregant el catàleg" : `${routes.length} itineraris`}
+              <span />3 sectors meteorològics
+            </span>
+          </div>
+          <figure className="hero-photo">
+            <img
+              src={heroImage}
+              alt="Grup d’esquiadors de muntanya avançant per un paisatge nevat"
+              fetchPriority="high"
+            />
+            <div className="photo-label">
+              <Icon name="compass" size={18} /> ESQUÍ DE MUNTANYA
+            </div>
+            <figcaption>
+              <span>
+                La propera traça
+                <br />
+                comença amb criteri.
+              </span>
+              <Icon name="arrow" size={28} />
+            </figcaption>
+          </figure>
+        </section>
+        <div className="page-width">
+          <div
+            className={`bulletin-strip ${!current && !loading ? "outdated" : ""}`}
+          >
+            <div className="bulletin-state">
+              <span className={`status-dot ${current ? "current" : ""}`} />
+              {loading
+                ? "Consultant el butlletí…"
+                : current
+                  ? "Butlletí vigent"
+                  : "Butlletí no vigent"}
+            </div>
+            <span>
+              Elaborat <strong>{metadata?.data_elaboracio || "—"}</strong>
+            </span>
+            <span>
+              Vàlid fins al <strong>{metadata?.valid_fins || "—"}</strong>
+            </span>
+            <a
+              href="https://meteo.ad/estatneu"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Consulta l’original <Icon name="external" size={14} />
+            </a>
+          </div>
+          {!loading && !current && (
+            <div className="notice" role="alert">
+              <Icon name="alert" />
+              <p>
+                <strong>Les condicions poden haver canviat.</strong> Les
+                valoracions actuals estan desactivades. Consulta un butlletí
+                vigent abans de planificar la sortida.
+              </p>
+            </div>
+          )}
+          <ConditionsOverview
+            bulletin={data.butlleti}
+            current={current}
+            loading={loading}
+            onSector={exploreSector}
+          />
+          {!loading && <SnowQuality bulletin={data.butlleti} now={now} />}
+          <section
+            id="rutes"
+            className="explorer"
+            aria-labelledby="explorer-title"
+          >
+            <div className="section-heading">
+              <div>
+                <span className="section-number">03 / EL TEU ITINERARI</span>
+                <h2 id="explorer-title">Troba la teva propera traça.</h2>
+                <p>
+                  Explora el terreny. Compara les dades. Desa les teves rutes.
+                </p>
               </div>
-
-              {/* Routes */}
-              <RouteList
-                routes={sortedRoutes}
-                showTopOnly={viewMode === 'top3'}
-                weatherData={data.weatherData}
-              />
+              <span className="catalogue-count">
+                {routes.length}
+                <small>RUTES AL CATÀLEG</small>
+              </span>
             </div>
+            <div
+              className="explorer-tabs"
+              role="group"
+              aria-label="Vista de rutes"
+            >
+              {[
+                ["all", "Totes les rutes", routes.length],
+                ["recommended", "Selecció del dia", recommendations],
+                ["saved", "Desades", savedCount],
+              ].map(([key, label, count]) => (
+                <button
+                  key={key}
+                  className={view === key ? "active" : ""}
+                  aria-pressed={view === key}
+                  onClick={() => {
+                    setView(key);
+                    if (key === "recommended") setSortBy("final");
+                  }}
+                >
+                  {key === "saved" && <Icon name="bookmark" size={16} />}
+                  {label}
+                  <span>{count}</span>
+                </button>
+              ))}
+            </div>
+            <FilterPanel
+              filters={filters}
+              onFiltersChange={setFilters}
+              zones={getUniqueZones(routes)}
+              isOpen={showFilters}
+              onToggle={() => setShowFilters((value) => !value)}
+              ratingsAvailable={routes.some((route) => route.ratings_available)}
+            />
+            {storageError && (
+              <p className="notice" role="status">
+                Aquest navegador no permet guardar preferències. Les desades es
+                mantindran només mentre tinguis aquesta pàgina oberta.
+              </p>
+            )}
+            <p className="sr-only" role="status">
+              {saveMessage}
+            </p>
+            {view === "all" && !loading && !recommendations && (
+              <p className="catalogue-notice">
+                <Icon name="info" size={17} /> Catàleg per explorar: avui no hi
+                ha prou dades o valoracions per oferir una selecció de rutes.
+              </p>
+            )}
+            <div className="results-bar">
+              <p role="status">
+                {loading
+                  ? "Carregant les rutes…"
+                  : `${results.length} ${results.length === 1 ? "ruta" : "rutes"}`}
+                {view === "saved" && (
+                  <span> · Guardades en aquest navegador</span>
+                )}
+              </p>
+              <label>
+                Ordena per{" "}
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                >
+                  <option value="name">Nom de la ruta</option>
+                  <option value="distance">Distància més curta</option>
+                  <option value="elevation">Menys desnivell</option>
+                  <option value="final">Índex orientatiu</option>
+                  <option value="snow">Quantitat de neu</option>
+                </select>
+              </label>
+            </div>
+            {error ? (
+              <div className="empty-state" role="alert">
+                <Icon name="alert" size={28} />
+                <h3>No hem pogut carregar les rutes.</h3>
+                <p>Comprova la connexió i torna-ho a provar.</p>
+                <button className="button button-dark" onClick={retry}>
+                  Torna-ho a provar
+                </button>
+              </div>
+            ) : loading ? (
+              <div className="route-grid" aria-busy="true">
+                {[1, 2, 3].map((i) => (
+                  <div className="route-skeleton" key={i}>
+                    <div />
+                    <div />
+                    <div />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <RouteList
+                key={JSON.stringify([filters, view, sortBy])}
+                routes={results}
+                weatherData={data.weatherData}
+                saved={saved}
+                onSave={toggleSaved}
+                onOpen={openRoute}
+                view={view}
+                onReset={reset}
+              />
+            )}
+          </section>
+          <Legend />
+        </div>
+      </main>
+      {selectedId !== null &&
+        routes.some(
+          (route) => String(route.route_index_global) === selectedId,
+        ) && (
+          <RouteDialog
+            key={selectedId}
+            route={routes.find(
+              (route) => String(route.route_index_global) === selectedId,
+            )}
+            onClose={closeRoute}
+          />
+        )}
+      <footer className="site-footer">
+        <div className="page-width">
+          <div className="footer-top">
+            <a className="brand" href="#inici">
+              <span className="brand-mark">
+                <Icon name="mountain" size={28} />
+              </span>
+              <span>
+                skimo<span className="brand-place">ANDORRA</span>
+              </span>
+            </a>
+            <p>La muntanya, amb perspectiva.</p>
+            <a className="light-link" href="#inici">
+              Torna amunt ↑
+            </a>
+          </div>
+          <div className="footer-bottom">
+            <p>
+              Andorra Skimo Bulletin · Eina informativa independent.
+              <br />
+              Fonts:{" "}
+              <a
+                href="https://meteo.ad/estatneu"
+                target="_blank"
+                rel="noreferrer"
+              >
+                meteo.ad
+              </a>{" "}
+              ·{" "}
+              <a
+                href="https://visor.allaus.ad"
+                target="_blank"
+                rel="noreferrer"
+              >
+                ARI / Visor Allaus
+              </a>{" "}
+              ·{" "}
+              <a href="https://open-meteo.com" target="_blank" rel="noreferrer">
+                Open-Meteo
+              </a>
+            </p>
+            <p>
+              No substitueix el butlletí oficial ni la valoració sobre el
+              terreny.
+              <br />
+              CC BY-NC-SA 4.0
+            </p>
           </div>
         </div>
-      </div>
-
-      {/* Footer */}
-      <footer className="bg-gray-800 text-gray-300 py-6 mt-12">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <p className="text-sm">
-            ⚠️ This tool provides informational data only. Always consult official avalanche bulletins
-            and use proper safety equipment when mountaineering.
-          </p>
-          <p className="text-xs mt-2 text-gray-400">
-            Data sources: <a href="https://www.meteo.ad/estatneu" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">meteo.ad</a> • <a href="https://visor.allaus.ad" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">visor.allaus.ad</a>
-          </p>
-        </div>
       </footer>
-
-      {/* Floating Rating Legend */}
-      <RatingLegend />
-    </div>
+    </>
   );
 }
-
 export default App;

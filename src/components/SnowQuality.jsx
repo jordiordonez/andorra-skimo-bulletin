@@ -1,49 +1,109 @@
-import { bulletinStatus } from '../utils/bulletinStatus';
+import Icon from "./Icon";
+import { bulletinStatus } from "../utils/bulletinStatus";
 
 const unavailable = {
-  disabled: 'Anàlisi IA no activada. Pots consultar el text oficial a continuació.',
-  insufficient_text: 'El butlletí no aporta prou text sobre la qualitat de la neu per interpretar-la.',
-  unavailable: 'L’anàlisi IA no està disponible per a aquest butlletí.',
-  source_too_long: 'El text necessita revisió abans de generar una anàlisi.',
+  disabled:
+    "Consulta la descripció original del butlletí per conèixer la textura i l’evolució de la neu.",
+  insufficient_text:
+    "La secció de qualitat de la neu no aporta prou informació per fer una interpretació.",
+  unavailable:
+    "La interpretació no està disponible. Pots consultar el text oficial del butlletí.",
+  source_too_long:
+    "Consulta el text oficial per conèixer les condicions descrites al butlletí.",
 };
 
-export default function SnowQuality({ bulletin }) {
-  const status = bulletinStatus(bulletin);
+export default function SnowQuality({ bulletin, now }) {
+  const current = bulletinStatus(bulletin, now).current;
   const quality = bulletin?.snow_quality;
-  const analysis = status.current && quality?.status === 'ok'
-    && quality.source_date === bulletin?.metadata?.data_elaboracio ? quality.analysis : null;
+  const analysis =
+    current &&
+    quality?.status === "ok" &&
+    quality.source_date === bulletin?.metadata?.data_elaboracio
+      ? quality.analysis
+      : null;
   return (
-    <section className="mb-6 rounded-2xl bg-white p-6 shadow-xl" aria-labelledby="snow-quality-title">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="snow-quality-title" className="text-2xl font-bold text-slate-800">Qualitat de la neu</h2>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">
-          {analysis ? 'Interpretació amb IA' : 'Butlletí oficial'}
+    <section className="snow-quality" aria-labelledby="snow-quality-title">
+      <div className="snow-quality-intro">
+        <span className="section-number">02 / LA NEU</span>
+        <h2 id="snow-quality-title">
+          Quina neu <br />
+          hi trobaràs?
+        </h2>
+        <span className="source-tag">
+          <Icon name="snow" size={15} />{" "}
+          {analysis ? "Interpretació amb IA" : "Font: meteo.ad"}
         </span>
       </div>
-      <p className="mt-2 text-sm text-slate-500">Butlletí: {bulletin?.metadata?.data_elaboracio || 'No disponible'}</p>
-      {!status.current && <p role="alert" className="mt-3 rounded-lg bg-amber-100 p-3 text-amber-950">
-        Butlletí caducat o sense vigència verificable. No es mostren recomanacions actuals.
-      </p>}
-      {analysis ? <>
-        <p className="mt-4 text-slate-800">{analysis.summary}</p>
-        <p className="mt-2 text-sm text-slate-600">Suport del text: {analysis.confidence}</p>
-        <ul className="mt-4 space-y-3">
-          {analysis.conditions.map((condition, index) => <li key={index} className="rounded-xl bg-blue-50 p-4">
-            <p className="font-semibold text-blue-950">Neu {condition.snow_type}</p>
-            <p className="text-slate-700">{condition.context}</p>
-            <blockquote className="mt-2 border-l-2 border-blue-300 pl-3 text-sm text-slate-600">{condition.evidence}</blockquote>
-          </li>)}
-        </ul>
-      </> : <p className="mt-4 text-slate-700">{unavailable[quality?.status] || 'Consulta el text original del butlletí.'}</p>}
-      <p className="mt-4 text-sm text-slate-600">La textura de la neu i el perill d’allaus són aspectes diferents. Aquesta interpretació no avalua la seguretat d’una ruta.</p>
-      <details className="mt-4 border-t border-slate-200 pt-4">
-        <summary className="cursor-pointer font-semibold text-blue-800">Llegir el text oficial</summary>
-        <h3 className="mt-3 font-semibold">Qualitat de la neu</h3>
-        <p className="mt-1 whitespace-pre-line text-slate-700">{bulletin?.qualitat_neu_text || 'Secció sense text.'}</p>
-        <h3 className="mt-3 font-semibold">Estabilitat del mantell</h3>
-        <p className="mt-1 whitespace-pre-line text-slate-700">{bulletin?.estabilitat_text || 'Secció sense text.'}</p>
-      </details>
-      <a href="https://meteo.ad/estatneu" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold text-blue-700 underline">Consultar meteo.ad →</a>
+      <div className="snow-quality-body">
+        {analysis ? (
+          <>
+            <p className="quality-summary">{analysis.summary}</p>
+            <span className="fine-print">
+              Suport textual: {analysis.confidence} · Butlletí del{" "}
+              {bulletin.metadata.data_elaboracio}
+            </span>
+            <div className="snow-conditions">
+              {analysis.conditions.map((condition, i) => (
+                <div className="snow-condition" key={i}>
+                  <span className="snow-type">Neu {condition.snow_type}</span>
+                  <p>{condition.context}</p>
+                  <details>
+                    <summary>Veure el fragment original</summary>
+                    <blockquote>{condition.evidence}</blockquote>
+                  </details>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <h3>
+              {current
+                ? "Esperant més detall del butlletí."
+                : "Cal consultar un butlletí vigent."}
+            </h3>
+            <p>
+              {current
+                ? unavailable[quality?.status] ||
+                  "Consulta la descripció original de la neu al butlletí."
+                : "La informació publicada ha caducat o no té una vigència verificable. No es mostra una interpretació actual."}
+            </p>
+          </>
+        )}
+        {!analysis && current && bulletin?.estabilitat_text && (
+          <div className="official-excerpt">
+            <span className="detail-label">
+              El butlletí diu · Estabilitat del mantell
+            </span>
+            <blockquote>{bulletin.estabilitat_text}</blockquote>
+          </div>
+        )}
+        <details className="source-details">
+          <summary>
+            Llegeix el text oficial <Icon name="chevron" size={17} />
+          </summary>
+          <div className="source-text">
+            <h4>Qualitat de la neu</h4>
+            <p>
+              {bulletin?.qualitat_neu_text ||
+                "Secció sense text en aquest butlletí."}
+            </p>
+            <h4>Estabilitat del mantell</h4>
+            <p>{bulletin?.estabilitat_text || "Text no disponible."}</p>
+            <a
+              href="https://meteo.ad/estatneu"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Butlletí complet a meteo.ad <Icon name="external" size={15} />
+            </a>
+          </div>
+        </details>
+        <p className="quality-note">
+          <Icon name="info" size={16} /> La qualitat per esquiar no determina el
+          perill d’allaus.
+        </p>
+      </div>
     </section>
   );
 }

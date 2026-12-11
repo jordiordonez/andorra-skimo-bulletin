@@ -141,3 +141,6 @@ vite.config.ts.timestamp-*
 # Python validation artifacts
 __pycache__/
 *.pyc
+
+# Local environment snapshot (entorn fora de OneDrive)
+requirements-venv-freeze.txt

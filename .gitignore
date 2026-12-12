@@ -147,3 +147,6 @@ requirements-venv-freeze.txt
 
 # Local AI tool settings (may record authorised commands)
 .claude/
+
+# macOS
+.DS_Store

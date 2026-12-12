@@ -177,7 +177,6 @@ def calculate_final_rating(rating_neu, rating_perill, rating_vent):
     return min(5, base_rating)
 ```
 
-![Index](avaluator_index.jpg)
 #### Logic Explanation
 1. **Conservative Approach:** Takes the worse of snow and safety conditions
 2. **Wind Bonus:** Routes with no wind exposure get a 25% safety boost

@@ -1,0 +1,60 @@
+name: Update Visor copy (routes and ATES terrain)
+
+on:
+  # Once a year, before the season: 1 November, 05:00 UTC.
+  schedule:
+    - cron: '0 5 1 11 *'
+
+  # Run by hand when AR+I publishes changes.
+  workflow_dispatch:
+
+concurrency:
+  group: bulletin-pages
+  cancel-in-progress: false
+
+jobs:
+  update-visor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+
+    - name: Test the copy script
+      run: python3 -m unittest tests.test_visor -v
+
+    # Fails, and leaves the previous copy in place, if the download is
+    # incomplete or invalid.
+    - name: Copy routes, waypoints and terrain from the public Visor
+      run: python3 scripts/update_visor.py
+
+    - name: Check the new copy against our route catalogue
+      run: node --test tests/visorCopy.test.js
+
+    # The site is rebuilt and published by the daily "Update Data and Deploy"
+    # run, which picks this commit up the same afternoon.
+    - name: Commit the copy
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add public/data/visor
+        if git diff --staged --quiet; then
+          echo "No changes to commit"
+        else
+          git commit -m "🤖 Update Visor copy $(date +%Y-%m-%d)"
+          git push
+        fi

@@ -4,6 +4,7 @@ import {
   matchVisorRoute,
   validLine,
   loadVisorRoute,
+  loadVisorTerrain,
 } from "../src/utils/visorRoutes.js";
 const route = {
   route_name: "Pic de l'Estanyó",
@@ -81,30 +82,46 @@ test("map validates line geometry and coordinates before drawing it", () => {
   ])
     assert.ok(!validLine(geometry));
 });
-test("public detail fetch preserves missing waypoints as unknown and rejects an incorrect route", async (t) => {
+const line = {
+  type: "LineString",
+  coordinates: [
+    [1.5, 42.5],
+    [1.51, 42.51],
+  ],
+};
+test("route detail is read from the local copy; missing waypoints stay unknown and a wrong route is rejected", async (t) => {
+  const asked = [];
   t.mock.method(globalThis, "fetch", async (url) => {
-    if (url.pathname.includes("waypoints"))
-      return new Response("", { status: 503 });
-    return Response.json([
-      {
-        code: "TEST",
-        trails: [
-          {
-            geometry: {
-              type: "LineString",
-              coordinates: [
-                [1.5, 42.5],
-                [1.51, 42.51],
-              ],
-            },
-          },
-        ],
-      },
-    ]);
+    asked.push(String(url));
+    if (String(url).includes("catalogue.json"))
+      return Response.json({ retrieved_at: "2026-11-01T05:00:00+00:00", routes: [] });
+    if (String(url).includes("routes/MISSING"))
+      return new Response("", { status: 404 });
+    return Response.json({ code: "TEST", trails: [{ geometry: line }] });
   });
-  assert.equal((await loadVisorRoute("TEST")).waypoints, null);
+  const detail = await loadVisorRoute("TEST");
+  assert.equal(detail.waypoints, null);
+  assert.equal(detail.retrievedAt, "2026-11-01T05:00:00+00:00");
   await assert.rejects(() => loadVisorRoute("OTHER"));
+  await assert.rejects(() => loadVisorRoute("MISSING"));
   await assert.rejects(() => loadVisorRoute("../invalid"));
+  // Everything comes from our own data folder, never from another host.
+  assert.ok(asked.length > 0);
+  for (const url of asked) assert.match(url, /^\.\/data\/visor\//);
+});
+test("terrain layer is rejected unless every polygon has a known ATES grade", async (t) => {
+  let grade = "EXTREME";
+  t.mock.method(globalThis, "fetch", async (url) =>
+    String(url).includes("catalogue.json")
+      ? Response.json({ retrieved_at: "2026-11-01", routes: [] })
+      : Response.json({
+          type: "FeatureCollection",
+          features: [{ type: "Feature", properties: { grade }, geometry: {} }],
+        }),
+  );
+  await assert.rejects(() => loadVisorTerrain());
+  grade = "COMPLEX";
+  assert.equal((await loadVisorTerrain()).features.length, 1);
 });
 
 test("legacy truncated name resolves to Sorteny, never the Rialb variant", () => {

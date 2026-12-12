@@ -1,35 +1,42 @@
 import { normalizeSearch } from "./explorer.js";
-import { VISOR_API, VISOR_PUBLIC_KEY } from "./visorSource.js";
 
+// The catalogue, trails, waypoints and ATES terrain of visor.allaus.ad (AR+I)
+// are served from our own copy in public/data/visor, written by
+// scripts/update_visor.py once a year. The browser no longer contacts the Visor.
 const routeKey = (value) => normalizeSearch(value).replace(/[^a-z0-9]/g, "");
+const visorUrl = (name) =>
+  `${import.meta.env?.BASE_URL || "./"}data/visor/${name}`;
 let cataloguePromise;
+let terrainPromise;
 const routeCache = new Map();
 
-async function readPublicData(table, query) {
-  const url = new URL(table, VISOR_API);
-  for (const [key, value] of Object.entries(query))
-    url.searchParams.set(key, value);
-  const response = await fetch(url, {
-    headers: { apikey: VISOR_PUBLIC_KEY },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) throw new Error("No es pot consultar el catàleg oficial.");
-  const data = await response.json();
-  if (!Array.isArray(data)) throw new Error("Resposta del catàleg no vàlida.");
-  return data;
+async function readCopy(name, version) {
+  const response = await fetch(
+    visorUrl(name) + (version ? `?v=${encodeURIComponent(version)}` : ""),
+    { signal: AbortSignal.timeout(15000) },
+  );
+  if (!response.ok) throw new Error("No es pot llegir el catàleg de rutes.");
+  return response.json();
 }
 
-export function loadVisorCatalogue() {
+// Resolves to { retrievedAt, routes }: when the copy was taken and its index.
+function loadVisorCopy() {
   if (!cataloguePromise)
-    cataloguePromise = readPublicData("routes_testing", {
-      select: "code,name:name_ca,zone,distance,elevation,grade",
-      order: "name_ca.asc",
-    }).catch((error) => {
-      cataloguePromise = null;
-      throw error;
-    });
+    cataloguePromise = readCopy("catalogue.json")
+      .then((data) => {
+        if (!Array.isArray(data?.routes))
+          throw new Error("El catàleg de rutes no té un format vàlid.");
+        return { retrievedAt: data.retrieved_at, routes: data.routes };
+      })
+      .catch((error) => {
+        cataloguePromise = null;
+        throw error;
+      });
   return cataloguePromise;
 }
+
+export const loadVisorCatalogue = () =>
+  loadVisorCopy().then((copy) => copy.routes);
 
 // Names may repeat across valleys. Never silently choose an ambiguous variant.
 export function matchVisorRoute(route, catalogue) {
@@ -87,22 +94,10 @@ export async function loadVisorRoute(code) {
   if (!/^[\w-]{1,100}$/.test(code))
     throw new Error("Identificador de ruta no vàlid.");
   if (routeCache.has(code)) return routeCache.get(code);
-  const [routes, points] = await Promise.all([
-    readPublicData("routes_testing", {
-      select:
-        "code,name:name_ca,description:description_ca,departure:departure_ca,arrival:arrival_ca,zone,grade,duration,distance,elevation,orientation,circular,trails,updated_at",
-      code: `eq.${code}`,
-    }),
-    readPublicData("waypoints_testing", {
-      select: "id,kind,name:name_ca,description:description_ca,order,geometry",
-      route_code: `eq.${code}`,
-      order: "order.asc",
-    }).catch(() => null),
-  ]);
-  const route = routes[0];
+  const { retrievedAt } = await loadVisorCopy();
+  const route = await readCopy(`routes/${code}.json`, retrievedAt);
   if (
-    !route ||
-    route.code !== code ||
+    route?.code !== code ||
     !Array.isArray(route.trails) ||
     !route.trails.length ||
     !route.trails.every((trail) => validLine(trail.geometry))
@@ -110,9 +105,37 @@ export async function loadVisorRoute(code) {
     throw new Error("El traçat no està disponible o no té un format vàlid.");
   const detail = {
     ...route,
-    waypoints: points,
-    retrievedAt: new Date().toISOString(),
+    // null means "unknown", never "this route has no waypoints".
+    waypoints: Array.isArray(route.waypoints) ? route.waypoints : null,
+    retrievedAt: route.retrievedAt || retrievedAt,
   };
   routeCache.set(code, detail);
   return detail;
+}
+
+export const TERRAIN_GRADES = ["SIMPLE", "CHALLENGING", "COMPLEX"];
+
+// ATES terrain polygons of the whole country (about 250 kB compressed), read
+// the first time a map is opened and kept for the rest of the visit.
+export function loadVisorTerrain() {
+  if (!terrainPromise)
+    terrainPromise = loadVisorCopy()
+      .then(({ retrievedAt }) => readCopy("terrain.json", retrievedAt))
+      .then((data) => {
+        if (
+          data?.type !== "FeatureCollection" ||
+          !Array.isArray(data.features) ||
+          !data.features.length ||
+          !data.features.every((feature) =>
+            TERRAIN_GRADES.includes(feature?.properties?.grade),
+          )
+        )
+          throw new Error("La capa de terreny no té un format vàlid.");
+        return data;
+      })
+      .catch((error) => {
+        terrainPromise = null;
+        throw error;
+      });
+  return terrainPromise;
 }

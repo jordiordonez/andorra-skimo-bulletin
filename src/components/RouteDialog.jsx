@@ -62,6 +62,15 @@ export default function RouteDialog({ route, onClose }) {
     }
   };
   const detail = state.detail;
+  const copiedAt = detail?.retrievedAt && new Date(detail.retrievedAt);
+  const copyDate =
+    copiedAt && !Number.isNaN(copiedAt.getTime())
+      ? copiedAt.toLocaleDateString("ca", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : "";
   const saveGpx = () => {
     try {
       downloadGpx(detail);
@@ -98,7 +107,7 @@ export default function RouteDialog({ route, onClose }) {
       <div className="dialog-body">
         {state.loading && (
           <p className="map-loading" role="status">
-            Carregant el traçat i la fitxa oficial…
+            Carregant el traçat i la fitxa…
           </p>
         )}
         {!state.loading && !detail && (
@@ -174,9 +183,9 @@ export default function RouteDialog({ route, onClose }) {
               >
                 © col·laboradors d’OpenStreetMap
               </a>
-              . Aquesta
-              vista no inclou les capes de perill ni la cartografia ATES del
-              Visor oficial.
+              , amb la complexitat del terreny (ATES) d’AR+I. El perill
+              d’allaus del dia no es dibuixa al mapa: és a la valoració de la
+              ruta i al butlletí oficial.
             </p>
             <div className="route-description">
               <h3>Descripció de la ruta</h3>
@@ -264,9 +273,9 @@ export default function RouteDialog({ route, onClose }) {
               )
             )}
             <p className="fine-print">
-              Fitxa consultada al catàleg públic del Visor Allaus. Les xifres
-              poden diferir del nostre catàleg si AR+I ha actualitzat
-              l’itinerari.
+              Fitxa, traçat i terreny copiats del catàleg públic del Visor
+              Allaus{copyDate ? ` el ${copyDate}` : ""}. Si AR+I ha actualitzat
+              l’itinerari després, el Visor oficial en té la versió vigent.
             </p>
           </>
         )}

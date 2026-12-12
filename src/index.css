@@ -2350,6 +2350,25 @@ details[open] > summary > svg {
   margin-top: 12px;
   color: var(--muted);
 }
+.terrain-legend {
+  column-gap: 14px;
+}
+.terrain-legend label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink, inherit);
+  cursor: pointer;
+}
+.terrain-key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0.75;
+  vertical-align: baseline;
+}
 .line-key {
   width: 20px;
   height: 0;

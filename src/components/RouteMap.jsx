@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { loadLeaflet } from "../utils/leafletLoader";
 import { hasPosition, waypointLabel } from "../utils/waypoints";
+import { loadVisorTerrain } from "../utils/visorRoutes";
 
+// ATES terrain classes, with the colours of the official Visor.
+const TERRAIN = [
+  ["SIMPLE", "Simple", "#c7df8b"],
+  ["CHALLENGING", "Exigent", "#3681b6"],
+  ["COMPLEX", "Complex", "#434343"],
+];
+const TERRAIN_COLOUR = Object.fromEntries(
+  TERRAIN.map(([grade, , colour]) => [grade, colour]),
+);
 
 // `active` is { id, scroll }: the waypoint chosen in the list (or on the map).
 export default function RouteMap({ detail, active, onSelectPoint }) {
@@ -9,7 +19,11 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
   const mapRef = useRef(null);
   const markers = useRef(new Map());
   const selectPoint = useRef(onSelectPoint);
+  const terrainLayer = useRef(null);
   const [ready, setReady] = useState(false);
+  // "loading" | "ready" | "error": the terrain layer arrives after the trail.
+  const [terrain, setTerrain] = useState("loading");
+  const [showTerrain, setShowTerrain] = useState(true);
   useEffect(() => {
     selectPoint.current = onSelectPoint;
   }, [onSelectPoint]);
@@ -33,7 +47,7 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 18,
           attribution:
-            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">col·laboradors d’OpenStreetMap</a> · Traçat: <a href="https://visor.allaus.ad">AR+I</a>',
+            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">col·laboradors d’OpenStreetMap</a> · Traçat: <a href="https://visor.allaus.ad">AR+I</a> · Terreny ATES: <a href="https://visor.allaus.ad">AR+I</a>',
         })
           .on("tileerror", () => {
             if (alive)
@@ -50,6 +64,32 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
             geometry: trail.geometry,
           })),
         };
+        // Terrain sits between the base map and the trail, in its own pane.
+        map.createPane("terrain").style.zIndex = 350;
+        loadVisorTerrain()
+          .then((data) => {
+            if (!alive) return;
+            terrainLayer.current = L.geoJSON(data, {
+              pane: "terrain",
+              renderer: L.canvas({ pane: "terrain" }),
+              interactive: false,
+              style: (feature) => ({
+                stroke: false,
+                fillColor: TERRAIN_COLOUR[feature.properties.grade],
+                fillOpacity: 0.5,
+              }),
+            });
+            setTerrain("ready");
+          })
+          .catch((error) => {
+            console.error("Terrain layer could not load", error);
+            if (alive) setTerrain("error");
+          });
+        // A light casing keeps the trail readable over dark (complex) terrain.
+        L.geoJSON(collection, {
+          interactive: false,
+          style: { color: "#fff", weight: 9, opacity: 0.85 },
+        }).addTo(map);
         const line = L.geoJSON(collection, {
           style: (feature) => ({
             color: feature.properties.down ? "#b44e38" : "#204f46",
@@ -110,7 +150,9 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
       observer?.disconnect();
       pins.clear();
       mapRef.current = null;
+      terrainLayer.current = null;
       setReady(false);
+      setTerrain("loading");
       map?.remove();
     };
   }, [detail]);
@@ -135,6 +177,13 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
         behavior: reduced ? "auto" : "smooth",
       });
   }, [active, ready]);
+  useEffect(() => {
+    const map = mapRef.current;
+    const layer = terrainLayer.current;
+    if (!ready || !map || terrain !== "ready" || !layer) return;
+    if (showTerrain) layer.addTo(map);
+    else layer.remove();
+  }, [ready, terrain, showTerrain]);
   const points = detail.waypoints || [];
   return (
     <div className="route-map-wrap">
@@ -146,6 +195,29 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
       {error && (
         <p className="map-error" role="status">
           {error}
+        </p>
+      )}
+      {terrain === "error" ? (
+        <p className="map-legend">
+          No s’ha pogut carregar la capa de complexitat del terreny.
+        </p>
+      ) : (
+        <p className="map-legend terrain-legend">
+          <label>
+            <input
+              type="checkbox"
+              checked={showTerrain}
+              onChange={(event) => setShowTerrain(event.target.checked)}
+            />{" "}
+            Complexitat del terreny (ATES)
+          </label>
+          {TERRAIN.map(([grade, label, colour]) => (
+            <span key={grade}>
+              <span className="terrain-key" style={{ background: colour }} />{" "}
+              {label}
+            </span>
+          ))}
+          {terrain === "loading" && <span role="status">Carregant…</span>}
         </p>
       )}
       <p className="map-legend">

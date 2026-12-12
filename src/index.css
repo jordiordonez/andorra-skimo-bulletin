@@ -2369,6 +2369,85 @@ details[open] > summary > svg {
   opacity: 0.75;
   vertical-align: baseline;
 }
+.route-profile {
+  padding: 16px 0 6px;
+}
+.route-profile h3 {
+  margin: 0 0 10px;
+}
+.profile-trails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.profile-trails button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.profile-trails button.is-active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+.profile-readout {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+  min-height: 1.5em;
+}
+.profile-readout strong {
+  color: var(--ink);
+}
+.profile-frame {
+  width: 100%;
+  height: 190px;
+}
+.profile-frame svg {
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.profile-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.profile-axis {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.profile-tick {
+  font-size: 11px;
+  fill: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.profile-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.profile-cursor {
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.profile-dot {
+  fill: #e8590c;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.profile-shares {
+  font-size: 11px;
+}
 .line-key {
   width: 20px;
   height: 0;

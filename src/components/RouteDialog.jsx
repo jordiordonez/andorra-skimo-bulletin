@@ -8,6 +8,7 @@ import { downloadGpx } from "../utils/gpx";
 import Icon from "./Icon";
 import { hasPosition, waypointLabel } from "../utils/waypoints";
 import RouteMap from "./RouteMap";
+import RouteProfile from "./RouteProfile";
 
 export default function RouteDialog({ route, onClose }) {
   const dialog = useRef(null);
@@ -17,6 +18,8 @@ export default function RouteDialog({ route, onClose }) {
   const [shareError, setShareError] = useState(false);
   const [gpxError, setGpxError] = useState(false);
   const [activePoint, setActivePoint] = useState(null);
+  const [profileCursor, setProfileCursor] = useState(null);
+  const [mapPointer, setMapPointer] = useState(null);
   useEffect(() => {
     const element = dialog.current;
     const previousOverflow = document.body.style.overflow;
@@ -149,6 +152,15 @@ export default function RouteDialog({ route, onClose }) {
               detail={detail}
               active={activePoint}
               onSelectPoint={(id) => setActivePoint({ id, scroll: false })}
+              cursor={profileCursor}
+              onPoint={setMapPointer}
+            />
+            {/* Right under the map: both are read together with one cursor. */}
+            <RouteProfile
+              key={detail.code}
+              detail={detail}
+              onHover={setProfileCursor}
+              pointer={mapPointer}
             />
             <div className="dialog-facts">
               <span>

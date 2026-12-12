@@ -1,5 +1,6 @@
 // Builds a GPX 1.1 file from the AR+I route detail already loaded by the dialog.
 // Coordinates arrive as GeoJSON [longitude, latitude, elevation?].
+import { hasAltitude } from "./profile.js";
 
 const escapeXml = (value) =>
   String(value ?? "")
@@ -13,8 +14,9 @@ const escapeXml = (value) =>
 
 const coordinate = (value) => Number(value).toFixed(6);
 
+// AR+I stores 0 where it has no altitude: leave <ele> out instead of writing 0 m.
 const elevationTag = (value, indent) =>
-  Number.isFinite(value) ? `\n${indent}<ele>${value.toFixed(1)}</ele>` : "";
+  hasAltitude(value) ? `\n${indent}<ele>${value.toFixed(1)}</ele>` : "";
 
 function trailName(routeName, trail, index, total) {
   if (total === 1) return routeName;
@@ -70,7 +72,7 @@ export function buildGpx(detail) {
     const points = trail.geometry.coordinates
       .map(
         ([lon, lat, ele]) =>
-          `      <trkpt lat="${coordinate(lat)}" lon="${coordinate(lon)}">${elevationTag(ele, "        ")}${Number.isFinite(ele) ? "\n      " : ""}</trkpt>`,
+          `      <trkpt lat="${coordinate(lat)}" lon="${coordinate(lon)}">${elevationTag(ele, "        ")}${hasAltitude(ele) ? "\n      " : ""}</trkpt>`,
       )
       .join("\n");
     return `  <trk>

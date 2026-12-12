@@ -10,12 +10,14 @@ A React-based avalanche route planning web application for ski-mountaineering in
 - **❄️ Real-time Snow Data**: Current avalanche bulletins and snow depth measurements with mantell threshold logic
 - **🌤️ Live Weather Integration**: Real-time weather conditions at 2000m elevation from Open-Meteo API
 - **💾 Smart Weather Caching**: 15-minute client-side caching to optimize API usage and performance
-- **🤖 Automated Updates**: Daily data scraping and processing at 4:05 PM Andorra time
+- **🤖 Automated Updates**: Daily bulletin scraping at 16:15 UTC; yearly refresh of the Visor copy (1 November)
 - **📊 Advanced Snow Rating**: Mantell-based snow depth calculations with altitude interpolation
 - **⚠️ Dangerous Slopes Detection**: Identifies and highlights routes with problematic slope orientations
 - **📅 Smart Bulletin Selection**: Automatically uses most recent available bulletin data
 - **📱 Responsive Design**: Works seamlessly on desktop, tablet, and mobile
-- **🗺️ Route Integration**: Direct links to detailed route information on visor.allaus.ad
+- **🗺️ Route Map**: In-app map of each route with the official AR+I trail, numbered waypoints and the ATES terrain complexity layer, served from a local copy of the Visor catalogue
+- **⛰️ Elevation Profile**: Altitude against distance, coloured by the ATES terrain under each stretch, with one cursor shared with the map
+- **📥 GPX Download**: Trail and waypoints with altitude, built in the browser
 - **🌡️ Weather Forecasting**: 48-hour weather predictions for better trip planning
 - **🎯 Safety-First Scoring**: Penalizes routes with dangerous conditions in the final rating
 
@@ -83,7 +85,7 @@ npm run preview
 
 ### Technology Stack
 
-- **Frontend**: React 18 with Vite
+- **Frontend**: React 19 with Vite 7; Leaflet 1.9 for the map, loaded on demand
 - **Styling**: Tailwind CSS v3 (clean, gradient-free design)
 - **Data**: Static CSV/JSON files served from public folder
 - **Weather API**: Open-Meteo REST API with client-side caching
@@ -146,25 +148,43 @@ Routes are ranked using a multi-criteria scoring system with advanced snow calcu
 
 ```
 src/
-├── App.jsx                 # Main application component
+├── App.jsx                   # Main application component
 ├── components/
-│   ├── FilterPanel.jsx     # Search and filtering interface
-│   ├── Legend.jsx          # Methodology and data sources
-│   ├── RouteCard.jsx       # Individual route display with weather
-│   ├── RouteList.jsx       # Route container component
-│   └── WeatherDisplay.jsx  # Weather conditions component
+│   ├── FilterPanel.jsx       # Search and filtering interface
+│   ├── Legend.jsx            # Methodology and data sources
+│   ├── RouteCard.jsx         # Route card with ratings and weather
+│   ├── RouteList.jsx         # Route container component
+│   ├── RouteDialog.jsx       # Route sheet: map, profile, description, GPX
+│   ├── RouteMap.jsx          # Leaflet map: trail, waypoints, ATES terrain layer
+│   ├── RouteProfile.jsx      # Elevation profile coloured by terrain
+│   └── WeatherDisplay.jsx    # Weather conditions component
 └── utils/
-    ├── dataLoader.js       # CSV/JSON data loading
-    ├── routeRanking.js     # Route analysis and sorting
-    ├── weatherService.js   # Open-Meteo API integration
-    └── weatherCache.js     # Client-side weather caching
+    ├── dataLoader.js         # CSV/JSON data loading
+    ├── routeRanking.js       # Route analysis and sorting
+    ├── scales.js             # Safety table shown in the methodology
+    ├── visorRoutes.js        # Reads the local Visor copy; matches our routes to AR+I codes
+    ├── terrain.js            # ATES classes, colours and point-in-polygon lookup
+    ├── profile.js            # Profile distance, samples, missing altitudes
+    ├── gpx.js                # GPX export
+    ├── weatherService.js     # Open-Meteo API integration
+    └── weatherCache.js       # Client-side weather caching
 
-public/
-├── data/
-│   ├── routes.csv          # Route catalog (semicolon-separated)
-│   └── butlleti_*.csv      # Daily avalanche ratings (comma-separated)
-└── assets/
-    └── *.jpg              # Hero images and methodology diagrams
+public/data/
+├── latest.json               # Current bulletin and route ratings
+├── routes.csv                # Our route catalogue (semicolon-separated)
+├── butlleti_*.csv            # Daily ratings history
+└── visor/                    # Copy of the public AR+I catalogue
+    ├── catalogue.json        # Index and copy date
+    ├── routes/<code>.json    # Trails, description and waypoints per route
+    └── terrain.json          # ATES terrain polygons
+
+scripts/
+├── update_bulletin.py        # Daily: bulletin, ratings, latest.json
+└── update_visor.py           # Yearly: copy of the Visor catalogue
+
+.github/workflows/
+├── update-and-deploy.yml     # Daily at 16:15 UTC and on push: data, tests, build, deploy
+└── update-visor.yml          # 1 November and on demand: refresh public/data/visor
 ```
 
 ## 🔧 Development Notes
@@ -200,7 +220,9 @@ Route names and valleys are matched against that copy; variants are disambiguate
 
 **Methodology**: the “Amb criteri” section documents the full calculation again: terrain–danger matrix (ATES × bulletin level, after Avalanche Canada's Avaluator), snow index thresholds, the conservative orientation rule and the −0.5 adjustment. The matrix is computed in `Legend.jsx` with the same formula as `scripts/generate_butlleti_csv.py`.
 
-**GPX download**: the dialog offers “Descarrega el GPX”. The file is built in the browser (`src/utils/gpx.js`) from the AR+I geometry of the local copy already loaded for the map: one track per trail (main ascent first, then descents and variants) with elevation, plus the route waypoints. It carries AR+I attribution and no avalanche information. Nothing is stored or uploaded.
+**Elevation profile**: under the map, `RouteProfile.jsx` draws the altitude of the chosen trail (ascent, descent or variant) against distance, and fills the area under the line with the colour of the ATES terrain the trail crosses. The calculation is in `src/utils/profile.js` (distance, samples every 15 m, gaps) and `src/utils/terrain.js` (point-in-polygon lookup; the most severe grade wins where polygons overlap), both tested in `tests/profile.test.js`. One cursor is shared with the map: pointing at the profile moves a dot along the trail on the map, pointing at the trail on the map (within 30 px) moves the cursor on the profile, and the arrow keys step through it. The share of the trail in each terrain class is shown under the chart. AR+I stores altitude 0 where it has none: up to a quarter of a trail's points are estimated between their neighbours and the count is stated; beyond that no profile is drawn (13 of the 195 trails in the copy of 2026-12-12, mostly in the Illa valley). The profile length is the length of the drawn trail and can differ from the distance AR+I publishes for the route.
+
+**GPX download**: the dialog offers “Descarrega el GPX”. The file is built in the browser (`src/utils/gpx.js`) from the AR+I geometry of the local copy already loaded for the map: one track per trail (main ascent first, then descents and variants) with elevation, plus the route waypoints. It carries AR+I attribution and no avalanche information. Points without a published altitude are written without `<ele>` (they used to be exported as 0 m). Nothing is stored or uploaded.
 
 Leaflet 1.9.4 is loaded on demand from jsDelivr with integrity checks. The map displays AR+I route geometry, waypoints and ATES terrain on OpenStreetMap. Attribution remains visible. CDN or tile failures leave a readable fallback and a link to the official Visor.
 

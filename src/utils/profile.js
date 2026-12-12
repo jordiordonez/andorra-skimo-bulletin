@@ -1,0 +1,135 @@
+// Elevation profile of a trail, from the AR+I geometry [lon, lat, altitude].
+import { gradeAt } from "./terrain.js";
+
+const EARTH = 6371000;
+const rad = (degrees) => (degrees * Math.PI) / 180;
+export function metresBetween([lon1, lat1], [lon2, lat2]) {
+  const a =
+    Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 2 * EARTH * Math.asin(Math.sqrt(a));
+}
+
+// AR+I stores 0 where it has no altitude for a point.
+export const hasAltitude = (value) => Number.isFinite(value) && value > 0;
+
+// A profile is drawn only when most of the trail has a published altitude.
+export const MAX_MISSING_SHARE = 0.25;
+const STEP = 15; // metres between samples; trail points are about 60 m apart
+
+// Returns null when the trail cannot give an honest profile. Otherwise
+// { samples: [{ distance, altitude, lon, lat, grade }], length, low, high,
+//   estimated }, where `estimated` counts trail points whose altitude was
+// interpolated between their neighbours. `index` comes from terrainIndex();
+// without it every grade is null.
+export function buildProfile(coordinates, index = []) {
+  if (!Array.isArray(coordinates) || coordinates.length < 2) return null;
+  let distance = 0;
+  const points = coordinates.map((point, i) => {
+    if (i) distance += metresBetween(coordinates[i - 1], point);
+    return { distance, lon: point[0], lat: point[1], altitude: point[2] };
+  });
+  const known = points.filter((point) => hasAltitude(point.altitude));
+  const estimated = points.length - known.length;
+  if (
+    distance <= 0 ||
+    known.length < 2 ||
+    estimated / points.length > MAX_MISSING_SHARE
+  )
+    return null;
+  // Fill gaps by distance between the nearest known neighbours; at either end
+  // the nearest known altitude is carried.
+  for (const [i, point] of points.entries()) {
+    if (hasAltitude(point.altitude)) continue;
+    const before = points.slice(0, i).reverse().find((p) => hasAltitude(p.altitude) && !p.filled);
+    const after = points.slice(i + 1).find((p) => hasAltitude(p.altitude) && !p.filled);
+    point.filled = true;
+    point.altitude =
+      before && after
+        ? before.altitude +
+          ((after.altitude - before.altitude) * (point.distance - before.distance)) /
+            (after.distance - before.distance || 1)
+        : (before || after).altitude;
+  }
+  const samples = [];
+  for (let i = 1; i < points.length; i++) {
+    const from = points[i - 1];
+    const to = points[i];
+    const pieces = Math.max(1, Math.ceil((to.distance - from.distance) / STEP));
+    for (let step = i === 1 ? 0 : 1; step <= pieces; step++) {
+      const t = step / pieces;
+      const lon = from.lon + (to.lon - from.lon) * t;
+      const lat = from.lat + (to.lat - from.lat) * t;
+      samples.push({
+        distance: from.distance + (to.distance - from.distance) * t,
+        altitude: from.altitude + (to.altitude - from.altitude) * t,
+        lon,
+        lat,
+        grade: gradeAt(index, lon, lat),
+      });
+    }
+  }
+  const altitudes = points.map((point) => point.altitude);
+  return {
+    samples,
+    length: distance,
+    low: Math.min(...altitudes),
+    high: Math.max(...altitudes),
+    estimated,
+  };
+}
+
+// Consecutive samples of the same grade, as [{ grade, from, to }] sample
+// indexes; neighbouring runs share their boundary sample.
+export function gradeRuns(samples) {
+  const runs = [];
+  for (let i = 1; i < samples.length; i++) {
+    // A step takes the grade of the sample it leads to.
+    const grade = samples[i].grade;
+    const last = runs.at(-1);
+    if (last && last.grade === grade) last.to = i;
+    else runs.push({ grade, from: i - 1, to: i });
+  }
+  return runs;
+}
+
+// Metres of trail per grade (null = unclassified), as a Map.
+export function gradeLengths(samples) {
+  const lengths = new Map();
+  for (const run of gradeRuns(samples))
+    lengths.set(
+      run.grade,
+      (lengths.get(run.grade) || 0) +
+        samples[run.to].distance -
+        samples[run.from].distance,
+    );
+  return lengths;
+}
+
+// Index of the sample closest to a position, or null when the trail is
+// farther than `tolerance` metres from it.
+export function nearestSample(samples, lon, lat, tolerance = Infinity) {
+  let best = null,
+    bestDistance = tolerance;
+  for (const [i, sample] of samples.entries()) {
+    const distance = metresBetween([lon, lat], [sample.lon, sample.lat]);
+    if (distance <= bestDistance) {
+      best = i;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+// Round axis ticks inside [low, high], about `count` of them.
+export function niceTicks(low, high, count = 4) {
+  const span = high - low;
+  if (!(span > 0)) return [low];
+  const rough = span / count;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= rough);
+  const ticks = [];
+  for (let value = Math.ceil(low / step) * step; value <= high + 1e-9; value += step)
+    ticks.push(Math.round(value * 1000) / 1000);
+  return ticks;
+}

@@ -2,31 +2,35 @@ import { useEffect, useRef, useState } from "react";
 import { loadLeaflet } from "../utils/leafletLoader";
 import { hasPosition, waypointLabel } from "../utils/waypoints";
 import { loadVisorTerrain } from "../utils/visorRoutes";
-
-// ATES terrain classes, with the colours of the official Visor.
-const TERRAIN = [
-  ["SIMPLE", "Simple", "#c7df8b"],
-  ["CHALLENGING", "Exigent", "#3681b6"],
-  ["COMPLEX", "Complex", "#434343"],
-];
-const TERRAIN_COLOUR = Object.fromEntries(
-  TERRAIN.map(([grade, , colour]) => [grade, colour]),
-);
+import { TERRAIN, terrainStyle } from "../utils/terrain";
 
 // `active` is { id, scroll }: the waypoint chosen in the list (or on the map).
-export default function RouteMap({ detail, active, onSelectPoint }) {
+// `cursor` is [lat, lon]: the position pointed at on the elevation profile.
+// `onPoint` receives { lat, lon, tolerance } while the visitor points at the
+// map (tolerance: metres covered by 30 px at the current zoom), null on leave.
+export default function RouteMap({
+  detail,
+  active,
+  onSelectPoint,
+  cursor,
+  onPoint,
+}) {
   const container = useRef(null);
   const mapRef = useRef(null);
   const markers = useRef(new Map());
   const selectPoint = useRef(onSelectPoint);
   const terrainLayer = useRef(null);
+  const cursorMarker = useRef(null);
+  const leaflet = useRef(null);
   const [ready, setReady] = useState(false);
   // "loading" | "ready" | "error": the terrain layer arrives after the trail.
   const [terrain, setTerrain] = useState("loading");
   const [showTerrain, setShowTerrain] = useState(true);
+  const pointAt = useRef(onPoint);
   useEffect(() => {
     selectPoint.current = onSelectPoint;
-  }, [onSelectPoint]);
+    pointAt.current = onPoint;
+  }, [onSelectPoint, onPoint]);
   const [error, setError] = useState("");
   useEffect(() => {
     let alive = true,
@@ -75,7 +79,7 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
               interactive: false,
               style: (feature) => ({
                 stroke: false,
-                fillColor: TERRAIN_COLOUR[feature.properties.grade],
+                fillColor: terrainStyle(feature.properties.grade).colour,
                 fillOpacity: 0.5,
               }),
             });
@@ -126,7 +130,23 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
             .addTo(map);
           markers.current.set(point.id, marker);
         }
+        const report = (event) => {
+          const here = map.latLngToContainerPoint(event.latlng);
+          pointAt.current?.({
+            lat: event.latlng.lat,
+            lon: event.latlng.lng,
+            tolerance: map.distance(
+              event.latlng,
+              map.containerPointToLatLng([here.x + 30, here.y]),
+            ),
+          });
+        };
+        // Mouse: follow the pointer. Touch: a tap on the trail places the cursor.
+        map.on("mousemove", report);
+        map.on("click", report);
+        map.on("mouseout", () => pointAt.current?.(null));
         mapRef.current = map;
+        leaflet.current = L;
         setReady(true);
         map.fitBounds(line.getBounds(), {
           padding: [28, 28],
@@ -151,6 +171,7 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
       pins.clear();
       mapRef.current = null;
       terrainLayer.current = null;
+      cursorMarker.current = null;
       setReady(false);
       setTerrain("loading");
       map?.remove();
@@ -184,6 +205,25 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
     if (showTerrain) layer.addTo(map);
     else layer.remove();
   }, [ready, terrain, showTerrain]);
+  useEffect(() => {
+    const map = mapRef.current;
+    const L = leaflet.current;
+    if (!ready || !map || !L) return;
+    if (!cursor) {
+      cursorMarker.current?.remove();
+      return;
+    }
+    if (!cursorMarker.current)
+      cursorMarker.current = L.circleMarker(cursor, {
+        radius: 7,
+        color: "#fff",
+        weight: 3,
+        fillColor: "#e8590c",
+        fillOpacity: 1,
+        interactive: false,
+      });
+    cursorMarker.current.setLatLng(cursor).addTo(map);
+  }, [cursor, ready]);
   const points = detail.waypoints || [];
   return (
     <div className="route-map-wrap">
@@ -211,7 +251,7 @@ export default function RouteMap({ detail, active, onSelectPoint }) {
             />{" "}
             Complexitat del terreny (ATES)
           </label>
-          {TERRAIN.map(([grade, label, colour]) => (
+          {TERRAIN.map(({ grade, label, colour }) => (
             <span key={grade}>
               <span className="terrain-key" style={{ background: colour }} />{" "}
               {label}

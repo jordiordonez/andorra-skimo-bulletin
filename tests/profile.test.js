@@ -1,0 +1,171 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import {
+  buildProfile,
+  gradeLengths,
+  gradeRuns,
+  metresBetween,
+  nearestSample,
+  niceTicks,
+} from "../src/utils/profile.js";
+import { gradeAt, terrainIndex } from "../src/utils/terrain.js";
+import { buildGpx } from "../src/utils/gpx.js";
+
+const square = (grade, west, east) => ({
+  type: "Feature",
+  properties: { grade },
+  geometry: {
+    type: "Polygon",
+    coordinates: [
+      [
+        [west, 42.49],
+        [east, 42.49],
+        [east, 42.51],
+        [west, 42.51],
+        [west, 42.49],
+      ],
+    ],
+  },
+});
+// Simple terrain to the west, complex to the east, overlapping in the middle.
+const index = terrainIndex({
+  features: [square("SIMPLE", 1.5, 1.512), square("COMPLEX", 1.51, 1.521)],
+});
+
+test("terrain lookup returns the grade, the most severe where polygons overlap, and null outside", () => {
+  assert.equal(gradeAt(index, 1.505, 42.5), "SIMPLE");
+  assert.equal(gradeAt(index, 1.511, 42.5), "COMPLEX");
+  assert.equal(gradeAt(index, 1.515, 42.5), "COMPLEX");
+  assert.equal(gradeAt(index, 1.53, 42.5), null);
+  assert.equal(gradeAt(index, 1.505, 42.6), null);
+});
+
+test("terrain lookup respects holes", () => {
+  const holed = terrainIndex({
+    features: [
+      {
+        properties: { grade: "SIMPLE" },
+        geometry: {
+          type: "Polygon",
+          coordinates: [
+            [[1.5, 42.5], [1.6, 42.5], [1.6, 42.6], [1.5, 42.6], [1.5, 42.5]],
+            [[1.54, 42.54], [1.56, 42.54], [1.56, 42.56], [1.54, 42.56], [1.54, 42.54]],
+          ],
+        },
+      },
+    ],
+  });
+  assert.equal(gradeAt(holed, 1.52, 42.52), "SIMPLE");
+  assert.equal(gradeAt(holed, 1.55, 42.55), null);
+});
+
+test("profile measures distance, keeps altitudes and colours each stretch by terrain", () => {
+  const line = [
+    [1.5, 42.5, 2000],
+    [1.51, 42.5, 2300],
+    [1.52, 42.5, 2600],
+  ];
+  const profile = buildProfile(line, index);
+  const length = metresBetween(line[0], line[1]) + metresBetween(line[1], line[2]);
+  assert.ok(Math.abs(length - 1640) < 10); // 0.02° of longitude at 42.5° N
+  assert.ok(Math.abs(profile.length - length) < 1e-6);
+  assert.equal(profile.low, 2000);
+  assert.equal(profile.high, 2600);
+  assert.equal(profile.estimated, 0);
+  assert.equal(profile.samples[0].altitude, 2000);
+  assert.equal(profile.samples.at(-1).altitude, 2600);
+  for (let i = 1; i < profile.samples.length; i++)
+    assert.ok(profile.samples[i].distance > profile.samples[i - 1].distance);
+  assert.deepEqual(
+    gradeRuns(profile.samples).map((run) => run.grade),
+    ["SIMPLE", "COMPLEX"],
+  );
+  const lengths = gradeLengths(profile.samples);
+  // The boundary is at 1.51: half the trail on each side, within one sample.
+  assert.ok(Math.abs(lengths.get("SIMPLE") - length / 2) < 20);
+  assert.ok(Math.abs(lengths.get("SIMPLE") + lengths.get("COMPLEX") - length) < 1e-6);
+});
+
+test("a position on the map finds its place on the profile, unless it is far from the trail", () => {
+  const { samples } = buildProfile([
+    [1.5, 42.5, 2000],
+    [1.52, 42.5, 2600],
+  ]);
+  const found = nearestSample(samples, 1.51, 42.5002, 50);
+  assert.ok(Math.abs(samples[found].lon - 1.51) < 0.0002);
+  assert.equal(nearestSample(samples, 1.51, 42.51, 50), null);
+  assert.equal(nearestSample(samples, 1.4, 42.5), 0);
+});
+
+test("a missing altitude (stored as 0) is estimated between neighbours and counted", () => {
+  const profile = buildProfile([
+    [1.5, 42.5, 2000],
+    [1.505, 42.5, 2100],
+    [1.51, 42.5, 0],
+    [1.515, 42.5, 2300],
+    [1.52, 42.5, 2400],
+  ]);
+  assert.equal(profile.estimated, 1);
+  assert.equal(profile.low, 2000);
+  const middle = profile.samples.find((sample) => Math.abs(sample.lon - 1.51) < 1e-9);
+  assert.ok(Math.abs(middle.altitude - 2200) < 1);
+  assert.ok(profile.samples.every((sample) => sample.grade === null));
+});
+
+test("no profile when too many altitudes are missing or the trail is degenerate", () => {
+  assert.equal(
+    buildProfile([
+      [1.5, 42.5, 2000],
+      [1.505, 42.5, 0],
+      [1.51, 42.5, 0],
+      [1.52, 42.5, 2400],
+    ]),
+    null,
+  );
+  assert.equal(buildProfile([[1.5, 42.5], [1.51, 42.5]]), null);
+  assert.equal(buildProfile([[1.5, 42.5, 2000]]), null);
+  assert.equal(buildProfile([[1.5, 42.5, 2000], [1.5, 42.5, 2000]]), null);
+  assert.equal(buildProfile(null), null);
+});
+
+test("axis ticks are round values inside the range", () => {
+  assert.deepEqual(niceTicks(1780, 2920, 3), [2000, 2500]);
+  assert.deepEqual(niceTicks(0, 6.6, 6), [0, 2, 4, 6]);
+  assert.deepEqual(niceTicks(5, 5), [5]);
+});
+
+test("GPX leaves out the altitude of points where AR+I stores 0", () => {
+  const gpx = buildGpx({
+    name: "Prova",
+    trails: [
+      {
+        main: true,
+        geometry: { type: "LineString", coordinates: [[1.5, 42.5, 0], [1.51, 42.51, 2400]] },
+      },
+    ],
+    waypoints: [],
+  });
+  assert.ok(!gpx.includes("<ele>0"));
+  assert.ok(gpx.includes("<ele>2400.0</ele>"));
+});
+
+test("every copied trail either gives a monotonic profile inside Andorra's altitudes or none", () => {
+  const folder = new URL("../public/data/visor/routes/", import.meta.url);
+  let drawn = 0,
+    refused = 0;
+  for (const file of readdirSync(folder)) {
+    for (const trail of JSON.parse(readFileSync(new URL(file, folder))).trails) {
+      const profile = buildProfile(trail.geometry.coordinates);
+      if (!profile) {
+        refused++;
+        continue;
+      }
+      drawn++;
+      assert.ok(profile.low >= 800 && profile.high <= 3000, file);
+      assert.ok(profile.samples.every((sample) => Number.isFinite(sample.altitude)), file);
+    }
+  }
+  assert.ok(drawn > 150);
+  console.log(`profiles drawn: ${drawn}, refused: ${refused}`);
+});

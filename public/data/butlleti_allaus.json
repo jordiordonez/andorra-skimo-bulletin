@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-11T12:29:52.838335+00:00",
+  "timestamp_scraping": "2026-12-12T08:14:18.533118+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "10/12/2026 16:32",
-    "valid_fins": "12/12/2026",
-    "propera_actualitzacio": "12/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1677.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_10122026163210.jpg"
+    "data_elaboracio": "12/12/2026 08:58",
+    "valid_fins": "16/12/2026",
+    "propera_actualitzacio": "16/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1679.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_12122026085826.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -87,11 +87,11 @@
   "neu_nova": {},
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que divendres es preveu una mica de neu, no serà suficient per començar a parlar d´estratificació del mantell.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_10122026163210.jpg"
+      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que divendres va nevar una mica, no ha estat suficient per començar a parlar d´estratificació del mantell.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_12122026085826.jpg"
     }
   },
-  "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Sobretot al nord cauran localment fins a 10 cm de neu per sobre dels 2500 m aproximadament. El vent serà, prop dels cims, de moderat a fort. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
+  "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
   "qualitat_neu_text": null,
   "validation": {
     "status": "partial",
@@ -103,8 +103,8 @@
     ]
   },
   "snow_quality": {
-    "source_hash": "784df86da9925de2b7ac68213ba7505e34192e1f1aa3ff88301d83639cf6b697",
-    "source_date": "10/12/2026 16:32",
+    "source_hash": "6a058098bb567221c9fc890b5687138abf7c910445bf8c2fa5938313030c6ced",
+    "source_date": "12/12/2026 08:58",
     "model": "gpt-4.1-mini",
     "prompt_version": "1",
     "status": "insufficient_text"

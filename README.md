@@ -232,7 +232,9 @@ Nothing is requested from a third party when the page opens: the font is bundled
 
 ### Search engines
 
-`index.html` carries the canonical address, Open Graph tags, a sharing image (`public/og-image.jpg`) and `WebSite` structured data; `public/sitemap.xml` lists the two pages. The public address is written in three files (`index.html`, `public/sitemap.xml`, `public/privacitat.html`): change all three when a custom domain is added. A `robots.txt` here would be ignored, because crawlers only read it at the root of the host (`jordiordonez.github.io/robots.txt`), which belongs to another repository; without one, everything may be crawled. The site is a single page, so routes have no address of their own and are not indexed individually.
+`index.html` carries the canonical address, Open Graph tags, a sharing image (`public/og-image.jpg`) and `WebSite` structured data; `public/sitemap.xml` lists the two pages and `public/robots.txt` points to it.
+
+**Public address: `https://skimoandorra.com/`** (domain bought at Namecheap, December 2026). It is written in five files: `index.html`, `public/sitemap.xml`, `public/privacitat.html`, `public/robots.txt` and `public/CNAME`. The site is deployed by GitHub Actions, so GitHub does **not** read `public/CNAME` to set the domain: the custom domain is set in the repository's Settings → Pages (the file is kept as a record and for other hosts). DNS at Namecheap: four `A` and four `AAAA` records for `@` to GitHub Pages (185.199.108–111.153 and 2606:50c0:8000–8003::153) and a `CNAME` for `www` to `jordiordonez.github.io.`; GitHub redirects `www` and the old `jordiordonez.github.io/andorra-skimo-bulletin/` address to the domain. The site is a single page, so routes have no address of their own and are not indexed individually.
 
 ### Interface
 

@@ -23,7 +23,7 @@ import SnowQuality from "./components/SnowQuality";
 import ConditionsOverview from "./components/ConditionsOverview";
 import Icon from "./components/Icon";
 import RouteDialog from "./components/RouteDialog";
-import heroImage from "./assets/hero.png";
+import heroImage from "./assets/hero.webp";
 
 function App() {
   const [data, setData] = useState({

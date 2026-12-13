@@ -45,13 +45,19 @@ jobs:
     - name: Check the new copy against our route catalogue
       run: node --test tests/visorCopy.test.js
 
+    # Route dots on the card minimaps come from the copy's trails.
+    - name: Rebuild the minimap data
+      run: |
+        node scripts/build_minimap.mjs
+        node --test tests/minimap.test.js
+
     # The site is rebuilt and published by the daily "Update Data and Deploy"
     # run, which picks this commit up the same afternoon.
     - name: Commit the copy
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add public/data/visor
+        git add public/data/visor src/data/minimap.json
         if git diff --staged --quiet; then
           echo "No changes to commit"
         else

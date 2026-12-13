@@ -152,7 +152,8 @@ src/
 ├── components/
 │   ├── FilterPanel.jsx       # Search and filtering interface
 │   ├── Legend.jsx            # Methodology and data sources
-│   ├── RouteCard.jsx         # Route card with ratings and weather
+│   ├── RouteCard.jsx         # Route card: minimap, stars beside the name, tags, figures
+│   ├── MiniMap.jsx           # Outline of Andorra with sectors and a route dot
 │   ├── RouteList.jsx         # Route container component
 │   ├── RouteDialog.jsx       # Route sheet: map, profile, description, GPX
 │   ├── RouteMap.jsx          # Leaflet map: trail, waypoints, ATES terrain layer
@@ -166,6 +167,7 @@ src/
     ├── terrain.js            # ATES classes, colours and point-in-polygon lookup
     ├── profile.js            # Profile distance, samples, missing altitudes
     ├── gpx.js                # GPX export
+    ├── minimap.js            # Route point on the minimap
     ├── weatherService.js     # Open-Meteo API integration
     └── weatherCache.js       # Client-side weather caching
 
@@ -178,8 +180,12 @@ public/data/
     ├── routes/<code>.json    # Trails, description and waypoints per route
     └── terrain.json          # ATES terrain polygons
 
+src/data/
+└── minimap.json              # Projected outline, sectors and route points (generated)
+
 scripts/
 ├── update_bulletin.py        # Daily: bulletin, ratings, latest.json
+├── build_minimap.mjs         # Minimap data from minimap_source.json, routes.csv and the Visor copy
 └── update_visor.py           # Yearly: copy of the Visor catalogue
 
 .github/workflows/
@@ -215,6 +221,15 @@ route_index_global,rating_neu,rating_perill,rating_vent,rating_final
 Route names and valleys are matched against that copy; variants are disambiguated with route metrics and the visitor is asked to choose when identity is ambiguous. No arbitrary first-match fallback is used. `tests/visorCopy.test.js` checks that each of our 121 routes finds exactly one trail in the copy. The truncated Banyell/Sorteny legacy name has a documented exact alias. Differences in published distance are shown explicitly.
 
 **Terrain layer**: the map draws the ATES terrain complexity (simple, challenging, complex) under the trail, with the Visor's colours, a legend and a switch. It is AR+I's cartography, redistributed from this site: it needs their agreement. The avalanche danger of the day is not drawn on the map.
+
+**Minimaps (since 2026-12-13)**: each route card shows a small outline of Andorra with the route's sector shaded and a dot where the route is; each sector card in “Tres sectors” shows the three sectors with its own highlighted. `scripts/build_minimap.mjs` (standard library only) writes `src/data/minimap.json` (under 7 kB, bundled) from `scripts/minimap_source.json`:
+- outline of Andorra from OpenStreetMap (ODbL, via Nominatim), simplified to 92 points;
+- the two sector boundaries, digitised from the zone map published with meteo.ad's bulletin and georeferenced with 11 summits of the AR+I copy (mean error about 50 m);
+- one point per route: the middle of its AR+I main trail (summits often sit on the border or on a sector line).
+
+Rerun it when `routes.csv` or the Visor copy changes; the yearly Visor workflow does it. `tests/minimap.test.js` checks that every route falls inside its own sector. Ten routes do not and are listed in the test:
+- three are on the border, where the simplified outline cuts the trail;
+- **seven disagree with the bulletin map and are pending review**, because the sector decides which danger and snow depths a route gets: the four Madriu routes (Refugi de Fontverd, the Fontverd–Perafita circular, Pic de la Maiana, Pic de Monturull) are Centre in `routes.csv` and Sud on the map; Alt del Cubil and Estany del Meligar (Cortals d'Encamp, next to the line) are Centre in `routes.csv` and Nord on the map; Pic de Roc Mélé i Pic de la Cabaneta is Sud in `routes.csv` and Nord on the map, far from any line.
 
 **Waypoints**: every waypoint is a numbered pin on the map and carries the same number in the “Punts del recorregut” list. Opening a list entry highlights its pin and opens its popup; “Mostra’l al mapa” scrolls back to the map; clicking a pin opens its entry in the list.
 
@@ -254,7 +269,7 @@ This tool provides informational data only. Always:
 This application uses data from:
 
 **Avalanche & Meteorological Data:**
-- **Servei Meteorològic d'Andorra** (meteo.ad) - Official avalanche bulletins, snow depth measurements, and weather conditions
+- **Servei Meteorològic d'Andorra** (meteo.ad) - Official avalanche bulletins, snow depth measurements, and weather conditions; the sector boundaries of the minimaps follow its bulletin zone map
 - All avalanche danger assessments and snow data are sourced from official Andorran meteorological services
 
 **Route & Terrain Data:**
@@ -263,7 +278,7 @@ This application uses data from:
 - Route catalog includes difficulty ratings, altitude profiles, and orientation data
 
 **Base Map:**
-- **OpenStreetMap** - Route dialog background map, © OpenStreetMap contributors, data under the Open Database License. See https://www.openstreetmap.org/copyright
+- **OpenStreetMap** - Route dialog background map and the outline of Andorra in the minimaps, © OpenStreetMap contributors, data under the Open Database License. See https://www.openstreetmap.org/copyright
 
 **Weather Data:**
 - **Open-Meteo.com** - Free European weather service providing real-time meteorological data

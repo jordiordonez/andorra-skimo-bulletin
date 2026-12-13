@@ -2787,26 +2787,44 @@ details[open] > summary > svg {
   }
 }
 
-/* Route card: name and the day's stars side by side, verdict and tags under them,
-   terrain and figures below a rule, and both actions sharing one row. */
+/* Route card: a minimap of where the route is, the name with the day's stars beside it,
+   verdict and tags under them, terrain and figures below a rule, and both actions
+   sharing one row. */
 .route-card {
   container-type: inline-size;
   padding: 14px 18px 0;
 }
-.route-card-top {
-  margin: -6px -12px 0 0;
-}
-.route-area {
-  margin-bottom: 0;
-}
 .route-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
   grid-template-areas:
-    "title stars"
-    "verdict verdict";
+    "map sector save"
+    "map area area"
+    "title title stars"
+    "verdict verdict verdict";
   align-items: center;
-  column-gap: 12px;
+  column-gap: 14px;
+}
+.route-head .route-minimap {
+  grid-area: map;
+  width: 56px;
+  align-self: center;
+}
+.route-card .route-head h3 {
+  margin-top: 6px;
+}
+.route-head .route-sector {
+  grid-area: sector;
+  white-space: nowrap;
+}
+.route-head .save-button {
+  grid-area: save;
+  justify-self: end;
+  margin: -8px -12px -8px 0;
+}
+.route-head .route-area {
+  grid-area: area;
+  margin-bottom: 0;
 }
 .route-card .route-head h3 {
   grid-area: title;
@@ -2826,9 +2844,50 @@ details[open] > summary > svg {
 }
 .route-verdict {
   grid-area: verdict;
-  margin-top: 2px;
+  margin-top: 8px;
   font-size: 13px;
   color: #465d4c;
+}
+.minimap {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.minimap path {
+  vector-effect: non-scaling-stroke;
+}
+.minimap-sector {
+  fill: #eef2e8;
+  stroke: #fff;
+  stroke-width: 1.5px;
+}
+.minimap-sector.on {
+  fill: #d7e6b6;
+}
+.minimap-outline {
+  fill: none;
+  stroke: #9db09b;
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+}
+.minimap-dot {
+  fill: #c98a12;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.condition-zone .sector-minimap {
+  width: 68px;
+}
+.sector-minimap .minimap-sector {
+  fill: #ffffff14;
+  stroke: var(--forest);
+  stroke-width: 1.5px;
+}
+.sector-minimap .minimap-sector.on {
+  fill: var(--lime);
+}
+.sector-minimap .minimap-outline {
+  stroke: #b3c4b6;
 }
 .route-card .assessment-tags {
   margin-top: 8px;
@@ -2881,8 +2940,10 @@ details[open] > summary > svg {
 @container (max-width: 290px) {
   .route-head {
     grid-template-areas:
-      "title title"
-      "verdict stars";
+      "map sector save"
+      "map area area"
+      "title title title"
+      "verdict verdict stars";
   }
   .route-head .route-stars svg {
     width: 17px;

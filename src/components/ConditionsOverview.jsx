@@ -1,4 +1,5 @@
 import Icon from "./Icon";
+import MiniMap from "./MiniMap";
 import { SECTORS } from "../utils/explorer";
 
 const levels = {
@@ -48,7 +49,11 @@ export default function ConditionsOverview({
               <div className="condition-zone">
                 <span>{zone.number}</span>
                 <h3>Sector {zone.name}</h3>
-                <Icon name="mountain" size={24} />
+                <MiniMap
+                  className="sector-minimap"
+                  sector={zone.id}
+                  label={`Mapa d’Andorra amb el sector ${zone.name} ressaltat`}
+                />
               </div>
               <div className="danger-line">
                 <span className={`danger-level danger-${level || "unknown"}`}>

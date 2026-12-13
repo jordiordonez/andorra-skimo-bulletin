@@ -1,6 +1,8 @@
 import { useState } from "react";
 import Icon from "./Icon";
 import WeatherDisplay from "./WeatherDisplay";
+import MiniMap from "./MiniMap";
+import { routePoint } from "../utils/minimap";
 import { sectorName, terrainName, routeId } from "../utils/explorer";
 import {
   DANGER_LABEL,
@@ -67,7 +69,13 @@ export default function RouteCard({
   };
   return (
     <article className="route-card">
-      <div className="route-card-top">
+      {/* Where the route is, then its name with the day's stars beside it. */}
+      <div className={`route-head ${available ? "assessed" : ""}`}>
+        <MiniMap
+          className="route-minimap"
+          sector={route.zona_meteo}
+          point={routePoint(route.route_index_global)}
+        />
         <span className="route-sector">
           <span className={`sector-dot ${route.zona_meteo}`} /> Sector{" "}
           {sectorName(route.zona_meteo)}
@@ -80,10 +88,7 @@ export default function RouteCard({
         >
           <Icon name="bookmark" />
         </button>
-      </div>
-      <p className="route-area">{route.zone || "Andorra"}</p>
-      {/* The day's rating sits next to the name: it is why people open the card. */}
-      <div className={`route-head ${available ? "assessed" : ""}`}>
+        <p className="route-area">{route.zone || "Andorra"}</p>
         <h3>{route.route_name}</h3>
         {available ? (
           <Stars value={route.estrelles} />

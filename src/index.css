@@ -1001,19 +1001,6 @@ h2 {
   letter-spacing: 0;
   color: var(--muted);
 }
-.route-assessment {
-  background: #f4f5f1;
-  border-radius: 6px;
-  padding: 12px 13px;
-}
-.route-assessment .detail-label {
-  font-size: 9px;
-  margin-bottom: 4px;
-}
-.route-assessment p {
-  font-size: 10px;
-  font-weight: 500;
-}
 .route-score {
   font-size: 26px;
   letter-spacing: -1px;
@@ -1024,15 +1011,6 @@ h2 {
   color: var(--muted);
   letter-spacing: 0;
   padding-left: 2px;
-}
-.route-assessment.assessed {
-  background: #f1f4e8;
-}
-.assessment-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
 }
 .route-stars {
   display: inline-flex;
@@ -2092,12 +2070,6 @@ details[open] > summary > svg {
   .route-metrics dd small {
     font-size: 11px;
   }
-  .route-assessment .detail-label {
-    font-size: 10px;
-  }
-  .route-assessment p {
-    font-size: 11px;
-  }
   .route-details > summary,
   .route-link {
     font-size: 11px;
@@ -2210,10 +2182,6 @@ details[open] > summary > svg {
 .route-details > summary {
   font-size: 11px;
 }
-.route-assessment .detail-label {
-  font-size: 10px;
-}
-.route-assessment p,
 .route-link {
   font-size: 12px;
 }
@@ -2816,5 +2784,120 @@ details[open] > summary > svg {
   }
   .consent-actions .button {
     flex: 1;
+  }
+}
+
+/* Route card: name and the day's stars side by side, verdict and tags under them,
+   terrain and figures below a rule, and both actions sharing one row. */
+.route-card {
+  container-type: inline-size;
+  padding: 14px 18px 0;
+}
+.route-card-top {
+  margin: -6px -12px 0 0;
+}
+.route-area {
+  margin-bottom: 0;
+}
+.route-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title stars"
+    "verdict verdict";
+  align-items: center;
+  column-gap: 12px;
+}
+.route-card .route-head h3 {
+  grid-area: title;
+  min-height: 0;
+}
+.route-head .route-stars,
+.route-head .route-score {
+  grid-area: stars;
+  justify-self: end;
+}
+.route-head .route-stars svg {
+  width: 21px;
+  height: 21px;
+}
+.route-head .route-score {
+  color: var(--muted);
+}
+.route-verdict {
+  grid-area: verdict;
+  margin-top: 2px;
+  font-size: 13px;
+  color: #465d4c;
+}
+.route-card .assessment-tags {
+  margin-top: 8px;
+}
+.route-card .route-terrain {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.route-card .route-metrics {
+  margin: 10px 0 12px;
+}
+.route-card .route-metrics dt {
+  margin-bottom: 3px;
+}
+.route-card-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--line);
+}
+.route-card .route-details {
+  margin: 0;
+}
+.route-card .route-details > summary {
+  min-height: 46px;
+  justify-content: flex-start;
+  gap: 6px;
+  padding-right: 14px;
+  white-space: nowrap;
+}
+.route-card .route-link {
+  width: auto;
+  min-height: 46px;
+  gap: 8px;
+  padding-left: 14px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+.route-card .route-details[open] {
+  grid-column: 1 / -1;
+}
+.route-card .route-details[open] + .route-link {
+  grid-column: 1 / -1;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+  padding-left: 0;
+}
+/* Narrow cards: the stars move next to the verdict and the actions stack. */
+@container (max-width: 290px) {
+  .route-head {
+    grid-template-areas:
+      "title title"
+      "verdict stars";
+  }
+  .route-head .route-stars svg {
+    width: 17px;
+    height: 17px;
+  }
+  .route-card .route-details,
+  .route-card .route-link {
+    grid-column: 1 / -1;
+  }
+  .route-card .route-details > summary {
+    justify-content: space-between;
+  }
+  .route-card .route-link {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
   }
 }

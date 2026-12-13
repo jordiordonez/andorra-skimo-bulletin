@@ -52,7 +52,7 @@ npm run preview
 - **Hero Section**: Landing page with project statistics and call-to-action
 - **Route Explorer**: Main interface with top picks and complete route listing
 - **Smart Filters**: Advanced filtering by route name, zone, and safety ratings
-- **Route Cards**: Detailed route information with safety assessments and real-time weather
+- **Route Cards**: the day's stars next to the route name, verdict and safety/snow/quality tags under it, then ATES terrain and figures; compact layout that adapts to narrow cards (container query)
 - **Weather Display**: Live conditions at 2000m with temperature, wind, and forecasts
 - **Dangerous Slopes Indicator**: Visual warnings for routes with problematic orientations
 - **Methodology Legend**: Interactive explanations of rating system and data sources

@@ -82,7 +82,36 @@ export default function RouteCard({
         </button>
       </div>
       <p className="route-area">{route.zone || "Andorra"}</p>
-      <h3>{route.route_name}</h3>
+      {/* The day's rating sits next to the name: it is why people open the card. */}
+      <div className={`route-head ${available ? "assessed" : ""}`}>
+        <h3>{route.route_name}</h3>
+        {available ? (
+          <Stars value={route.estrelles} />
+        ) : (
+          <span className="route-score" aria-hidden="true">
+            —
+          </span>
+        )}
+        <p className="route-verdict">{verdict}</p>
+      </div>
+      {available && (
+        <ul className="assessment-tags">
+          <li className={`tag-safety ${route.seguretat}`}>
+            {SAFETY_LABEL[route.seguretat]}
+          </li>
+          <li className={`tag-snow ${route.neu}`}>{SNOW_LABEL[route.neu]}</li>
+          {route.qualitat && route.neu !== "sense" && (
+            <li className={`tag-quality ${route.qualitat}`}>
+              {QUALITY_LABEL[route.qualitat]}
+            </li>
+          )}
+          {exposed && (
+            <li className="tag-exposed">
+              <Icon name="alert" size={13} /> Vessants exposats
+            </li>
+          )}
+        </ul>
+      )}
       <div className="route-terrain">
         <span className={`terrain-tag terrain-${route.terreny?.toLowerCase()}`}>
           ATES · {terrainName(route.terreny)}
@@ -115,122 +144,93 @@ export default function RouteCard({
           </dd>
         </div>
       </dl>
-      <div className={`route-assessment ${available ? "assessed" : ""}`}>
-        <div className="assessment-head">
-          <div>
-            <span className="detail-label">Valoració del dia</span>
-            <p>{verdict}</p>
+      <div className="route-card-foot">
+        <details
+          className="route-details"
+          onToggle={(event) => event.currentTarget.open && onNeedWeather?.()}
+        >
+          <summary>
+            Detalls de la ruta <Icon name="chevron" size={17} />
+          </summary>
+          <div className="route-detail-content">
+            <dl>
+              <div>
+                <dt>Sortida</dt>
+                <dd>
+                  {route.start_point || "No indicada"} ·{" "}
+                  {route.start_altitude || "—"} m
+                </dd>
+              </div>
+              <div>
+                <dt>Arribada</dt>
+                <dd>{route.end_point || "No indicada"}</dd>
+              </div>
+            </dl>
+            <p className="fine-print">
+              Cota d’arribada indicada al catàleg. La distància correspon a
+              l’itinerari de la font.
+            </p>
+            {available && (
+              <div className="assessment-detail">
+                <p>
+                  Seguretat <strong>{SAFETY_LABEL[route.seguretat]}</strong>
+                  <small>
+                    Terreny {terrainName(route.terreny).toLowerCase()} amb perill{" "}
+                    {route.perill_grau} ({DANGER_LABEL[route.perill_grau]})
+                    {exposed && ", llegit un grau més pels vessants exposats"}
+                  </small>
+                </p>
+                <p>
+                  Vessants exposats{" "}
+                  <strong>
+                    {exposed
+                      ? route.rating_vent.replaceAll("+", " · ")
+                      : "Cap segons el butlletí"}
+                  </strong>
+                </p>
+                <p>
+                  Neu <strong>{SNOW_LABEL[route.neu]}</strong>
+                  <small>Gruix estimat al punt més baix de la ruta</small>
+                </p>
+                <p>
+                  Qualitat{" "}
+                  <strong>
+                    {route.neu === "sense"
+                      ? "—"
+                      : route.qualitat
+                        ? { bona: "Bona", irregular: "Irregular", dolenta: "Dolenta" }[
+                            route.qualitat
+                          ]
+                        : "El butlletí no en parla"}
+                  </strong>
+                  {route.qualitat && route.qualitat_motius && (
+                    <small>Segons el butlletí: {route.qualitat_motius}</small>
+                  )}
+                </p>
+                <a href="#metodologia">
+                  Com es calculen les estrelles <Icon name="arrow" size={15} />
+                </a>
+              </div>
+            )}
+            <WeatherDisplay weather={weather} loading={weatherLoading} />
+            <div className="visor-help">
+              <p>Al Visor Allaus, cerca el nom de la ruta.</p>
+              <button className="text-button" onClick={copyName}>
+                <Icon name={copied ? "check" : "route"} size={16} />{" "}
+                {copied ? "Nom copiat" : "Copia el nom"}
+              </button>
+              {copyError && (
+                <p role="status">
+                  No s’ha pogut copiar. Selecciona el nom de la ruta manualment.
+                </p>
+              )}
+            </div>
           </div>
-          {available ? (
-            <Stars value={route.estrelles} />
-          ) : (
-            <span className="route-score">—</span>
-          )}
-        </div>
-        {available && (
-          <ul className="assessment-tags">
-            <li className={`tag-safety ${route.seguretat}`}>
-              {SAFETY_LABEL[route.seguretat]}
-            </li>
-            <li className={`tag-snow ${route.neu}`}>{SNOW_LABEL[route.neu]}</li>
-            {route.qualitat && route.neu !== "sense" && (
-              <li className={`tag-quality ${route.qualitat}`}>
-                {QUALITY_LABEL[route.qualitat]}
-              </li>
-            )}
-            {exposed && (
-              <li className="tag-exposed">
-                <Icon name="alert" size={13} /> Vessants exposats
-              </li>
-            )}
-          </ul>
-        )}
+        </details>
+        <button className="route-link" onClick={() => onOpen(route)}>
+          Veure ruta i mapa <Icon name="arrow" size={17} />
+        </button>
       </div>
-      <details
-        className="route-details"
-        onToggle={(event) => event.currentTarget.open && onNeedWeather?.()}
-      >
-        <summary>
-          Detalls de la ruta <Icon name="chevron" size={17} />
-        </summary>
-        <div className="route-detail-content">
-          <dl>
-            <div>
-              <dt>Sortida</dt>
-              <dd>
-                {route.start_point || "No indicada"} ·{" "}
-                {route.start_altitude || "—"} m
-              </dd>
-            </div>
-            <div>
-              <dt>Arribada</dt>
-              <dd>{route.end_point || "No indicada"}</dd>
-            </div>
-          </dl>
-          <p className="fine-print">
-            Cota d’arribada indicada al catàleg. La distància correspon a
-            l’itinerari de la font.
-          </p>
-          {available && (
-            <div className="assessment-detail">
-              <p>
-                Seguretat <strong>{SAFETY_LABEL[route.seguretat]}</strong>
-                <small>
-                  Terreny {terrainName(route.terreny).toLowerCase()} amb perill{" "}
-                  {route.perill_grau} ({DANGER_LABEL[route.perill_grau]})
-                  {exposed && ", llegit un grau més pels vessants exposats"}
-                </small>
-              </p>
-              <p>
-                Vessants exposats{" "}
-                <strong>
-                  {exposed
-                    ? route.rating_vent.replaceAll("+", " · ")
-                    : "Cap segons el butlletí"}
-                </strong>
-              </p>
-              <p>
-                Neu <strong>{SNOW_LABEL[route.neu]}</strong>
-                <small>Gruix estimat al punt més baix de la ruta</small>
-              </p>
-              <p>
-                Qualitat{" "}
-                <strong>
-                  {route.neu === "sense"
-                    ? "—"
-                    : route.qualitat
-                      ? { bona: "Bona", irregular: "Irregular", dolenta: "Dolenta" }[
-                          route.qualitat
-                        ]
-                      : "El butlletí no en parla"}
-                </strong>
-                {route.qualitat && route.qualitat_motius && (
-                  <small>Segons el butlletí: {route.qualitat_motius}</small>
-                )}
-              </p>
-              <a href="#metodologia">
-                Com es calculen les estrelles <Icon name="arrow" size={15} />
-              </a>
-            </div>
-          )}
-          <WeatherDisplay weather={weather} loading={weatherLoading} />
-          <div className="visor-help">
-            <p>Al Visor Allaus, cerca el nom de la ruta.</p>
-            <button className="text-button" onClick={copyName}>
-              <Icon name={copied ? "check" : "route"} size={16} />{" "}
-              {copied ? "Nom copiat" : "Copia el nom"}
-            </button>
-            {copyError && (
-              <p role="status">
-                No s’ha pogut copiar. Selecciona el nom de la ruta manualment.
-              </p>
-            )}
-          </div>
-        </div>
-      </details>
-      <button className="route-link" onClick={() => onOpen(route)}>
-        Veure ruta i mapa <Icon name="arrow" size={17} />
-      </button>
     </article>
   );
 }

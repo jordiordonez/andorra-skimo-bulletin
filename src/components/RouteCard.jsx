@@ -182,7 +182,7 @@ export default function RouteCard({
                   <small>
                     Terreny {terrainName(route.terreny).toLowerCase()} amb perill{" "}
                     {route.perill_grau} ({DANGER_LABEL[route.perill_grau]})
-                    {exposed && ", llegit un grau més pels vessants exposats"}
+                    {exposed && ", llegit un nivell més pels vessants exposats"}
                   </small>
                 </p>
                 <p>

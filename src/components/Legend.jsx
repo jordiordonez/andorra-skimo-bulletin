@@ -98,7 +98,7 @@ export default function Legend() {
             A igualtat d’estrelles, passa al davant la ruta amb el nivell de
             seguretat més favorable, després la que no té vessants exposats i
             després la de millor qualitat. Si el butlletí ha caducat o no
-            publica el grau de perill, no es mostra cap valoració.
+            publica el nivell de perill, no es mostra cap valoració.
           </p>
         </details>
         <details>
@@ -107,7 +107,7 @@ export default function Legend() {
           </summary>
           <p>
             Creuem la complexitat del terreny de la ruta (classificació ATES)
-            amb el grau de perill del butlletí del dia, seguint les tres zones
+            amb el nivell de perill del butlletí del dia, seguint les tres zones
             de l’<strong>Avaluator</strong> d’Avalanche Canada. Cap nivell vol
             dir «segur».
           </p>
@@ -179,19 +179,19 @@ export default function Legend() {
             <strong>Vessants exposats.</strong> El butlletí assenyala en quines
             orientacions es concentra el perill de cada sector. Si algun vessant
             de la ruta mira cap a una d’aquestes orientacions, la ruta es valora
-            com si el perill fos un grau més alt: és la columna «Exposat» de la
+            com si el perill fos un nivell més alt: és la columna «Exposat» de la
             taula. Passa sovint, perquè molts dies el butlletí assenyala gairebé
             totes les orientacions. La fitxa de cada ruta diu quins vessants hi
             coincideixen, i el detall és al butlletí oficial.
           </p>
           <p>
-            Quan el butlletí dona un grau diferent per sobre i per sota d’una
+            Quan el butlletí dona un nivell diferent per sobre i per sota d’una
             cota, fem servir el que correspon al punt més alt de la ruta.
           </p>
           <figure className="method-figure">
             <img
               src={`${import.meta.env.BASE_URL}assets/avaluator-original.jpg`}
-              alt="Avaluator v2.0 Trip Planner d’Avalanche Canada: el grau de perill a l’eix vertical i la complexitat del terreny a l’horitzontal delimiten tres zones, precaució, precaució extra i no recomanat."
+              alt="Avaluator v2.0 Trip Planner d’Avalanche Canada: el nivell de perill a l’eix vertical i la complexitat del terreny a l’horitzontal delimiten tres zones, precaució, precaució extra i no recomanat."
               loading="lazy"
               width="1200"
               height="900"

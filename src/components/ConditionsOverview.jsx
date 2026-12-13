@@ -95,8 +95,8 @@ export default function ConditionsOverview({
         })}
       </div>
       <p className="conditions-note">
-        <Icon name="info" size={15} /> Un grau no publicat no equival a perill
-        zero. Gruixos fora de pista, segons el butlletí oficial.
+        <Icon name="info" size={15} /> Un nivell de perill no publicat no equival
+        a perill zero. Gruixos fora de pista, segons el butlletí oficial.
       </p>
     </section>
   );

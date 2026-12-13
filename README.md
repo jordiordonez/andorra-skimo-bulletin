@@ -186,6 +186,7 @@ src/data/
 scripts/
 ├── update_bulletin.py        # Daily: bulletin, ratings, latest.json
 ├── build_minimap.mjs         # Minimap data from minimap_source.json, routes.csv and the Visor copy
+├── sync_terrain.mjs          # ATES class of each route in routes.csv, from the Visor copy
 └── update_visor.py           # Yearly: copy of the Visor catalogue
 
 .github/workflows/
@@ -230,6 +231,8 @@ Route names and valleys are matched against that copy; variants are disambiguate
 Rerun it when `routes.csv` or the Visor copy changes; the yearly Visor workflow does it. `tests/minimap.test.js` checks that every route falls inside its own sector; only three border routes, where the simplified outline cuts the trail, are exempt.
 
 **Route sectors (`zona_meteo`)**: the sector decides which danger level and snow depths apply to a route. They were first assigned per valley (a lookup table in `data/routes_corretgides.xlsx`, sheet `Hoja2`), but the bulletin's zone lines cross some valleys. On 2026-12-13 seven routes whose whole trail lies in another sector of meteo.ad's map were corrected in `public/data/routes.csv`: Alt del Cubil and Estany del Meligar (Cortals d'Encamp) Centre → Nord; the four Madriu routes (Refugi de Fontverd, the Fontverd–Perafita circular, Pic de la Maiana, Pic de Monturull) Centre → Sud; Pic de Roc Mélé i Pic de la Cabaneta (from the Pas de la Casa customs) Sud → Nord. `routes.csv` is the file the pipeline reads; the spreadsheet keeps the old per-valley values. Daily CSV files before that date used the old sectors.
+
+**Route terrain (ATES class, since 2026-12-13)**: the ATES class of each route is AR+I's decision, and `public/data/routes.csv` carries it in two columns: `difficulty` in AR+I's words (`SIMPLE`, `CHALLENGING`, `COMPLEX`) and `terreny` in ours (`SIMPLE`, `EXIGENT`, `COMPLEX`), which sets the safety level and the card tag. Challenging is *Exigent*, as in the Visor's legend and the map layer. Until 2026-12-13 `terreny` had Exigent and Complex swapped: 65 complex routes were rated as exigent and 36 exigent ones as complex (plus Refugi de Fontverd, now simple, and four routes whose `difficulty` was out of date). The trails confirmed it: routes then tagged exigent crossed on average 18 % complex terrain, those tagged complex 5 %. `scripts/sync_terrain.mjs` (standard library only) copies AR+I's class from the Visor copy into both columns without touching anything else in the file; `tests/visorCopy.test.js` fails if any route has another class, and `update-visor.yml` runs the script after each refresh. Replaying March 2026 with the corrected classes changes the stars of a third of the route-days with a danger level (743 lower, 503 higher). Daily files before that date used the swapped classes; `data/routes_corretgides.xlsx` keeps them too.
 
 **Waypoints**: every waypoint is a numbered pin on the map and carries the same number in the “Punts del recorregut” list. Opening a list entry highlights its pin and opens its popup; “Mostra’l al mapa” scrolls back to the map; clicking a pin opens its entry in the list.
 

@@ -42,6 +42,11 @@ jobs:
     - name: Copy routes, waypoints and terrain from the public Visor
       run: python3 scripts/update_visor.py
 
+    # The ATES class of each route is AR+I's: copy it into routes.csv before
+    # the check below, which fails if any route keeps another class.
+    - name: Take each route's ATES class from the copy
+      run: node scripts/sync_terrain.mjs
+
     - name: Check the new copy against our route catalogue
       run: node --test tests/visorCopy.test.js
 
@@ -57,7 +62,7 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add public/data/visor src/data/minimap.json
+        git add public/data/visor public/data/routes.csv src/data/minimap.json
         if git diff --staged --quiet; then
           echo "No changes to commit"
         else

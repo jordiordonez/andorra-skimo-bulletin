@@ -8,6 +8,7 @@ import {
   matchVisorRoute,
   validLine,
   TERRAIN_GRADES,
+  TERRENY_FROM_GRADE,
 } from "../src/utils/visorRoutes.js";
 
 const read = (name) =>
@@ -25,6 +26,33 @@ test("every route of our catalogue finds exactly one trail in the copy", () => {
     .filter((route) => !matchVisorRoute(route, catalogue.routes).match)
     .map((route) => `${route.route_index_global} ${route.route_name}`);
   assert.deepEqual(unresolved, []);
+});
+
+// The ATES class of a route is AR+I's decision. routes.csv must carry it, in
+// AR+I's words (difficulty) and in ours (terreny, which sets the safety level):
+// run node scripts/sync_terrain.mjs after every refresh of the copy.
+test("every route has the ATES class AR+I gives it", () => {
+  const differ = ourRoutes
+    .map((route) => [route, matchVisorRoute(route, catalogue.routes).match])
+    .filter(
+      ([route, match]) =>
+        match &&
+        (route.difficulty !== match.grade ||
+          route.terreny !== TERRENY_FROM_GRADE[match.grade]),
+    )
+    .map(
+      ([route, match]) =>
+        `${route.route_index_global} ${route.route_name}: ${route.terreny}, AR+I ${match.grade}`,
+    );
+  assert.deepEqual(differ, []);
+});
+
+test("CHALLENGING is Exigent, as in the Visor legend and the map layer", () => {
+  assert.deepEqual(TERRENY_FROM_GRADE, {
+    SIMPLE: "SIMPLE",
+    CHALLENGING: "EXIGENT",
+    COMPLEX: "COMPLEX",
+  });
 });
 
 test("each catalogue entry has a route file with drawable trails", () => {

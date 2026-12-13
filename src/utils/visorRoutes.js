@@ -115,6 +115,15 @@ export async function loadVisorRoute(code) {
 
 export const TERRAIN_GRADES = ["SIMPLE", "CHALLENGING", "COMPLEX"];
 
+// ATES class of a route in our catalogue (routes.csv, column terreny) for the
+// class AR+I gives it. CHALLENGING is "Exigent" in the official Visor; until
+// 2026-12-13 the column had Exigent and Complex swapped (101 routes).
+export const TERRENY_FROM_GRADE = {
+  SIMPLE: "SIMPLE",
+  CHALLENGING: "EXIGENT",
+  COMPLEX: "COMPLEX",
+};
+
 // ATES terrain polygons of the whole country (about 250 kB compressed), read
 // the first time a map is opened and kept for the rest of the visit.
 export function loadVisorTerrain() {

@@ -1,6 +1,6 @@
 ﻿route_index_global;name;zona_meteo;zone;difficulty;terreny;distance;elevation_gain;orientation;start_point;end_point;start_altitude;end_altitude
 0;Agulla de Baiau;zona_nord;Valls del Comapedrosa;COMPLEX;EXIGENT;6.6km;1300m;N+SE;Edificis de Prats Sobirans, a 1.560 m;Agulla de Baiau;1560;2860
-1;Alt del Cubil;zona_centre;Cortals d'Encamp;COMPLEX;EXIGENT;4.3km;746m;W+N;Carretera intermèdia del Funicamp, a 2.090 m (Carretera dels Cortals d’Encamp);Alt del Cubil, a 2834 m;2090;2834
+1;Alt del Cubil;zona_nord;Cortals d'Encamp;COMPLEX;EXIGENT;4.3km;746m;W+N;Carretera intermèdia del Funicamp, a 2.090 m (Carretera dels Cortals d’Encamp);Alt del Cubil, a 2834 m;2090;2834
 2;Alt del Griu;zona_centre;Cortals d'Encamp;CHALLENGING;COMPLEX;7.7km;985m;W;Carretera dels Cortals d’Encamp (km 6, a 1.887 m). Estacionarem el vehicle al costat de la carretera, en un lloc que no molesti;Alt del Griu, a 2841m;1887;2841
 3;Avetar;zona_nord;El Tarter i Soldeu;COMPLEX;EXIGENT;3.6km;744m;N;Pàrquing del Tarter, a 1.710 m o pàrquing del Nòrdic, a 1.720 m.;Tosa dels Espiolets, a 2.467 m;1720;2467
 4;Basses de les Salamandres;zona_nord;Entor;SIMPLE;SIMPLE;2.9km;412m;S+SE;Borda del Marticella, a 1.940m;Basses de les Salamandres, a 2.343m;1940;2343
@@ -20,7 +20,7 @@
 18;Circular dels Colells i la portella de Joan Antoni;zona_nord;Grau Roig;COMPLEX;EXIGENT;6.6km;743m;NW+S+SE;Aparcament de Grau Roig, a 2.100 m;Portella de Joan Antoni, 2.671 m;2100;2671
 19;Circular dels Pessons;zona_nord;Grau Roig;SIMPLE;SIMPLE;6.1km;467m;N+E;Aparcament de Grau Roig, a 2.100 m;Circ dels Pessons, a 2.570 m;2100;2570
 20;Circular dels Pessons i Montmalús;zona_nord;Grau Roig;COMPLEX;EXIGENT;7.7km;716m;N+S+E;Aparcament de Grau Roig, a 2.100 m;Collada de Montmalús, a 2.704 m;2100;2704
-21;Circular refugi de Fontverd - refugi de Perafita;zona_centre;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;12.7km;1197m;S+W+N+E;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;1232;2400
+21;Circular refugi de Fontverd - refugi de Perafita;zona_sud;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;12.7km;1197m;S+W+N+E;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;1232;2400
 22;Coll d’Arenes;zona_nord;Montaup i Vall del Riu;COMPLEX;EXIGENT;3.0km;634m;S+E+W;Pàrquing de la carretera de Montaup, situat a l’encreuament de la carretera que baixa a les bordes de Mereig, a 1.920 m (a 150 m del km 8).;Coll d’Arenes, a 2539 m;1920;2539
 23;Collada d’Entinyola;zona_centre;Cortals d'Encamp;COMPLEX;EXIGENT;8.4km;777m;N+W;Carretera dels Cortals d’Encamp (km 6, a 1.887 m). Estacionarem el vehicle al costat de la carretera, en un lloc que no molesti;Collada d’Entinyola, a 2663 m;1887;2663
 24;Collada de Ferreroles;zona_nord;Sorteny;CHALLENGING;COMPLEX;5.3km;755m;N+NE;Pàrquing de Sorteny, a 1780m;Collada de Ferreroles, a 2533m;1780;2533
@@ -30,7 +30,7 @@
 28;Coma dels Llops;zona_centre;Cortals d'Encamp;CHALLENGING;COMPLEX;4.9km;542m;N+W;Carretera dels Cortals d’Encamp (km 6, a 1.887 m). Estacionarem el vehicle al costat de la carretera, en un lloc que no molesti;Coma dels Llops, a 2400 m;1887;2400
 29;Estany de l'Estanyó;zona_nord;Sorteny;SIMPLE;SIMPLE;4.2km;558m;SW+W;Pàrquing de Sorteny, a 1780m;Estany de l'Estanyó, a 2339m;1780;2339
 30;Estany de l'Isla;zona_nord;Vall d'Incles i Siscaró;CHALLENGING;COMPLEX;5.3km;613m;SE;Pàrquing de la vall d'Incles, a 1.750m;Estany de l'Isla, a 2.368m;1750;2368
-31;Estany del Meligar;zona_centre;Cortals d'Encamp;CHALLENGING;COMPLEX;3.1km;386m;W+N;Carretera intermèdia del Funicamp, a 2.090 m (Carretera dels Cortals d’Encamp);Estany del Meligar, a 2470m;2090;2470
+31;Estany del Meligar;zona_nord;Cortals d'Encamp;CHALLENGING;COMPLEX;3.1km;386m;W+N;Carretera intermèdia del Funicamp, a 2.090 m (Carretera dels Cortals d’Encamp);Estany del Meligar, a 2470m;2090;2470
 32;Estanys Forcats;zona_nord;Valls del Comapedrosa;COMPLEX;EXIGENT;5.8km;1065m;E+S;Edificis de Prats Sobirans, a 1.560 m;Estanys Forcats, a 2631 m;1560;2631
 33;La Serra;zona_centre;Pal i Coll de la Botella;SIMPLE;SIMPLE;3.5km;466m;N;Aparcarem el vehicle al pàrquing del Pla de la Caubella, a l’embarcament del tapís, a 1.900 m.;Pic del Cubil, a 2.358 m;1900;2358
 34;Mònjol de Cabana Sorda;zona_nord;Vall d'Incles i Siscaró;COMPLEX;EXIGENT;6.8km;835m;S;Pàrquing de la vall d'Incles, a 1.750m;Mònjol de Cabana Sorda, a 2.597m;1750;2597
@@ -58,7 +58,7 @@
 56;Pic de la Coma de Varilles;zona_nord;Vall d'Incles i Siscaró;COMPLEX;EXIGENT;8.7km;1027m;S+SE;Pàrquing de la vall d'Incles, a 1.750m;Pic de la Coma de Varilles, a 2.760m;1750;2760
 57;Pic de la Coma de Varilles;zona_nord;Ransol;CHALLENGING;COMPLEX;3.6km;869m;W+SW;Final carretera, a 1.953m;Pic de la Coma de Varilles, a 2.760m;1953;2760
 58;Pic de la Font Blanca;zona_nord;El Castellar;COMPLEX;EXIGENT;10.4km;1051m;S+W;Pont del Castellar, a 1.854m;Pic de la Font Blanca, a 2.903m;1854;2903
-59;Pic de la Maiana;zona_centre;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;6.1km;1288m;NW+W+SW;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Pic de la Maiana, 2.522 m;1232;2522
+59;Pic de la Maiana;zona_sud;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;6.1km;1288m;NW+W+SW;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Pic de la Maiana, 2.522 m;1232;2522
 60;Pic de la Menera;zona_nord;Grau Roig;CHALLENGING;COMPLEX;3.0km;661m;NW+SW;Aparcament de Grau Roig, a 2.100 m;Pic de la Menera, a 2.775 m;2100;2775
 61;Pic de la Pala Alta;zona_nord;Montaup i Vall del Riu;COMPLEX;EXIGENT;9.2km;887m;S+SE+SW;Els Plans, a 1.825 m (Ransol). Combinació de dos vehicles.;Pic de la Pala Alta, a 2685 m;1825;2685
 62;Pic de la Pala de Jan;zona_nord;Ransol;COMPLEX;EXIGENT;3.5km;883m;S;Final carretera, a 1.953m;Pic de la Pala de Jan, a 2.776m;1953;2776
@@ -74,11 +74,11 @@
 72;Pic de Medacorba;zona_nord;Valls del Comapedrosa;COMPLEX;EXIGENT;6.8km;1360m;E+S;Edificis de Prats Sobirans, a 1.560 m;Pic de Medacorba, a 2914 m;1560;2914
 73;Pic de Mil-Menut;zona_nord;Ransol;COMPLEX;EXIGENT;4.3km;885m;S+SE;Final carretera, a 1.953m;Pic de Mil-Menut, a 2.778m;1953;2778
 74;Pic de Montmalús;zona_nord;Grau Roig;CHALLENGING;COMPLEX;3.6km;670m;E+N;Aparcament de Grau Roig, a 2.100 m;Pic de Montmalús, a 2.781 m;2100;2781
-75;Pic de Monturull;zona_centre;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;9.5km;1521m;W+NW+N+NE;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Pic de Monturull, 2.754 m;1232;2754
+75;Pic de Monturull;zona_sud;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;9.5km;1521m;W+NW+N+NE;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Pic de Monturull, 2.754 m;1232;2754
 76;Pic de Noé;zona_nord;Vall d'Incles i Siscaró;COMPLEX;EXIGENT;8.9km;976m;N+S;Pàrquing de la vall d'Incles, a 1.750m;Pic de Noé, a 2.737m;1750;2737
 77;Pic de Querol;zona_nord;Entor;CHALLENGING;COMPLEX;3.9km;699m;S+SE;Borda del Marticella, a 1.940m;Pic de Querol, a 2.641m;1940;2641
 78;Pic de Racofred;zona_nord;Valls del Comapedrosa;COMPLEX;EXIGENT;6.7km;1287m;E+SE+SW;Edificis de Prats Sobirans, a 1.560 m;Pic de Racofred, a 2838 m;1560;2838
-79;Pic de Roc Mélé i Pic de la Cabaneta;zona_sud;Solana d'Andorra;COMPLEX;EXIGENT;10.3km;1105m;S+SE;Duana, a 1.945 m;Pic de la Cabaneta, a 2.817 m;1945;2817
+79;Pic de Roc Mélé i Pic de la Cabaneta;zona_nord;Solana d'Andorra;COMPLEX;EXIGENT;10.3km;1105m;S+SE;Duana, a 1.945 m;Pic de la Cabaneta, a 2.817 m;1945;2817
 80;Pic de Ruf;zona_nord;Vall d'Incles i Siscaró;COMPLEX;EXIGENT;8.5km;846m;N+S;Pàrquing de la vall d'Incles, a 1.750m;Pic de Ruf, a 2.621m;1750;2621
 81;Pic de Sanfons;zona_nord;Valls del Comapedrosa;COMPLEX;EXIGENT;6.9km;1336m;N+S+SE;Edificis de Prats Sobirans, a 1.560 m;Pic de Sanfons, a 2889 m;1560;2889
 82;Pic de Serra Seca;zona_nord;Grau Roig;COMPLEX;EXIGENT;3.1km;682m;N;Aparcament de Grau Roig, a 2.100 m;Pic de Serra Seca, a 2.776 m;2100;2776
@@ -106,7 +106,7 @@
 104;Refugi de Cabana Sorda;zona_nord;Vall d'Incles i Siscaró;CHALLENGING;COMPLEX;3.6km;537m;S;Pàrquing de la vall d'Incles, a 1.750m;Refugi de Cabana Sorda, a 2.293m;1750;2293
 105;Refugi de Cabana Sorda;zona_nord;Entor;SIMPLE;SIMPLE;4.8km;541m;S+SE;Borda del Marticella, a 1.940m;Refugi de Cabana Sorda, a 2.293m;1940;2293
 106;Refugi de Cóms de Jan;zona_nord;Ransol;CHALLENGING;COMPLEX;2.1km;329m;S+SW;Final carretera, a 1.953m;Refugi de Cóms de Jan, a 2.116m;1953;2116
-107;Refugi de Fontverd;zona_centre;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;4.1km;650m;S+W;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Refugi de Fontverd, a 1.871 m;1232;1871
+107;Refugi de Fontverd;zona_sud;Valls de Madriu, Perafita i Claror;CHALLENGING;COMPLEX;4.1km;650m;S+W;Encreuament de la carretera CS200 Amb la carretera CS101, a 1.232 m;Refugi de Fontverd, a 1.871 m;1232;1871
 108;Refugi de Juclà;zona_nord;Vall d'Incles i Siscaró;CHALLENGING;COMPLEX;6.0km;556m;N+S;Pàrquing de la vall d'Incles, a 1.750m;Refugi de Juclà, a 2.310m;1750;2310
 109;Refugi de l'Illa pel Pas de Ríbuls;zona_nord;Grau Roig;COMPLEX;EXIGENT;12.1km;855m;N+S+NE+W;Aparcament de Grau Roig, a 2.100 m;Refugi de l'Illa, a 2.488 m;2100;2677
 110;Refugi de la Vall del Riu;zona_nord;Montaup i Vall del Riu;COMPLEX;EXIGENT;3.1km;332m;S+SW;Els Plans, a 1.825 m (Ransol). Combinació de dos vehicles.;Refugi de la Vall del Riu 2160 m;1825;2160

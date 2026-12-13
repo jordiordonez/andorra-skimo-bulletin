@@ -21,16 +21,10 @@ const inside = ([x, y], poly) => {
   return hit;
 };
 
-// Routes whose point does not fall in the sector routes.csv gives them (checked 2026-12-13).
-// On the border, where the simplified outline cuts the trail:
+// Routes whose point does not fall in their routes.csv sector: on the border, where the
+// simplified outline cuts the trail. Since 2026-12-13 every other route follows the
+// bulletin's zone map (seven were corrected; the old spreadsheet assigned whole valleys).
 const ON_BORDER = ["Pic d'Envalira i Pic Negre d'Envalira", "Pic del Pla de l’Estany", "Setúria"];
-// Where routes.csv and the bulletin's zone map disagree; pending review, see README:
-const DISAGREE = [
-  "Alt del Cubil", "Estany del Meligar", // Cortals d'Encamp, by the Nord/Centre line
-  "Circular refugi de Fontverd - refugi de Perafita", "Pic de la Maiana", "Pic de Monturull",
-  "Refugi de Fontverd", // Madriu: Centre in routes.csv, Sud on the map
-  "Pic de Roc Mélé i Pic de la Cabaneta", // Sud in routes.csv, Nord on the map
-];
 
 test("every route has a point on the map", () => {
   const [, , width, height] = map.viewBox.split(" ").map(Number);
@@ -41,7 +35,7 @@ test("every route has a point on the map", () => {
   }
 });
 
-test("the three sectors hold their own routes, apart from the known cases", () => {
+test("every route lies in its own sector, apart from border cases", () => {
   const sectors = Object.fromEntries(
     Object.entries(map.sectors).map(([id, d]) => [id, ring(d)]),
   );
@@ -49,5 +43,5 @@ test("the three sectors hold their own routes, apart from the known cases", () =
   const misplaced = routes
     .filter((route) => !inside(map.points[route.route_index_global], sectors[route.zona_meteo]))
     .map((route) => route.name);
-  assert.deepEqual(misplaced.sort(), [...ON_BORDER, ...DISAGREE].sort());
+  assert.deepEqual(misplaced.sort(), [...ON_BORDER].sort());
 });

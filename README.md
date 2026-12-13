@@ -227,9 +227,9 @@ Route names and valleys are matched against that copy; variants are disambiguate
 - the two sector boundaries, digitised from the zone map published with meteo.ad's bulletin and georeferenced with 11 summits of the AR+I copy (mean error about 50 m);
 - one point per route: the middle of its AR+I main trail (summits often sit on the border or on a sector line).
 
-Rerun it when `routes.csv` or the Visor copy changes; the yearly Visor workflow does it. `tests/minimap.test.js` checks that every route falls inside its own sector. Ten routes do not and are listed in the test:
-- three are on the border, where the simplified outline cuts the trail;
-- **seven disagree with the bulletin map and are pending review**, because the sector decides which danger and snow depths a route gets: the four Madriu routes (Refugi de Fontverd, the Fontverd–Perafita circular, Pic de la Maiana, Pic de Monturull) are Centre in `routes.csv` and Sud on the map; Alt del Cubil and Estany del Meligar (Cortals d'Encamp, next to the line) are Centre in `routes.csv` and Nord on the map; Pic de Roc Mélé i Pic de la Cabaneta is Sud in `routes.csv` and Nord on the map, far from any line.
+Rerun it when `routes.csv` or the Visor copy changes; the yearly Visor workflow does it. `tests/minimap.test.js` checks that every route falls inside its own sector; only three border routes, where the simplified outline cuts the trail, are exempt.
+
+**Route sectors (`zona_meteo`)**: the sector decides which danger level and snow depths apply to a route. They were first assigned per valley (a lookup table in `data/routes_corretgides.xlsx`, sheet `Hoja2`), but the bulletin's zone lines cross some valleys. On 2026-12-13 seven routes whose whole trail lies in another sector of meteo.ad's map were corrected in `public/data/routes.csv`: Alt del Cubil and Estany del Meligar (Cortals d'Encamp) Centre → Nord; the four Madriu routes (Refugi de Fontverd, the Fontverd–Perafita circular, Pic de la Maiana, Pic de Monturull) Centre → Sud; Pic de Roc Mélé i Pic de la Cabaneta (from the Pas de la Casa customs) Sud → Nord. `routes.csv` is the file the pipeline reads; the spreadsheet keeps the old per-valley values. Daily CSV files before that date used the old sectors.
 
 **Waypoints**: every waypoint is a numbered pin on the map and carries the same number in the “Punts del recorregut” list. Opening a list entry highlights its pin and opens its popup; “Mostra’l al mapa” scrolls back to the map; clicking a pin opens its entry in the list.
 

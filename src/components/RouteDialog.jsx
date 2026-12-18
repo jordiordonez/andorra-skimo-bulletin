@@ -95,7 +95,7 @@ export default function RouteDialog({ route, onClose }) {
     >
       <div className="dialog-header">
         <div>
-          <span className="section-number">LA TEVA RUTA · DADES D’AR+I</span>
+          <span className="section-number">FITXA DE RUTA · DADES D’AR+I</span>
           <h2 id="route-dialog-title">{detail?.name || route.route_name}</h2>
           <p>{detail?.zone || route.zone}</p>
         </div>

@@ -205,7 +205,7 @@ function App() {
         <section className="hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">
             <div className="eyebrow">
-              <span className="tiny-cross">+</span> EL TEU PUNT DE PARTIDA
+              <span className="tiny-cross">+</span> BUTLLETÍ D’ALLAUS I ITINERARIS
             </div>
             <h1 id="hero-title">
               Esquí de muntanya
@@ -216,7 +216,7 @@ function App() {
               de meteo.ad i de les dades d’AR+I.
             </p>
             <a className="button button-dark" href="#rutes">
-              Troba la teva ruta <Icon name="arrow" size={19} />
+              Veure els itineraris <Icon name="arrow" size={19} />
             </a>
             <span className="hero-footnote">
               {loading ? "Carregant el catàleg" : `${routes.length} itineraris`}
@@ -284,7 +284,7 @@ function App() {
           >
             <div className="section-heading">
               <div>
-                <span className="section-number">03 / EL TEU ITINERARI</span>
+                <span className="section-number">03 / RUTES</span>
                 <h2 id="explorer-title">Itineraris</h2>
                 <p>
                   Explora el terreny. Compara les dades. Desa les teves rutes.

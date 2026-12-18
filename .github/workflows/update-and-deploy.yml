@@ -1,9 +1,12 @@
 name: Update Data and Deploy
 
 on:
-  # 17:15 Andorra in winter, 18:15 in summer: after usual bulletin publication.
+  # Every 6 hours from 16:15 Andorra time in winter (15:15 UTC), just after the
+  # bulletin's usual 16:00 publication. GitHub often starts scheduled runs hours
+  # late, so the later runs catch what a delayed one misses. A run with no new
+  # bulletin reuses the previous AI analysis and commits nothing.
   schedule:
-    - cron: '15 16 * * *'
+    - cron: '15 3,9,15,21 * * *'
 
   # Allow manual trigger
   workflow_dispatch:

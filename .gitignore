@@ -150,3 +150,6 @@ requirements-venv-freeze.txt
 
 # macOS
 .DS_Store
+
+# Sector forecast, copied by the workflow before each build (not versioned)
+public/data/weather.json

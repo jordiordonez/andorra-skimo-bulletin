@@ -1593,38 +1593,6 @@ details[open] > summary > svg {
   .conditions-header {
     align-items: flex-start;
   }
-  .condition-grid {
-    gap: 15px;
-  }
-  .condition-zone {
-    gap: 7px;
-  }
-  .condition-zone h3 {
-    font-size: 14px;
-  }
-  .condition-zone svg {
-    display: none;
-  }
-  .danger-line {
-    gap: 9px;
-  }
-  .danger-level {
-    width: 38px;
-    height: 43px;
-    font-size: 23px;
-  }
-  .danger-line strong {
-    font-size: 11px;
-  }
-  .danger-line .detail-label {
-    font-size: 8px;
-  }
-  .sector-snow {
-    font-size: 9px;
-  }
-  .sector-link {
-    font-size: 10px;
-  }
   .conditions-note {
     font-size: 9px;
   }
@@ -1809,71 +1777,6 @@ details[open] > summary > svg {
   .section-number {
     font-size: 9px;
     letter-spacing: 1.5px;
-  }
-  .condition-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .condition-card {
-    position: relative;
-    padding-top: 17px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 18px;
-  }
-  .condition-zone {
-    grid-column: 1/-1;
-  }
-  .condition-zone h3 {
-    font-size: 16px;
-  }
-  .condition-zone > span {
-    font-size: 10px;
-  }
-  .condition-zone svg {
-    display: block;
-  }
-  .danger-line {
-    margin: 18px 0;
-    gap: 10px;
-  }
-  .danger-level {
-    width: 42px;
-    height: 44px;
-    font-size: 25px;
-  }
-  .danger-line .detail-label {
-    font-size: 9px;
-  }
-  .danger-line strong {
-    font-size: 12px;
-  }
-  .sector-snow {
-    align-self: center;
-    display: block;
-    font-size: 10px;
-    border: 0;
-    padding: 0;
-  }
-  .sector-snow > span {
-    display: block;
-    margin-bottom: 8px;
-  }
-  .sector-snow strong {
-    font-size: 11px;
-    display: block;
-  }
-  .sector-link {
-    grid-column: 1/-1;
-    border-top: 1px solid #ffffff20;
-    padding-top: 12px;
-    min-height: 40px;
-    font-size: 11px;
-  }
-  .altitude-danger {
-    grid-column: 1/-1;
-    grid-row: 3;
-    font-size: 10px;
   }
   .conditions-note {
     align-items: flex-start;
@@ -2960,5 +2863,196 @@ details[open] > summary > svg {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding-left: 0;
+  }
+}
+
+/* Sector cards: danger, orientation rose, snow and forecast.
+   Three columns on wide screens, one below 900px; each card lays itself out
+   by its own width (container query), so phones and tablets both fit. */
+@media (max-width: 900px) {
+  .condition-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+.condition-card {
+  container: sector-card / inline-size;
+}
+.condition-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "zone" "main" "weather" "link";
+}
+.condition-zone {
+  grid-area: zone;
+}
+.condition-main {
+  grid-area: main;
+}
+.sector-weather {
+  grid-area: weather;
+}
+.condition-inner > .sector-link {
+  grid-area: link;
+}
+.condition-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-block: 22px 14px;
+}
+.condition-top .danger-line {
+  flex: none;
+}
+.condition-top .danger-line {
+  margin: 0;
+}
+.orientation-rose {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.orientation-rose svg {
+  flex: none;
+  width: 52px;
+  height: 52px;
+}
+.orientation-rose path {
+  fill: #ffffff14;
+  stroke: var(--forest);
+  stroke-width: 1.2px;
+}
+.orientation-rose path.on {
+  fill: var(--lime);
+}
+.orientation-rose circle {
+  fill: var(--forest);
+}
+.orientation-rose text {
+  fill: #b7c9bb;
+  font-size: 7px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.orientation-rose .detail-label {
+  color: #b7c9bb;
+  margin-bottom: 3px;
+}
+.orientation-rose strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.sector-snow {
+  font-size: 11px;
+}
+.sector-weather {
+  padding-block: 14px;
+  border-bottom: 1px solid #ffffff20;
+}
+.sector-weather .detail-label {
+  color: #b7c9bb;
+  margin-bottom: 8px;
+}
+.sector-weather ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.sector-weather li {
+  display: grid;
+  grid-template-columns: 3.1em minmax(0, 1fr) auto;
+  grid-template-areas: "day sky temp" "day wind snow";
+  gap: 2px 10px;
+  align-items: baseline;
+  font-size: 12px;
+}
+.weather-day {
+  grid-area: day;
+  color: #b7c9bb;
+  font-size: 11px;
+}
+.weather-sky {
+  grid-area: sky;
+  font-weight: 500;
+}
+.weather-temp {
+  grid-area: temp;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.weather-wind,
+.weather-snow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #d3dfcf;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.weather-wind {
+  grid-area: wind;
+}
+.weather-snow {
+  grid-area: snow;
+  justify-self: end;
+}
+.weather-wind svg,
+.weather-snow svg {
+  color: #9aad9f;
+}
+.weather-source {
+  display: block;
+  margin-top: 9px;
+  font-size: 10px;
+  color: #9aad9f;
+}
+/* Too narrow for the level and the rose side by side. */
+@container sector-card (max-width: 270px) {
+  .condition-top {
+    flex-wrap: wrap;
+  }
+}
+/* Wide card (single column on tablets): one line per day, and the bulletin
+   beside the forecast. */
+@container sector-card (min-width: 680px) {
+  .condition-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "zone zone" "main weather" "link link";
+    column-gap: 32px;
+  }
+  .sector-weather {
+    align-self: center;
+    border-bottom: 0;
+  }
+  .condition-main .sector-snow {
+    border-bottom: 0;
+  }
+  .condition-inner > .sector-link {
+    border-top: 1px solid #ffffff20;
+  }
+}
+@container sector-card (min-width: 900px) {
+  .sector-weather li {
+    grid-template-columns: 3.1em minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "day sky temp wind snow";
+  }
+}
+@media (max-width: 560px) {
+  .condition-card {
+    padding-top: 17px;
+  }
+  .condition-top {
+    margin-block: 18px 12px;
+  }
+  .sector-link {
+    min-height: 44px;
+    font-size: 12px;
   }
 }

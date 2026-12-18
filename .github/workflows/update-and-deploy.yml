@@ -63,6 +63,12 @@ jobs:
         OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
       run: python3 scripts/update_bulletin.py
 
+    # Not committed: written before each build so the sector cards show the
+    # forecast without the visitor's browser contacting Open-Meteo.
+    - name: Copy the sector forecast at 2,000 m
+      continue-on-error: true
+      run: python3 scripts/update_weather.py
+
     - name: Set up Node.js
       uses: actions/setup-node@v4
       with:

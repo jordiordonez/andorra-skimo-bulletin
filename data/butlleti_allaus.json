@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-17T20:35:28.736211+00:00",
+  "timestamp_scraping": "2026-12-18T15:11:02.233397+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "12/12/2026 08:58",
-    "valid_fins": "16/12/2026",
-    "propera_actualitzacio": "16/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1679.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_12122026085826.jpg"
+    "data_elaboracio": "18/12/2026 16:00",
+    "valid_fins": "19/12/2026",
+    "propera_actualitzacio": "19/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1684.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_18122026160022.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -16,7 +16,7 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": null,
+      "nivell_perill": 1,
       "tendencia": "igual"
     },
     "zona_centre": {
@@ -26,7 +26,7 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": null,
+      "nivell_perill": 1,
       "tendencia": "igual"
     },
     "zona_sud": {
@@ -36,20 +36,20 @@
       ],
       "mides_allaus": [],
       "tipus_sobrecarga": [],
-      "nivell_perill": null,
+      "nivell_perill": 1,
       "tendencia": "igual"
     }
   },
   "gruixos_mantell": {
     "nord": {
       "N": {
-        "altitud_mantell": "2000 m",
+        "altitud_mantell": "1500 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "5 cm"
       },
       "S": {
-        "altitud_mantell": "2800 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -57,13 +57,13 @@
     },
     "centre": {
       "N": {
-        "altitud_mantell": "2000 m",
+        "altitud_mantell": "1700 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
-        "gruix_2500m": "0 cm"
+        "gruix_2500m": "3 cm"
       },
       "S": {
-        "altitud_mantell": "2800 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -74,10 +74,10 @@
         "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
-        "gruix_2500m": "0 cm"
+        "gruix_2500m": "3 cm"
       },
       "S": {
-        "altitud_mantell": "2800 m",
+        "altitud_mantell": "2000 m",
         "gruix_1500m": "0 cm",
         "gruix_2000m": "0 cm",
         "gruix_2500m": "0 cm"
@@ -87,27 +87,37 @@
   "neu_nova": {},
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que divendres va nevar una mica, no ha estat suficient per començar a parlar d´estratificació del mantell.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_12122026085826.jpg"
+      "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que dissabte nevarà una mica, no serà suficient per començar a parlar d´estratificació del mantell.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_18122026160022.jpg"
     }
   },
-  "estabilitat_text": "No hi ha prou neu per la pràctica dels esports d'hivern. Les condicions romanen molt precaries. La publicació regular de butlletins d’allaus amb mapa del perill d’allaus es reprendrà a principis de desembre, segons la situació de neu.",
-  "qualitat_neu_text": null,
+  "estabilitat_text": "El dissabte caurà neu per sobre dels 1500 m aproximadament. Cauran en una zona àmplia 5 cm de neu, localment fins a 10 cm. En general no hi ha prou neu per la pràctica dels esports d'hivern. Les condicions romanen en alguns casos precaries. El perill d'allaus romandrà invariable.",
+  "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu.",
   "validation": {
-    "status": "partial",
-    "warnings": [
-      "Nivell de perill no disponible: nord",
-      "Nivell de perill no disponible: centre",
-      "Nivell de perill no disponible: sud",
-      "El butlletí no conté text de qualitat de la neu."
-    ]
+    "status": "ok",
+    "warnings": []
   },
   "snow_quality": {
-    "source_hash": "6a058098bb567221c9fc890b5687138abf7c910445bf8c2fa5938313030c6ced",
-    "source_date": "12/12/2026 08:58",
+    "source_hash": "702f9d17517627bc4221fa934cf4ae64c20455f91ad46770ba85bb670e401dea",
+    "source_date": "18/12/2026 16:00",
     "model": "gpt-4.1-mini",
     "prompt_version": "1",
-    "status": "insufficient_text"
+    "status": "ok",
+    "generated_at": "2026-12-18T15:11:04.238027+00:00",
+    "analysis": {
+      "summary": "La quantitat de neu en cotes altes i a l'alta muntanya és molt variable a escala local, amb poca neu en general. El text no especifica la textura ni la qualitat de la neu disponible.",
+      "confidence": "baixa",
+      "conditions": []
+    }
   },
-  "snow_signals": []
+  "snow_signals": [
+    {
+      "quality": "irregular",
+      "reason": "mantell molt variable",
+      "scope": {
+        "min": 2300
+      },
+      "evidence": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local."
+    }
+  ]
 }

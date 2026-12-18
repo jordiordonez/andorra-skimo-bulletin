@@ -208,16 +208,12 @@ function App() {
               <span className="tiny-cross">+</span> EL TEU PUNT DE PARTIDA
             </div>
             <h1 id="hero-title">
-              Abans de pujar,
-              <br />
-              llegeix la
-              <br />
-              <em>muntanya.</em>
+              Esquí de muntanya
+              <br />a <em>Andorra</em>
             </h1>
             <p>
-              Neu, perill d’allaus i rutes d’Andorra.
-              <br />
-              La perspectiva que necessites abans de posar-te les pells.
+              Perill d’allaus, neu i itineraris, a partir del butlletí oficial
+              de meteo.ad i de les dades d’AR+I.
             </p>
             <a className="button button-dark" href="#rutes">
               Troba la teva ruta <Icon name="arrow" size={19} />
@@ -236,14 +232,6 @@ function App() {
             <div className="photo-label">
               <Icon name="compass" size={18} /> ESQUÍ DE MUNTANYA
             </div>
-            <figcaption>
-              <span>
-                La propera traça
-                <br />
-                comença amb criteri.
-              </span>
-              <Icon name="arrow" size={28} />
-            </figcaption>
           </figure>
         </section>
         <div className="page-width">
@@ -297,7 +285,7 @@ function App() {
             <div className="section-heading">
               <div>
                 <span className="section-number">03 / EL TEU ITINERARI</span>
-                <h2 id="explorer-title">Troba la teva propera traça.</h2>
+                <h2 id="explorer-title">Itineraris</h2>
                 <p>
                   Explora el terreny. Compara les dades. Desa les teves rutes.
                 </p>

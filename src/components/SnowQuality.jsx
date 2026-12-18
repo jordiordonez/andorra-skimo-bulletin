@@ -26,8 +26,7 @@ export default function SnowQuality({ bulletin, now }) {
       <div className="snow-quality-intro">
         <span className="section-number">02 / LA NEU</span>
         <h2 id="snow-quality-title">
-          Quina neu <br />
-          hi trobaràs?
+          Qualitat de la neu
         </h2>
         <span className="source-tag">
           <Icon name="snow" size={15} />{" "}

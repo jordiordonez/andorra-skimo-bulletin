@@ -132,7 +132,7 @@ export default function ConditionsOverview({
       <div className="conditions-header">
         <div>
           <span className="section-number">01 / EL BUTLLETÍ</span>
-          <h2 id="conditions-title">Tres sectors. Una mirada clara.</h2>
+          <h2 id="conditions-title">Perill d’allaus i meteo per sector</h2>
         </div>
         <a
           className="light-link"

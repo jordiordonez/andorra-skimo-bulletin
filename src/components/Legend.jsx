@@ -55,9 +55,7 @@ export default function Legend() {
       <div>
         <span className="section-number">04 / AMB CRITERI</span>
         <h2 id="method-title">
-          Les dades orienten.
-          <br />
-          Tu llegeixes el terreny.
+          Com valorem les rutes
         </h2>
         <p>
           Aquesta eina ajuda a preparar una sortida. El butlletí oficial,
@@ -274,7 +272,7 @@ export default function Legend() {
             <Icon name="chevron" size={18} />
           </summary>
           <p>
-            Només redacta el resum de la secció «Quina neu hi trobaràs?» a
+            Només redacta el resum de la secció «Qualitat de la neu» a
             partir del text del butlletí, i hi conserva fragments literals de la
             font. Pot contenir errors. No intervé en les estrelles, ni en la
             seguretat, ni en la qualitat de cada ruta.

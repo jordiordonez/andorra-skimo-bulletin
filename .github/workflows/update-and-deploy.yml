@@ -87,6 +87,8 @@ jobs:
           echo "No changes to commit"
         else
           git commit -m "🤖 Update avalanche data $(date +%Y-%m-%d)"
+          # Someone may have pushed while this run worked: put the data commit on top.
+          git pull --rebase origin main
           git push
         fi
 

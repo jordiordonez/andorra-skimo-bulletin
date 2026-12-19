@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "bulletin": {
-    "timestamp_scraping": "2026-12-19T09:15:22.527194+00:00",
+    "timestamp_scraping": "2026-12-19T15:03:50.268835+00:00",
     "url": "https://www.meteo.ad/estatneu",
     "metadata": {
-      "data_elaboracio": "18/12/2026 16:00",
-      "valid_fins": "19/12/2026",
-      "propera_actualitzacio": "19/12/2026 16:00",
-      "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1684.pdf",
-      "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_18122026160022.jpg"
+      "data_elaboracio": "19/12/2026 16:00",
+      "valid_fins": "20/12/2026",
+      "propera_actualitzacio": "20/12/2026 16:00",
+      "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1685.pdf",
+      "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_19122026160018.jpg"
     },
     "zones": {
       "zona_nord": {
@@ -90,24 +90,24 @@
     "espais_protegits": {
       "Sorteny": {
         "descripcio": "De moment només hi ha traces de neu a les obagues i algunes acumulacions lineals a les crestes orientades a sud, tot i que cada vegada més escasses. Tot i que dissabte nevarà una mica, no serà suficient per començar a parlar d´estratificació del mantell.",
-        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_18122026160022.jpg"
+        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_19122026160018.jpg"
       }
     },
-    "estabilitat_text": "El dissabte caurà neu per sobre dels 1500 m aproximadament. Cauran en una zona àmplia 5 cm de neu, localment fins a 10 cm. En general no hi ha prou neu per la pràctica dels esports d'hivern. Les condicions romanen en alguns casos precaries. El perill d'allaus romandrà invariable.",
+    "estabilitat_text": "El dissabte caurà neu per sobre dels 1500 m aproximadament. Cauran en una zona àmplia 5 cm de neu, localment fins a 10 cm. Sobretot fins al dilluns cauran en alguns sectors fins a 30 cm de neu per sobre dels 1500 m aproximadament. A més el diumenge prop dels cims es formaran plaques de vent de mida petita. De moment només hi ha una mica de neu. Les condicions romanen en alguns casos precaries. El perill d'allaus romandrà invariable.",
     "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu.",
     "validation": {
       "status": "ok",
       "warnings": []
     },
     "snow_quality": {
-      "source_hash": "702f9d17517627bc4221fa934cf4ae64c20455f91ad46770ba85bb670e401dea",
-      "source_date": "18/12/2026 16:00",
+      "source_hash": "3ff6a2f1a1892bde27174c035eb9e7ed3257c05e3c97d39a7531e154455b3aea",
+      "source_date": "19/12/2026 16:00",
       "model": "gpt-4.1-mini",
       "prompt_version": "1",
       "status": "ok",
-      "generated_at": "2026-12-18T15:11:04.238027+00:00",
+      "generated_at": "2026-12-19T15:03:52.308484+00:00",
       "analysis": {
-        "summary": "La quantitat de neu en cotes altes i a l'alta muntanya és molt variable a escala local, amb poca neu en general. El text no especifica la textura ni la qualitat de la neu disponible.",
+        "summary": "La qualitat de la neu és variable i la quantitat de neu és escassa a les cotas altes i alta muntanya a Andorra. No es proporcionen detalls específics sobre la textura o condicions concretes de la neu.",
         "confidence": "baixa",
         "conditions": []
       }
@@ -1698,5 +1698,5 @@
       "estrelles": 0
     }
   ],
-  "source_date": "18/12/2026"
+  "source_date": "19/12/2026"
 }

@@ -39,7 +39,7 @@ function App() {
   const [filters, setFilters] = useState({});
   const [showFilters, setShowFilters] = useState(false);
   const [view, setView] = useState("all");
-  const [sortBy, setSortBy] = useState("name");
+  const [sortBy, setSortBy] = useState("final");
   const [saved, setSaved] = useState(() => {
     try {
       return readSavedRoutes(globalThis.localStorage);
@@ -358,11 +358,11 @@ function App() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                 >
+                  <option value="final">Més estrelles</option>
+                  <option value="snow">Més neu</option>
                   <option value="name">Nom de la ruta</option>
                   <option value="distance">Distància més curta</option>
                   <option value="elevation">Menys desnivell</option>
-                  <option value="final">Més estrelles</option>
-                  <option value="snow">Més neu</option>
                 </select>
               </label>
             </div>

@@ -60,8 +60,27 @@ def validate_analysis(result, text):
         raise ValueError('No evidence cannot have medium/high confidence')
 
 
+DEFAULT_MODEL = 'gpt-6-luna'
+
+
+def request_body(model, text):
+    body = {
+        'model': model, 'store': False, 'max_output_tokens': 4000,
+        'instructions': INSTRUCTIONS,
+        'input': json.dumps({'qualitat_neu_text': text}, ensure_ascii=False),
+        'text': {'format': {'type': 'json_schema', 'name': 'snow_quality',
+                            'strict': True, 'schema': SCHEMA}},
+    }
+    # Reasoning models spend output tokens thinking; reading one paragraph needs little.
+    if not model.startswith(('gpt-4', 'gpt-3')):
+        body['reasoning'] = {'effort': 'low'}
+    return body
+
+
 def analyze_snow(data, previous=None, session=None):
-    model = os.getenv('OPENAI_MODEL') or 'gpt-4.1-mini'
+    # gpt-4.1-mini shuts down on 14 January 2027; OpenAI names gpt-6-luna as its
+    # replacement (developers.openai.com/api/docs/deprecations, read 2026-12-20).
+    model = os.getenv('OPENAI_MODEL') or DEFAULT_MODEL
     fingerprint = source_hash(data, model)
     base = {'source_hash': fingerprint, 'source_date': data['metadata']['data_elaboracio'],
             'model': model, 'prompt_version': PROMPT_VERSION}
@@ -86,13 +105,7 @@ def analyze_snow(data, previous=None, session=None):
         response = (session or requests).post(
             'https://api.openai.com/v1/responses',
             headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'},
-            json={
-                'model': model, 'store': False, 'max_output_tokens': 1800,
-                'instructions': INSTRUCTIONS,
-                'input': json.dumps({'qualitat_neu_text': text}, ensure_ascii=False),
-                'text': {'format': {'type': 'json_schema', 'name': 'snow_quality',
-                                    'strict': True, 'schema': SCHEMA}},
-            }, timeout=(10, 60),
+            json=request_body(model, text), timeout=(10, 60),
         )
         response.raise_for_status()
         payload = response.json()

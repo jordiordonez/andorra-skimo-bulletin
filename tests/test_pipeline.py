@@ -90,6 +90,9 @@ class AITests(unittest.TestCase):
         result = analyze_snow(self.data, session=self.session)
         self.assertEqual(result['status'], 'ok')
         self.assertFalse(self.session.post.call_args.kwargs['json']['store'])
+        body = self.session.post.call_args.kwargs['json']
+        self.assertEqual(body['model'], 'gpt-6-luna')
+        self.assertEqual(body['reasoning'], {'effort': 'low'})
         self.assertEqual(analyze_snow(self.data, result, self.session), result)
         self.assertEqual(self.session.post.call_count, 1)
         self.data['metadata']['data_elaboracio'] = '11/12/2026 16:00'

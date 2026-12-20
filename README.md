@@ -10,7 +10,7 @@ A React-based avalanche route planning web application for ski-mountaineering in
 - **❄️ Real-time Snow Data**: Current avalanche bulletins and snow depth measurements with mantell threshold logic
 - **🌤️ Live Weather Integration**: Real-time weather conditions at 2000m elevation from Open-Meteo API
 - **💾 Smart Weather Caching**: 15-minute client-side caching to optimize API usage and performance
-- **🤖 Automated Updates**: Daily bulletin scraping at 16:15 UTC; yearly refresh of the Visor copy (1 November)
+- **🤖 Automated Updates**: Hourly bulletin check (at :15); yearly refresh of the Visor copy (1 November)
 - **📊 Advanced Snow Rating**: Mantell-based snow depth calculations with altitude interpolation
 - **⚠️ Dangerous Slopes Detection**: Identifies and highlights routes with problematic slope orientations
 - **📅 Smart Bulletin Selection**: Automatically uses most recent available bulletin data
@@ -190,7 +190,7 @@ scripts/
 └── update_visor.py           # Yearly: copy of the Visor catalogue
 
 .github/workflows/
-├── update-and-deploy.yml     # Daily at 16:15 UTC and on push: data, tests, build, deploy
+├── update-and-deploy.yml     # Hourly at :15 and on push: data, tests, build, deploy
 └── update-visor.yml          # 1 November and on demand: refresh public/data/visor
 ```
 
@@ -347,16 +347,17 @@ publicació: es mostren les metadades oficials.
 1. A **GitHub → Settings → Secrets and variables → Actions**, afegiu el secret
    `OPENAI_API_KEY` del projecte d'OpenAI. No l'afegiu mai com a variable `VITE_*`.
 2. Opcionalment, afegiu la variable `OPENAI_MODEL`. El valor per defecte és
-   `gpt-4.1-mini`, configurable sense modificar el codi.
+   `gpt-6-luna` (substitut que indica OpenAI de `gpt-4.1-mini`, que es desconnecta
+   el 14-01-2027), configurable sense modificar el codi.
 3. Executeu **Actions → Update Data and Deploy → Run workflow** després de
-   publicar aquests canvis. La programació és a les 16:15 UTC (17:15 a l'hivern,
-   18:15 a l'estiu), després de l'hora habitual d'elaboració del butlletí.
+   publicar aquests canvis. El butlletí es comprova cada hora (al minut 15); només
+   es crida OpenAI quan el text del butlletí ha canviat.
 
 En local, exporteu aquestes variables al procés de Python abans d'executar
 `update_bulletin.py`. El programa no llegeix automàticament un fitxer `.env`.
 
 La petició es fa amb [Responses API i Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
-El [model configurable](https://developers.openai.com/api/docs/models/gpt-4.1-mini)
+El [model configurable](https://developers.openai.com/api/docs/models/gpt-6-luna)
 rep únicament el text públic de qualitat de la neu. La sortida en català inclou
 un resum, suport textual (baix/mitjà/alt), tipus de neu i context de zona,
 orientació, altitud o hora quan el text ho especifica. Cada condició porta un

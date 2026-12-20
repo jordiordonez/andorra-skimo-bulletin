@@ -1,5 +1,5 @@
 {
-  "timestamp_scraping": "2026-12-20T16:33:14.750278+00:00",
+  "timestamp_scraping": "2026-12-20T16:36:26.009276+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
     "data_elaboracio": "20/12/2026 16:00",
@@ -131,27 +131,16 @@
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "1bb92ed23946e29784f6d9c41651f7df0f9a3e2240807043d28197b78f86c6fc",
+    "source_hash": "ee20e278fa8a069238d846d1c6f38bca2d657526e74f16cef434bbeca6d24e8a",
     "source_date": "20/12/2026 16:00",
-    "model": "gpt-4.1-mini",
+    "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-20T16:33:18.799496+00:00",
+    "generated_at": "2026-12-20T16:36:28.381832+00:00",
     "analysis": {
-      "summary": "Recentment ha nevotat fins a 10-20 cm de neu per sobre dels 1500 m en alguns sectors. El vent fort de nord-oest transporta aquesta neu recent, provocant plaques de vent de mida petita en vessants prop de les carenes orientats a nord-est, sud-est i sud-oest.",
-      "confidence": "alta",
-      "conditions": [
-        {
-          "snow_type": "pols",
-          "context": "Neu recent caiguda des del dissabte per sobre dels 1500 m en alguns sectors",
-          "evidence": "En alguns sectors des del dissabte han caigut fins a 10 cm de neu per sobre dels 1500 m aproximadament, localment fins a 20 cm."
-        },
-        {
-          "snow_type": "ventada",
-          "context": "Zones properes a les carenes orientades a nord-est, sud-est i sud-oest amb vent de nord-oest",
-          "evidence": "Amb la neu recent i el vent de nord-oest , es formaran plaques de vent de mida petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
-        }
-      ]
+      "summary": "El text informa de neu recent en alguns sectors i preveu transport pel vent, però no descriu directament la qualitat actual de la neu per esquiar.",
+      "confidence": "baixa",
+      "conditions": []
     }
   },
   "snow_signals": [

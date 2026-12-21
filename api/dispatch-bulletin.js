@@ -56,7 +56,10 @@ async function runAlreadyActive() {
 export const POST = handleSchedule(async (metadata) => {
   const [official, live] = await Promise.all([meteoElaboration(), liveElaboration()]);
   const seen = `meteo.ad "${official}", site "${live}"`;
-  if (!needsUpdate(official, live)) {
+  // "bulletin-selftest" always dispatches: it proves the token still works
+  // (run it with `vercel schedules invoke bulletin-selftest`).
+  const selftest = metadata.name === "bulletin-selftest";
+  if (!selftest && !needsUpdate(official, live)) {
     console.log(`${metadata.executionId}: ${seen}; nothing to do`);
     return;
   }
@@ -72,5 +75,5 @@ export const POST = handleSchedule(async (metadata) => {
     // Status only: the body could echo request details.
     throw new Error(`GitHub dispatch failed with status ${response.status}`);
   }
-  console.log(`${metadata.executionId}: ${seen}; update started`);
+  console.log(`${metadata.executionId}: ${seen}; update started${selftest ? " (selftest)" : ""}`);
 });

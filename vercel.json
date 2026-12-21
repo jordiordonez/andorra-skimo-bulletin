@@ -20,6 +20,11 @@
       "schedule": "0 18 * * *",
       "timezone": "Europe/Andorra",
       "function": "api/dispatch-bulletin"
+    },
+    "bulletin-selftest": {
+      "schedule": "0 4 1 11 *",
+      "timezone": "Europe/Andorra",
+      "function": "api/dispatch-bulletin"
     }
   }
 }

@@ -1,75 +1,87 @@
 {
-  "timestamp_scraping": "2026-12-21T07:19:11.040931+00:00",
+  "timestamp_scraping": "2026-12-21T17:25:55.394202+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "20/12/2026 16:00",
-    "valid_fins": "21/12/2026",
-    "propera_actualitzacio": "21/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1686.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_20122026160015.jpg"
+    "data_elaboracio": "21/12/2026 16:00",
+    "valid_fins": "22/12/2026",
+    "propera_actualitzacio": "22/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1689.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_21122026160021.jpg"
   },
   "zones": {
     "zona_nord": {
       "problemes": [
+        "neu recent",
         "neu ventada"
       ],
       "orientacions": [
+        "ALL_DIRECTIONS",
         "E+SE+S+SW"
       ],
       "mides_allaus": [
-        1
+        1,
+        2
       ],
       "tipus_sobrecarga": [
+        "Espontani",
         "Feble"
       ],
       "nivells_perill": {
-        "alt_altitud": 2,
-        "baix_altitud": 1,
-        "altitud_critica": "2000m"
+        "alt_altitud": 3,
+        "baix_altitud": 2,
+        "altitud_critica": "1800m"
       },
-      "nivell_perill": 2,
+      "nivell_perill": 3,
       "tendencia": "igual"
     },
     "zona_centre": {
       "problemes": [
+        "neu recent",
         "neu ventada"
       ],
       "orientacions": [
+        "ALL_DIRECTIONS",
         "E+SE+S+SW"
       ],
       "mides_allaus": [
-        1
+        1,
+        2
       ],
       "tipus_sobrecarga": [
+        "Espontani",
         "Feble"
       ],
       "nivells_perill": {
-        "alt_altitud": 2,
-        "baix_altitud": 1,
-        "altitud_critica": "2000m"
+        "alt_altitud": 3,
+        "baix_altitud": 2,
+        "altitud_critica": "1800m"
       },
-      "nivell_perill": 2,
+      "nivell_perill": 3,
       "tendencia": "igual"
     },
     "zona_sud": {
       "problemes": [
+        "neu recent",
         "neu ventada"
       ],
       "orientacions": [
+        "ALL_DIRECTIONS",
         "E+SE+S+SW"
       ],
       "mides_allaus": [
-        1
+        1,
+        2
       ],
       "tipus_sobrecarga": [
+        "Espontani",
         "Feble"
       ],
       "nivells_perill": {
-        "alt_altitud": 2,
-        "baix_altitud": 1,
-        "altitud_critica": "2000m"
+        "alt_altitud": 3,
+        "baix_altitud": 2,
+        "altitud_critica": "1800m"
       },
-      "nivell_perill": 2,
+      "nivell_perill": 3,
       "tendencia": "igual"
     }
   },
@@ -117,30 +129,102 @@
       }
     }
   },
-  "neu_nova": {},
-  "espais_protegits": {
+  "neu_nova": {
+    "Ransol - FEDA": {
+      "17/12/2026": "0 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "1 cm",
+      "20/12/2026": "14 cm"
+    },
+    "Coll Ordino": {
+      "17/12/2026": "4 cm",
+      "18/12/2026": "2 cm",
+      "19/12/2026": "2 cm",
+      "20/12/2026": "13 cm"
+    },
+    "Bony de les Neres": {
+      "17/12/2026": "4 cm",
+      "18/12/2026": "2 cm",
+      "19/12/2026": "4 cm",
+      "20/12/2026": "15 cm"
+    },
+    "Grau Roig - FEDA": {
+      "17/12/2026": "0 cm",
+      "18/12/2026": "2 cm",
+      "19/12/2026": "3 cm",
+      "20/12/2026": "14 cm"
+    },
     "Sorteny": {
-      "descripcio": "Encara hi ha poca neu. La nevada de dissabte ha servit per crear una primera base continua, tot i no serà suficient per començar a parlar d´estratificació del mantell.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_20122026160015.jpg"
+      "17/12/2026": "4 cm",
+      "18/12/2026": "2 cm",
+      "19/12/2026": "10 cm",
+      "20/12/2026": "31 cm"
+    },
+    "Perafita": {
+      "17/12/2026": "3 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "0 cm",
+      "20/12/2026": "6 cm"
+    },
+    "Tossa Espiolets": {
+      "17/12/2026": "2 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "6 cm",
+      "20/12/2026": "1 cm"
+    },
+    "La Solana": {
+      "17/12/2026": "3 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "6 cm",
+      "20/12/2026": "15 cm"
+    },
+    "Envalira Antenes": {
+      "17/12/2026": "8 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "1 cm",
+      "20/12/2026": "9 cm"
+    },
+    "Les Fonts d'Arinsal": {
+      "17/12/2026": "4 cm",
+      "18/12/2026": "0 cm",
+      "19/12/2026": "9 cm",
+      "20/12/2026": "35 cm"
     }
   },
-  "estabilitat_text": "Sobretot fins al dilluns cauran en alguns sectors fins a 30 cm de neu per sobre dels 1500 m aproximadament. A més prop dels cims es formaran plaques de vent majoritàriament de mida petita. Aquestes poden ser desencadenades al pas d'una persona, però majoritàriament mantenir petites dimensions. Encara hi ha poca neu.",
-  "qualitat_neu_text": "En alguns sectors des del dissabte han caigut fins a 10 cm de neu per sobre dels 1500 m aproximadament, localment fins a 20 cm. El vent amb ratxes fortes transportarà la neu recent. Amb la neu recent i el vent de nord-oest , es formaran plaques de vent de mida petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest.",
+  "espais_protegits": {
+    "Sorteny": {
+      "descripcio": "La nevada de dissabte ha servit per crear una primera base continua. Les nevades posteriors s´han distribuït de manera irregular per l´efecte del vent.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_21122026160021.jpg"
+    }
+  },
+  "estabilitat_text": "La neu recent i les plaques de vent dels darrers tres dies representen la principal font de perill. Fins al dimecres cauran 15 cm de neu per sobre dels 1500 m aproximadament, localment fins a 30 cm. A més prop dels cims s'han format plaques de vent majoritàriament de mida petita. En el transcurs de la jornada les plaques de vent, fins ara petites, augmentaran de mida. Aquestes poden ser desencadenades al pas d'una persona , però majoritàriament mantenir petites dimensions. Els indrets perillosos són parcialment coberts de neu recent i difícils de reconèixer amb mala visibilitat.",
+  "qualitat_neu_text": "El vent amb ratxes fortes transportarà la neu recent. Amb la neu recent i el vent de nord-oest, s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest. Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes.",
   "validation": {
     "status": "ok",
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "ee20e278fa8a069238d846d1c6f38bca2d657526e74f16cef434bbeca6d24e8a",
-    "source_date": "20/12/2026 16:00",
+    "source_hash": "29e3c452317d8915de85106c96a2cd5e2f1ea283bf8902aa70d68543dd5ce230",
+    "source_date": "21/12/2026 16:00",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-20T16:36:28.381832+00:00",
+    "generated_at": "2026-12-21T17:25:59.370261+00:00",
     "analysis": {
-      "summary": "El text informa de neu recent en alguns sectors i preveu transport pel vent, però no descriu directament la qualitat actual de la neu per esquiar.",
-      "confidence": "baixa",
-      "conditions": []
+      "summary": "S'indiquen plaques de neu ventada ja formades en vessants prop de carenes amb orientacions concretes, i es preveuen noves acumulacions sobretot prop de les carenes i en cotes altes. El text no descriu prou altres aspectes de la qualitat del lliscament.",
+      "confidence": "mitjana",
+      "conditions": [
+        {
+          "snow_type": "ventada",
+          "context": "Situació descrita com ja formada: vessants prop de les carenes orientats a nord-est, sud-est i sud-oest.",
+          "evidence": "s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
+        },
+        {
+          "snow_type": "ventada",
+          "context": "Previsió: noves acumulacions sobretot prop de les carenes i en cotes altes.",
+          "evidence": "Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes."
+        }
+      ]
     }
   },
   "snow_signals": [
@@ -156,7 +240,15 @@
       "scope": {
         "min": 2600
       },
-      "evidence": "Amb la neu recent i el vent de nord-oest , es formaran plaques de vent de mida petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
+      "evidence": "Amb la neu recent i el vent de nord-oest, s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
+    },
+    {
+      "quality": "irregular",
+      "reason": "neu treballada pel vent",
+      "scope": {
+        "min": 2600
+      },
+      "evidence": "Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes."
     }
   ]
 }

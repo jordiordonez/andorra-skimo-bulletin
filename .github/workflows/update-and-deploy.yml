@@ -1,10 +1,11 @@
 name: Update Data and Deploy
 
 on:
-  # Every hour at :15. The bulletin usually comes out at 16:00 Andorra time, and
-  # GitHub often starts scheduled runs late, so an hourly check publishes it soon
-  # after whatever the delay. A run with no new bulletin reuses the previous AI
-  # analysis (no OpenAI call) and commits nothing. Free: the repository is public.
+  # Backup only. Since late November 2026 GitHub starts these runs hours late or
+  # drops them, so the Vercel schedules in vercel.json (api/dispatch-bulletin.js)
+  # start this workflow when meteo.ad has a bulletin the site does not show.
+  # A run with no new bulletin reuses the previous AI analysis (no OpenAI call),
+  # but still commits the new scraping timestamp. Free: the repository is public.
   schedule:
     - cron: '15 * * * *'
 

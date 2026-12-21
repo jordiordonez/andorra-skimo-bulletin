@@ -153,3 +153,5 @@ requirements-venv-freeze.txt
 
 # Sector forecast, copied by the workflow before each build (not versioned)
 public/data/weather.json
+.vercel
+.env*

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/dispatch-bulletin.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "bulletin-morning": {
+      "schedule": "0 9,10,12 * * *",
+      "timezone": "Europe/Andorra",
+      "function": "api/dispatch-bulletin"
+    },
+    "bulletin-afternoon": {
+      "schedule": "*/15 16,17 * * *",
+      "timezone": "Europe/Andorra",
+      "function": "api/dispatch-bulletin"
+    },
+    "bulletin-evening": {
+      "schedule": "0 18 * * *",
+      "timezone": "Europe/Andorra",
+      "function": "api/dispatch-bulletin"
+    }
+  }
+}

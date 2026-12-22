@@ -1,53 +1,51 @@
 {
-  "timestamp_scraping": "2026-12-22T09:01:05.047358+00:00",
+  "timestamp_scraping": "2026-12-22T15:15:47.352641+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "22/12/2026 09:06",
-    "valid_fins": "22/12/2026",
-    "propera_actualitzacio": "22/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1689.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_22122026090640.jpg"
+    "data_elaboracio": "22/12/2026 16:00",
+    "valid_fins": "23/12/2026",
+    "propera_actualitzacio": "23/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1690.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_22122026160023.jpg"
   },
   "zones": {
     "zona_nord": {
       "problemes": [
-        "neu recent",
-        "neu ventada"
+        "neu ventada",
+        "capes febles persistents"
       ],
       "orientacions": [
-        "ALL_DIRECTIONS",
-        "E+SE+S+SW"
+        "E+SE+S+SW",
+        "NW+N+NE"
       ],
       "mides_allaus": [
-        1,
-        2
+        2,
+        1
       ],
       "tipus_sobrecarga": [
-        "Espontani",
         "Feble"
       ],
       "nivells_perill": {
         "alt_altitud": 3,
         "baix_altitud": 2,
-        "altitud_critica": "1800m"
+        "altitud_critica": "2200m"
       },
       "nivell_perill": 3,
       "tendencia": "igual"
     },
     "zona_centre": {
       "problemes": [
-        "neu recent",
-        "neu ventada"
+        "neu ventada",
+        "capes febles persistents"
       ],
       "orientacions": [
-        "ALL_DIRECTIONS",
-        "E+SE+S+SW"
+        "E+SE+S+SW",
+        "NW+N+NE"
       ],
       "mides_allaus": [
         1
       ],
       "tipus_sobrecarga": [
-        "Espontani",
         "Feble"
       ],
       "nivell_perill": 2,
@@ -55,18 +53,17 @@
     },
     "zona_sud": {
       "problemes": [
-        "neu recent",
-        "neu ventada"
+        "neu ventada",
+        "capes febles persistents"
       ],
       "orientacions": [
-        "ALL_DIRECTIONS",
-        "E+SE+S+SW"
+        "E+SE+S+SW",
+        "NW+N+NE"
       ],
       "mides_allaus": [
         1
       ],
       "tipus_sobrecarga": [
-        "Espontani",
         "Feble"
       ],
       "nivell_perill": 2,
@@ -187,36 +184,39 @@
   },
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "La nevada de dissabte ha servit per crear una primera base continua. Les nevades posteriors s´han distribuït de manera irregular per l´efecte del vent.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_22122026090640.jpg"
+      "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. De cara a dimecres encara hi haurà transport de neu pel vent i formació de noves plaques. Durant els següents dies, a partir de dijous, amb l´augment de temperatures, aquestes plaques de vent poden desencadenar-se fins i tot de manera natural. La pràctica de l´esquí de muntanya encara és molt limitada perquè la neu no està cohesionada i és molt lleugera.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_22122026160023.jpg"
+    },
+    "Comapedrosa": {
+      "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. Als vessants sud hi ha acumulacions ventades que haurem d´evitar fins que no es compactin, després de Nadal.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_22122026160023.jpg"
+    },
+    "Madriu-Perafita-Claror": {
+      "descripcio": "Les acumulacions rocalloses típiques de la vall encara no han quedat tapades i encara no es pot circular amb esquís. Les condicions d´estabilitat de la neu, quant a plaques de vent, són les mateixes que a Sorteny i el Comapedrosa.",
+      "mapa_url": null
     }
   },
-  "estabilitat_text": "La neu recent i les plaques de vent dels darrers tres dies representen la principal font de perill. Fins al dimecres cauran 15 cm de neu per sobre dels 1500 m aproximadament, localment fins a 30 cm. A més prop dels cims s'han format plaques de vent majoritàriament de mida petita. En el transcurs de la jornada les plaques de vent, fins ara petites, augmentaran de mida. Aquestes poden ser desencadenades al pas d'una persona , però majoritàriament mantenir petites dimensions. Els indrets perillosos són parcialment coberts de neu recent i difícils de reconèixer amb mala visibilitat.",
-  "qualitat_neu_text": "El vent amb ratxes fortes transportarà la neu recent. Amb la neu recent i el vent de nord-oest, s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest. Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes.",
+  "estabilitat_text": "La neu recent i les plaques de vent dels darrers tres dies representen la principal font de perill. El vent amb ratxes fortes ha transportat intensament la neu recent. En el transcurs de la jornada les plaques de vent augmentaran de mida. poden ser desencadenades fàcilment i assolir mida mitjana. A les zones obagues i protegides del vent a la part basal del mantell de neu hi ha capes febles de cristalls grossos.",
+  "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. El vent serà de fort a molt fort en una zona àmplia. El mantell de neu és tou, amb una superfície solta.",
   "validation": {
     "status": "ok",
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "edb7fa83ccb5f3e447b0db6676d797c824d049ffe1024ecb3fdaf517a369dce3",
-    "source_date": "22/12/2026 09:06",
+    "source_hash": "b005daa789f887b35b1e0e0a45b11896ae62ac4bc7b47b2cb907473732df6f37",
+    "source_date": "22/12/2026 16:00",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-22T09:01:10.930201+00:00",
+    "generated_at": "2026-12-22T15:15:51.437073+00:00",
     "analysis": {
-      "summary": "El text descriu neu ventada: s’han format plaques petites als vessants prop de les carenes amb orientacions indicades, i preveu noves acumulacions sobretot prop de carenes i en cotes altes. No especifica prou la textura general de la neu per valorar-ne més àmpliament el lliscament.",
+      "summary": "A l’alta muntanya i en cotes altes, el text descriu poca neu i una superfície tova i solta; no permet identificar-ne amb precisió el tipus per al lliscament. El vent de fort a molt fort és una previsió, no una observació actual.",
       "confidence": "mitjana",
       "conditions": [
         {
-          "snow_type": "ventada",
-          "context": "Plaques ja formades als vessants prop de les carenes orientats a nord-est, sud-est i sud-oest.",
-          "evidence": "s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
-        },
-        {
-          "snow_type": "ventada",
-          "context": "Previsió de noves acumulacions, sobretot prop de les carenes i en cotes altes.",
-          "evidence": "Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes."
+          "snow_type": "desconeguda",
+          "context": "Cotes altes i alta muntanya; el text no concreta una zona més precisa.",
+          "evidence": "El mantell de neu és tou, amb una superfície solta."
         }
       ]
     }
@@ -224,25 +224,17 @@
   "snow_signals": [
     {
       "quality": "irregular",
-      "reason": "neu treballada pel vent",
+      "reason": "mantell molt variable",
+      "scope": {
+        "min": 2300
+      },
+      "evidence": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local."
+    },
+    {
+      "quality": "bona",
+      "reason": "mantell tou",
       "scope": {},
-      "evidence": "El vent amb ratxes fortes transportarà la neu recent."
-    },
-    {
-      "quality": "irregular",
-      "reason": "neu treballada pel vent",
-      "scope": {
-        "min": 2600
-      },
-      "evidence": "Amb la neu recent i el vent de nord-oest, s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
-    },
-    {
-      "quality": "irregular",
-      "reason": "neu treballada pel vent",
-      "scope": {
-        "min": 2600
-      },
-      "evidence": "Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes."
+      "evidence": "El mantell de neu és tou, amb una superfície solta."
     }
   ]
 }

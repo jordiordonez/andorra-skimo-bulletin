@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-22T07:36:18.576378+00:00",
+  "timestamp_scraping": "2026-12-22T09:01:05.047358+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "21/12/2026 16:00",
+    "data_elaboracio": "22/12/2026 09:06",
     "valid_fins": "22/12/2026",
     "propera_actualitzacio": "22/12/2026 16:00",
     "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1689.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_21122026160021.jpg"
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_22122026090640.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -44,19 +44,13 @@
         "E+SE+S+SW"
       ],
       "mides_allaus": [
-        1,
-        2
+        1
       ],
       "tipus_sobrecarga": [
         "Espontani",
         "Feble"
       ],
-      "nivells_perill": {
-        "alt_altitud": 3,
-        "baix_altitud": 2,
-        "altitud_critica": "1800m"
-      },
-      "nivell_perill": 3,
+      "nivell_perill": 2,
       "tendencia": "igual"
     },
     "zona_sud": {
@@ -69,19 +63,13 @@
         "E+SE+S+SW"
       ],
       "mides_allaus": [
-        1,
-        2
+        1
       ],
       "tipus_sobrecarga": [
         "Espontani",
         "Feble"
       ],
-      "nivells_perill": {
-        "alt_altitud": 3,
-        "baix_altitud": 2,
-        "altitud_critica": "1800m"
-      },
-      "nivell_perill": 3,
+      "nivell_perill": 2,
       "tendencia": "igual"
     }
   },
@@ -89,43 +77,43 @@
     "nord": {
       "N": {
         "altitud_mantell": "1500 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "15 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "20 cm",
+        "gruix_2500m": "40 cm"
       },
       "S": {
         "altitud_mantell": "1500 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "10 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "20 cm",
+        "gruix_2500m": "40 cm"
       }
     },
     "centre": {
       "N": {
         "altitud_mantell": "1500 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "10 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "10 cm",
+        "gruix_2500m": "20 cm"
       },
       "S": {
         "altitud_mantell": "1700 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "5 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "10 cm",
+        "gruix_2500m": "10 cm"
       }
     },
     "sud": {
       "N": {
         "altitud_mantell": "1500 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "10 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "10 cm",
+        "gruix_2500m": "20 cm"
       },
       "S": {
         "altitud_mantell": "1700 m",
-        "gruix_1500m": "0 cm",
-        "gruix_2000m": "5 cm",
-        "gruix_2500m": "5 cm"
+        "gruix_1500m": "5 cm",
+        "gruix_2000m": "10 cm",
+        "gruix_2500m": "10 cm"
       }
     }
   },
@@ -134,25 +122,25 @@
       "18/12/2026": "0 cm",
       "19/12/2026": "1 cm",
       "20/12/2026": "14 cm",
-      "21/12/2026": "0 cm"
+      "21/12/2026": "2 cm"
     },
     "Coll Ordino": {
       "18/12/2026": "2 cm",
       "19/12/2026": "2 cm",
       "20/12/2026": "13 cm",
-      "21/12/2026": "2 cm"
+      "21/12/2026": "5 cm"
     },
     "Bony de les Neres": {
       "18/12/2026": "2 cm",
       "19/12/2026": "4 cm",
       "20/12/2026": "15 cm",
-      "21/12/2026": "4 cm"
+      "21/12/2026": "7 cm"
     },
     "Grau Roig - FEDA": {
       "18/12/2026": "2 cm",
       "19/12/2026": "3 cm",
       "20/12/2026": "14 cm",
-      "21/12/2026": "2 cm"
+      "21/12/2026": "4 cm"
     },
     "Sorteny": {
       "18/12/2026": "2 cm",
@@ -160,41 +148,47 @@
       "20/12/2026": "31 cm",
       "21/12/2026": "0 cm"
     },
+    "Coll Pa": {
+      "18/12/2026": "0 cm",
+      "19/12/2026": "6 cm",
+      "20/12/2026": "4 cm",
+      "21/12/2026": "3 cm"
+    },
     "Perafita": {
       "18/12/2026": "0 cm",
       "19/12/2026": "0 cm",
       "20/12/2026": "6 cm",
-      "21/12/2026": "4 cm"
+      "21/12/2026": "5 cm"
     },
     "Tossa Espiolets": {
       "18/12/2026": "0 cm",
       "19/12/2026": "6 cm",
       "20/12/2026": "1 cm",
-      "21/12/2026": "4 cm"
+      "21/12/2026": "7 cm"
     },
     "La Solana": {
       "18/12/2026": "0 cm",
       "19/12/2026": "6 cm",
       "20/12/2026": "15 cm",
-      "21/12/2026": "5 cm"
+      "21/12/2026": "9 cm"
     },
     "Envalira Antenes": {
       "18/12/2026": "0 cm",
       "19/12/2026": "1 cm",
       "20/12/2026": "9 cm",
-      "21/12/2026": "5 cm"
+      "21/12/2026": "3 cm"
     },
     "Les Fonts d'Arinsal": {
       "18/12/2026": "0 cm",
       "19/12/2026": "9 cm",
       "20/12/2026": "35 cm",
-      "21/12/2026": "6 cm"
+      "21/12/2026": "10 cm"
     }
   },
   "espais_protegits": {
     "Sorteny": {
       "descripcio": "La nevada de dissabte ha servit per crear una primera base continua. Les nevades posteriors s´han distribuït de manera irregular per l´efecte del vent.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_21122026160021.jpg"
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_22122026090640.jpg"
     }
   },
   "estabilitat_text": "La neu recent i les plaques de vent dels darrers tres dies representen la principal font de perill. Fins al dimecres cauran 15 cm de neu per sobre dels 1500 m aproximadament, localment fins a 30 cm. A més prop dels cims s'han format plaques de vent majoritàriament de mida petita. En el transcurs de la jornada les plaques de vent, fins ara petites, augmentaran de mida. Aquestes poden ser desencadenades al pas d'una persona , però majoritàriament mantenir petites dimensions. Els indrets perillosos són parcialment coberts de neu recent i difícils de reconèixer amb mala visibilitat.",
@@ -204,24 +198,24 @@
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "29e3c452317d8915de85106c96a2cd5e2f1ea283bf8902aa70d68543dd5ce230",
-    "source_date": "21/12/2026 16:00",
+    "source_hash": "edb7fa83ccb5f3e447b0db6676d797c824d049ffe1024ecb3fdaf517a369dce3",
+    "source_date": "22/12/2026 09:06",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-21T17:25:59.370261+00:00",
+    "generated_at": "2026-12-22T09:01:10.930201+00:00",
     "analysis": {
-      "summary": "S'indiquen plaques de neu ventada ja formades en vessants prop de carenes amb orientacions concretes, i es preveuen noves acumulacions sobretot prop de les carenes i en cotes altes. El text no descriu prou altres aspectes de la qualitat del lliscament.",
+      "summary": "El text descriu neu ventada: s’han format plaques petites als vessants prop de les carenes amb orientacions indicades, i preveu noves acumulacions sobretot prop de carenes i en cotes altes. No especifica prou la textura general de la neu per valorar-ne més àmpliament el lliscament.",
       "confidence": "mitjana",
       "conditions": [
         {
           "snow_type": "ventada",
-          "context": "Situació descrita com ja formada: vessants prop de les carenes orientats a nord-est, sud-est i sud-oest.",
+          "context": "Plaques ja formades als vessants prop de les carenes orientats a nord-est, sud-est i sud-oest.",
           "evidence": "s'han format plaques de vent de mida més aviat petita als vessants prop de les carenes orientats a nord-est , sud-est i sud-oest."
         },
         {
           "snow_type": "ventada",
-          "context": "Previsió: noves acumulacions sobretot prop de les carenes i en cotes altes.",
+          "context": "Previsió de noves acumulacions, sobretot prop de les carenes i en cotes altes.",
           "evidence": "Noves acumulacions de neu ventada es formaran sobretot prop de les carenes i en cotes altes."
         }
       ]

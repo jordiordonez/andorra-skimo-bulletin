@@ -25,6 +25,10 @@ import Icon from "./components/Icon";
 import RouteDialog from "./components/RouteDialog";
 import heroImage from "./assets/hero.webp";
 
+// Franja de condol: visible fins diumenge 27/12/2026 inclòs (hora d'Andorra).
+// Passada la data, es pot esborrar juntament amb .condol d'index.css.
+const MOSTRA_CONDOL = Date.now() < Date.parse("2026-12-28T00:00:00+01:00");
+
 function App() {
   const [data, setData] = useState({
     butlleti: null,
@@ -201,6 +205,13 @@ function App() {
           </button>
         </div>
       </header>
+      {MOSTRA_CONDOL && (
+        <p className="condol">
+          El nostre condol a les famílies i companys de les tres persones
+          mortes el 23 de desembre a la Bonaigua mentre treballaven per fer la
+          muntanya més segura per a tothom.
+        </p>
+      )}
       <main id="inici">
         <section className="hero page-width" aria-labelledby="hero-title">
           <div className="hero-copy">

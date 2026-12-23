@@ -3056,3 +3056,14 @@ details[open] > summary > svg {
     font-size: 12px;
   }
 }
+
+.condol {
+  margin: 0;
+  padding: 0.6rem 1.25rem;
+  background: #2b2f2e;
+  color: #e9ecea;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}

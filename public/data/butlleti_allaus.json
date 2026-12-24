@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-24T11:34:30.714198+00:00",
+  "timestamp_scraping": "2026-12-24T15:00:46.286554+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "24/12/2026 10:08",
-    "valid_fins": "24/12/2026",
-    "propera_actualitzacio": "24/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1691.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_24122026100809.jpg"
+    "data_elaboracio": "24/12/2026 16:00",
+    "valid_fins": "25/12/2026",
+    "propera_actualitzacio": "25/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1692.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_24122026160015.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -185,11 +185,11 @@
   "espais_protegits": {
     "Sorteny": {
       "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Durant els propers dies, a partir de dijous, amb l´augment de temperatures, aquestes plaques de vent poden desencadenar-se fins i tot de manera natural. La pràctica de l´esquí de muntanya encara és molt limitada perquè la neu no està cohesionada i és molt lleugera.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_24122026100809.jpg"
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_24122026160015.jpg"
     },
     "Comapedrosa": {
       "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. Als vessants sud hi ha acumulacions ventades que haurem d´evitar fins que no es compactin, després de Nadal. Es preveu un augment de l´activitat d´allaus, tant natural com accidental degut a l´augment de temperatures.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_24122026100809.jpg"
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_24122026160015.jpg"
     },
     "Madriu-Perafita-Claror": {
       "descripcio": "Les acumulacions rocalloses típiques de la vall encara no han quedat tapades i encara no es pot circular amb esquís. Les condicions d´estabilitat de la neu, quant a plaques de vent, són les mateixes que a Sorteny i el Comapedrosa.",
@@ -203,24 +203,19 @@
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "29df0c1ac14d4435dd533936aaa83a37c638bd1c4c8b00b79a1f0d0a94fb5566",
-    "source_date": "24/12/2026 10:08",
+    "source_hash": "2abacea95a20bacf7b55f65cb53d175518f465d61b253a9b1e7abf1fd3d898fa",
+    "source_date": "24/12/2026 16:00",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-24T11:01:14.560634+00:00",
+    "generated_at": "2026-12-24T15:00:51.350996+00:00",
     "analysis": {
-      "summary": "A cotes altes i a l’alta muntanya, la quantitat de neu és molt variable localment i s’indica que n’hi ha poca. La superfície descrita és tova i solta, però el text no permet assignar-hi un tipus de neu més específic; el vent fort o molt fort és una previsió.",
+      "summary": "El text descriu el mantell com a tou i amb la superfície solta, però no permet determinar-ne un tipus de neu més concret. La quantitat és molt variable localment i s’indica que n’hi ha poca, sense que això permeti deduir-ne la textura.",
       "confidence": "mitjana",
       "conditions": [
         {
-          "snow_type": "variable",
-          "context": "Cotes altes i alta muntanya; variabilitat local de la quantitat de neu, no necessàriament de la textura.",
-          "evidence": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local."
-        },
-        {
           "snow_type": "desconeguda",
-          "context": "El text descriu el mantell com a tou i la superfície com a solta, sense especificar un tipus de neu.",
+          "context": "A cotes altes i a l’alta muntanya; el text no concreta una zona ni una hora del dia.",
           "evidence": "El mantell de neu és tou, amb una superfície solta."
         }
       ]

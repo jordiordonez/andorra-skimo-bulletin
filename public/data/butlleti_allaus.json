@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-26T13:14:19.794474+00:00",
+  "timestamp_scraping": "2026-12-26T15:00:48.515168+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "26/12/2026 11:01",
-    "valid_fins": "26/12/2026",
-    "propera_actualitzacio": "26/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1693.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_26122026110101.jpg"
+    "data_elaboracio": "26/12/2026 16:00",
+    "valid_fins": "27/12/2026",
+    "propera_actualitzacio": "27/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1694.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_26122026160014.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -25,13 +25,8 @@
       "tipus_sobrecarga": [
         "Feble"
       ],
-      "nivells_perill": {
-        "alt_altitud": 3,
-        "baix_altitud": 2,
-        "altitud_critica": "2200m"
-      },
-      "nivell_perill": 3,
-      "tendencia": "baixa"
+      "nivell_perill": 2,
+      "tendencia": "igual"
     },
     "zona_centre": {
       "problemes": [
@@ -48,8 +43,8 @@
       "tipus_sobrecarga": [
         "Feble"
       ],
-      "nivell_perill": 2,
-      "tendencia": "baixa"
+      "nivell_perill": 1,
+      "tendencia": "igual"
     },
     "zona_sud": {
       "problemes": [
@@ -66,8 +61,8 @@
       "tipus_sobrecarga": [
         "Feble"
       ],
-      "nivell_perill": 2,
-      "tendencia": "baixa"
+      "nivell_perill": 1,
+      "tendencia": "igual"
     }
   },
   "gruixos_mantell": {
@@ -184,35 +179,41 @@
   },
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Amb l´augment de temperatures, aquestes plaques de vent poden desencadenar-se fins i tot de manera natural. La pràctica de l´esquí de muntanya encara és molt limitada perquè la neu no està cohesionada i és molt lleugera.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_26122026110101.jpg"
+      "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Amb l´augment del vent es formaran noves plaques de neu ventada i la visibilitat disminuirà diumenge. Dilluns el temps tornarà a ser més estable.. Les condicions de neu per esquiar encara són molt precàries o insuficients.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_26122026160014.jpg"
     },
     "Comapedrosa": {
-      "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. Als vessants sud hi ha acumulacions ventades que haurem d´evitar fins que no es compactin, després de Nadal. Es preveu un augment de l´activitat d´allaus, tant natural com accidental degut a l´augment de temperatures.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_26122026110101.jpg"
+      "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. El nou episodi de vent tornarà a crear noves acumulacions de neu ventada als vessants sud. Les opcions per fer esquí de muntanya encara són molt limitades o gairebé inexistents.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_26122026160015.jpg"
     },
     "Madriu-Perafita-Claror": {
       "descripcio": "Les acumulacions rocalloses típiques de la vall encara no han quedat tapades i encara no es pot circular amb esquís. Les condicions d´estabilitat de la neu, quant a plaques de vent, són les mateixes que a Sorteny i el Comapedrosa.",
       "mapa_url": null
     }
   },
-  "estabilitat_text": "Amb la pujada de les temperatures, l'activitat d'allaus ha augmentat. A conseqüència de l'augment de la temperatura diürna i la radiació solar, són d'esperar allaus de mida petita i, localment, mitjana. Les plaques de vent poden ser desencadenades molt fàcilment i assolir mida mitjana. A les zones obagues i protegides del vent a la part basal del mantell de neu hi ha capes febles de cristalls grossos. Amb l'augment de la temperatura diurna i la radiació solar, la probabilitat de desencadenament d'allaus humides augmentarà progressivament als vessants assolellats molt inclinats.",
-  "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. El vent serà de fort a molt fort en una zona àmplia. El mantell de neu és tou, amb una superfície solta. Si és possible les excursions haurien de limitar-se a terreny moderadament inclinat.",
+  "estabilitat_text": "A partir del matí, amb la neu recent i el vent de moderat a fort , es formaran plaques de vent de mida petita especialment als vessants prop de les carenes orientats a sud-est , sud i sud-oest. A les zones obagues i protegides del vent a la part basal del mantell de neu hi ha capes febles de cristalls grossos. Les allaus poden ser desencadenades fins i tot al pas d'un sol muntanyenc , però majoritàriament mantenir petites dimensions. Els indrets perillosos són difícils de reconèixer amb mala visibilitat. Aquests indrets perillosos es troben sobretot als vessants inclinats sud-oest a sud-oest pel sud i també a l'entrada de canals i cubetes.",
+  "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. El vent serà de moderat a fort en una zona àmplia. El mantell de neu és tou, amb una superfície solta. Si és possible les excursions haurien de limitar-se a terreny moderadament inclinat.",
   "validation": {
     "status": "ok",
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "60d54c51d6b9823f3560b8908ff1797889ec425229688a3d0601a4faab703b11",
-    "source_date": "26/12/2026 11:01",
+    "source_hash": "1c218d18dda12bf4d7661f8349df56cd9e97274b74f4fe3931c3bb3ade2f6840",
+    "source_date": "26/12/2026 16:00",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-26T11:01:12.314516+00:00",
+    "generated_at": "2026-12-26T15:00:52.983369+00:00",
     "analysis": {
-      "summary": "El text descriu, a l'alta muntanya, un mantell tou amb superfície solta, però no permet classificar amb prou precisió el tipus de neu per al lliscament amb esquís. La quantitat de neu s'hi qualifica de molt variable a escala local i escassa.",
-      "confidence": "baixa",
-      "conditions": []
+      "summary": "El butlletí descriu el mantell com tou i amb superfície solta. No especifica prou la textura per classificar-la més concretament.",
+      "confidence": "alta",
+      "conditions": [
+        {
+          "snow_type": "desconeguda",
+          "context": "Descripció de la superfície del mantell; no s'hi indica una zona ni una altitud concreta.",
+          "evidence": "El mantell de neu és tou, amb una superfície solta."
+        }
+      ]
     }
   },
   "snow_signals": [

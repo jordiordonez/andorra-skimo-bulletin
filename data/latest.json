@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
   "bulletin": {
-    "timestamp_scraping": "2026-12-27T08:55:09.530670+00:00",
+    "timestamp_scraping": "2026-12-27T15:15:50.305595+00:00",
     "url": "https://www.meteo.ad/estatneu",
     "metadata": {
-      "data_elaboracio": "26/12/2026 16:00",
-      "valid_fins": "27/12/2026",
-      "propera_actualitzacio": "27/12/2026 16:00",
-      "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1694.pdf",
-      "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_26122026160014.jpg"
+      "data_elaboracio": "27/12/2026 16:00",
+      "valid_fins": "28/12/2026",
+      "propera_actualitzacio": "28/12/2026 16:00",
+      "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1696.pdf",
+      "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_27122026160017.jpg"
     },
     "zones": {
       "zona_nord": {
@@ -181,41 +181,35 @@
     },
     "espais_protegits": {
       "Sorteny": {
-        "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Amb l´augment del vent es formaran noves plaques de neu ventada i la visibilitat disminuirà diumenge. Dilluns el temps tornarà a ser més estable.. Les condicions de neu per esquiar encara són molt precàries o insuficients.",
-        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_26122026160014.jpg"
+        "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Dilluns el temps tornarà a ser més estable. Les condicions de neu per esquiar encara són molt precàries o insuficients.",
+        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_27122026160017.jpg"
       },
       "Comapedrosa": {
-        "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. El nou episodi de vent tornarà a crear noves acumulacions de neu ventada als vessants sud. Les opcions per fer esquí de muntanya encara són molt limitades o gairebé inexistents.",
-        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_26122026160015.jpg"
+        "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. El nou episodi de vent torna a crear noves acumulacions de neu ventada als vessants sud. Les opcions per fer esquí de muntanya encara són molt limitades o gairebé inexistents.",
+        "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_27122026160017.jpg"
       },
       "Madriu-Perafita-Claror": {
         "descripcio": "Les acumulacions rocalloses típiques de la vall encara no han quedat tapades i encara no es pot circular amb esquís. Les condicions d´estabilitat de la neu, quant a plaques de vent, són les mateixes que a Sorteny i el Comapedrosa.",
         "mapa_url": null
       }
     },
-    "estabilitat_text": "A partir del matí, amb la neu recent i el vent de moderat a fort , es formaran plaques de vent de mida petita especialment als vessants prop de les carenes orientats a sud-est , sud i sud-oest. A les zones obagues i protegides del vent a la part basal del mantell de neu hi ha capes febles de cristalls grossos. Les allaus poden ser desencadenades fins i tot al pas d'un sol muntanyenc , però majoritàriament mantenir petites dimensions. Els indrets perillosos són difícils de reconèixer amb mala visibilitat. Aquests indrets perillosos es troben sobretot als vessants inclinats sud-oest a sud-oest pel sud i també a l'entrada de canals i cubetes.",
-    "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. El vent serà de moderat a fort en una zona àmplia. El mantell de neu és tou, amb una superfície solta. Si és possible les excursions haurien de limitar-se a terreny moderadament inclinat.",
+    "estabilitat_text": "Les plaques de vent majoritàriament de mida petita del diumenge haurien de ser avaluades amb cautela sobretot en vessants on hi ha perill de caiguda. A les zones obagues i protegides del vent a la part basal del mantell de neu hi ha capes febles de cristalls grossos. Les allaus poden ser desencadenades fins i tot al pas d'un sol muntanyenc, però majoritàriament mantenir petites dimensions. Els indrets perillosos es troben sobretot als vessants inclinats sud-oest a sud-oest pel sud i també a l'entrada de canals i cubetes.",
+    "qualitat_neu_text": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. El vent ha estat de moderat a fort en una zona àmplia. Si és possible les excursions haurien de limitar-se a terreny moderadament inclinat.",
     "validation": {
       "status": "ok",
       "warnings": []
     },
     "snow_quality": {
-      "source_hash": "1c218d18dda12bf4d7661f8349df56cd9e97274b74f4fe3931c3bb3ade2f6840",
-      "source_date": "26/12/2026 16:00",
+      "source_hash": "2f4ac106e54a5d2e405204cd403ab96fc2b5986da8654a6a5be3820bbf301e8a",
+      "source_date": "27/12/2026 16:00",
       "model": "gpt-6-luna",
       "prompt_version": "1",
       "status": "ok",
-      "generated_at": "2026-12-26T15:00:52.983369+00:00",
+      "generated_at": "2026-12-27T15:15:52.790848+00:00",
       "analysis": {
-        "summary": "El butlletí descriu el mantell com tou i amb superfície solta. No especifica prou la textura per classificar-la més concretament.",
-        "confidence": "alta",
-        "conditions": [
-          {
-            "snow_type": "desconeguda",
-            "context": "Descripció de la superfície del mantell; no s'hi indica una zona ni una altitud concreta.",
-            "evidence": "El mantell de neu és tou, amb una superfície solta."
-          }
-        ]
+        "summary": "El text indica poca neu i una quantitat molt variable a escala local en cotes altes i a l’alta muntanya, però no descriu la textura ni permet valorar la qualitat per esquiar.",
+        "confidence": "baixa",
+        "conditions": []
       }
     },
     "snow_signals": [
@@ -226,12 +220,6 @@
           "min": 2300
         },
         "evidence": "En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local."
-      },
-      {
-        "quality": "bona",
-        "reason": "mantell tou",
-        "scope": {},
-        "evidence": "El mantell de neu és tou, amb una superfície solta."
       }
     ]
   },
@@ -245,8 +233,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -284,8 +272,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -297,9 +285,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 4
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 3
     },
     {
       "route_index_global": 5,
@@ -323,9 +311,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 7,
@@ -336,9 +324,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 8,
@@ -349,8 +337,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -362,9 +350,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 10,
@@ -375,9 +363,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 11,
@@ -388,8 +376,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -401,9 +389,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 4
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 3
     },
     {
       "route_index_global": 13,
@@ -414,8 +402,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -427,9 +415,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "ben_nevada",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 5
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 4
     },
     {
       "route_index_global": 15,
@@ -518,8 +506,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -531,8 +519,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -544,9 +532,9 @@
       "perill_grau": 1,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 24,
@@ -557,9 +545,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 25,
@@ -570,8 +558,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -583,8 +571,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -596,9 +584,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 28,
@@ -609,9 +597,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 29,
@@ -622,9 +610,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 4
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 3
     },
     {
       "route_index_global": 30,
@@ -635,8 +623,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -648,8 +636,8 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "ben_nevada",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 3
     },
     {
@@ -661,8 +649,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -674,9 +662,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 34,
@@ -687,8 +675,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -700,8 +688,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -713,8 +701,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -739,8 +727,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -752,8 +740,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -765,8 +753,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -778,8 +766,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -791,9 +779,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 43,
@@ -804,8 +792,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -830,8 +818,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -869,9 +857,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 49,
@@ -921,9 +909,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 53,
@@ -947,8 +935,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -973,8 +961,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1012,8 +1000,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1038,8 +1026,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1090,8 +1078,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1103,9 +1091,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 67,
@@ -1116,9 +1104,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 68,
@@ -1129,9 +1117,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 69,
@@ -1142,8 +1130,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1155,8 +1143,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1168,8 +1156,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1181,8 +1169,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1220,8 +1208,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1233,8 +1221,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1246,9 +1234,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 78,
@@ -1259,8 +1247,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1285,8 +1273,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1298,8 +1286,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1324,8 +1312,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1337,8 +1325,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1363,8 +1351,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1376,9 +1364,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 88,
@@ -1389,9 +1377,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 89,
@@ -1402,9 +1390,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 90,
@@ -1467,9 +1455,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 95,
@@ -1480,9 +1468,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 96,
@@ -1493,8 +1481,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1506,8 +1494,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1519,9 +1507,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 99,
@@ -1532,9 +1520,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 100,
@@ -1545,8 +1533,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1558,8 +1546,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1571,8 +1559,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1584,9 +1572,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 104,
@@ -1597,9 +1585,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 105,
@@ -1610,9 +1598,9 @@
       "perill_grau": 2,
       "seguretat": "normal",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 4
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 3
     },
     {
       "route_index_global": 106,
@@ -1623,9 +1611,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 107,
@@ -1636,8 +1624,8 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "sense",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1649,9 +1637,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 109,
@@ -1675,8 +1663,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1701,8 +1689,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1714,9 +1702,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 2
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 1
     },
     {
       "route_index_global": 114,
@@ -1727,9 +1715,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 115,
@@ -1740,8 +1728,8 @@
       "perill_grau": 2,
       "seguretat": "no",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
+      "qualitat": null,
+      "qualitat_motius": "",
       "estrelles": 0
     },
     {
@@ -1753,9 +1741,9 @@
       "perill_grau": 1,
       "seguretat": "normal",
       "neu": "justa",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 117,
@@ -1779,9 +1767,9 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     },
     {
       "route_index_global": 119,
@@ -1805,10 +1793,10 @@
       "perill_grau": 2,
       "seguretat": "extra",
       "neu": "suficient",
-      "qualitat": "bona",
-      "qualitat_motius": "mantell tou",
-      "estrelles": 3
+      "qualitat": null,
+      "qualitat_motius": "",
+      "estrelles": 2
     }
   ],
-  "source_date": "26/12/2026"
+  "source_date": "27/12/2026"
 }

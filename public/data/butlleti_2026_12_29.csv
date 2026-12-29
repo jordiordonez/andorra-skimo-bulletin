@@ -1,0 +1,122 @@
+route_index_global,rating_neu,rating_perill,rating_vent,rating_final,perill_grau,seguretat,neu,qualitat,qualitat_motius,estrelles
+0,0,3,SE,0.0,1,extra,sense,,,0
+1,5,3,,3.0,1,normal,ben_nevada,irregular,mantell molt variable,4
+2,2,3,,2.0,1,normal,justa,irregular,mantell molt variable,2
+3,2,3,,2.0,1,normal,justa,,,2
+4,4,4,S+SE,3.5,1,normal,suficient,,,3
+5,5,3,SW,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+6,4,3,S+SE,2.5,1,normal,suficient,,,3
+7,2,4,,2.0,1,normal,justa,,,2
+8,2,3,,2.0,1,normal,justa,,,2
+9,2,3,,2.0,1,normal,justa,,,2
+10,2,3,,2.0,1,normal,justa,,,2
+11,0,3,S+E,0.0,1,extra,sense,,,0
+12,4,4,S,3.5,1,normal,suficient,,,3
+13,0,3,SW,0.0,1,normal,sense,,,0
+14,5,4,,4.0,1,normal,ben_nevada,,,4
+15,5,3,S+SW,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+16,4,3,S+SE+E,2.5,1,extra,suficient,irregular,mantell molt variable,2
+17,5,3,E,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+18,5,3,S+SE,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+19,5,4,E,3.5,1,normal,ben_nevada,irregular,mantell molt variable,4
+20,5,3,S+E,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+21,0,3,S+E,0.0,1,normal,sense,,,0
+22,3,3,S+E,2.5,1,extra,suficient,,,2
+23,2,3,,2.0,1,normal,justa,,,2
+24,2,3,,2.0,1,normal,justa,,,2
+25,0,3,SE+S,0.0,1,extra,sense,,,0
+26,0,3,SE,0.0,1,normal,sense,,,0
+27,2,4,,2.0,1,normal,justa,,,2
+28,2,3,,2.0,1,normal,justa,,,2
+29,0,4,SW,0.0,1,normal,sense,,,0
+30,0,3,SE,0.0,1,extra,sense,,,0
+31,5,3,,3.0,1,normal,ben_nevada,,,4
+32,0,3,E+S,0.0,1,extra,sense,,,0
+33,2,4,,2.0,1,normal,justa,,,2
+34,0,3,S,0.0,1,extra,sense,,,0
+35,0,3,SE,0.0,1,extra,sense,,,0
+36,0,3,,0.0,1,normal,sense,,,0
+37,5,3,SE,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+38,0,3,E+S,0.0,1,extra,sense,,,0
+39,0,3,S,0.0,1,extra,sense,,,0
+40,0,3,S,0.0,1,extra,sense,,,0
+41,2,3,,2.0,1,normal,justa,,,2
+42,3,3,,3.0,1,normal,suficient,,,3
+43,0,3,,0.0,1,normal,sense,,,0
+44,5,3,,3.0,1,normal,ben_nevada,irregular,mantell molt variable,4
+45,0,3,E+S,0.0,1,extra,sense,,,0
+46,5,3,E+S,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+47,5,3,SW,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+48,2,3,,2.0,1,normal,justa,,,2
+49,4,3,S,2.5,1,extra,suficient,irregular,mantell molt variable,2
+50,0,3,SW,0.0,1,extra,sense,irregular,mantell molt variable,0
+51,0,3,S+SW,0.0,1,extra,sense,irregular,mantell molt variable,0
+52,4,3,,3.0,1,normal,suficient,,,3
+53,0,3,S+SW,0.0,1,extra,sense,irregular,mantell molt variable,0
+54,2,3,,2.0,1,normal,justa,,,2
+55,4,3,S+SE,2.5,1,extra,suficient,irregular,mantell molt variable,2
+56,0,3,S+SE,0.0,1,extra,sense,,,0
+57,4,3,SW,2.5,1,normal,suficient,irregular,mantell molt variable,3
+58,0,3,S,0.0,1,extra,sense,irregular,mantell molt variable,0
+59,0,3,SW,0.0,1,normal,sense,,,0
+60,5,3,SW,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+61,0,3,S+SE+SW,0.0,1,extra,sense,,,0
+62,4,3,S,2.5,1,extra,suficient,irregular,mantell molt variable,2
+63,4,3,S+SE,2.5,1,extra,suficient,irregular,mantell molt variable,2
+64,0,3,S+SW,0.0,1,extra,sense,irregular,mantell molt variable,0
+65,0,3,S+SW,0.0,1,extra,sense,,,0
+66,2,3,,2.0,1,normal,justa,,,2
+67,2,3,,2.0,1,normal,justa,,,2
+68,2,3,,2.0,1,normal,justa,,,2
+69,0,3,S,0.0,1,extra,sense,,,0
+70,0,3,SW+S,0.0,1,extra,sense,,,0
+71,0,3,S+SE,0.0,1,extra,sense,,,0
+72,0,3,E+S,0.0,1,extra,sense,,,0
+73,4,3,S+SE,2.5,1,extra,suficient,irregular,mantell molt variable,2
+74,5,3,E,2.5,1,normal,ben_nevada,irregular,mantell molt variable,4
+75,0,3,,0.0,1,normal,sense,,,0
+76,0,3,S,0.0,1,extra,sense,,,0
+77,4,3,S+SE,2.5,1,normal,suficient,,,3
+78,0,3,E+SE+SW,0.0,1,extra,sense,,,0
+79,4,3,S+SE,2.5,1,extra,suficient,irregular,mantell molt variable,2
+80,0,3,S,0.0,1,extra,sense,,,0
+81,0,3,S+SE,0.0,1,extra,sense,,,0
+82,5,3,,3.0,1,normal,ben_nevada,irregular,mantell molt variable,4
+83,2,3,,2.0,1,normal,justa,,,2
+84,0,3,S+SE+SW,0.0,1,extra,sense,,,0
+85,5,4,SW,3.5,1,normal,ben_nevada,irregular,mantell molt variable,4
+86,0,3,SW+S+SE,0.0,1,extra,sense,,,0
+87,2,3,,2.0,1,normal,justa,,,2
+88,0,3,SW,0.0,1,normal,sense,,,0
+89,3,3,S+SW,2.5,1,normal,suficient,,,3
+90,2,3,,2.0,1,normal,justa,irregular,mantell molt variable,2
+91,5,3,SE,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+92,2,4,S,1.5,1,normal,justa,irregular,mantell molt variable,2
+93,3,3,E+S,2.5,1,extra,suficient,irregular,mantell molt variable,2
+94,1,4,,1.0,1,normal,justa,,,2
+95,0,3,S,0.0,1,normal,sense,,,0
+96,4,3,SW,2.5,1,extra,suficient,,,2
+97,0,3,S,0.0,1,extra,sense,,,0
+98,0,3,SE,0.0,1,normal,sense,,,0
+99,0,3,SE,0.0,1,normal,sense,,,0
+100,4,3,SW,2.5,1,extra,suficient,,,2
+101,0,3,E,0.0,1,extra,sense,,,0
+102,0,3,SW+S,0.0,1,extra,sense,,,0
+103,2,4,,2.0,1,normal,justa,,,2
+104,0,3,S,0.0,1,normal,sense,,,0
+105,4,4,S+SE,3.5,1,normal,suficient,,,3
+106,4,3,S+SW,2.5,1,normal,suficient,,,3
+107,0,4,S,0.0,1,normal,sense,,,0
+108,0,3,S,0.0,1,normal,sense,,,0
+109,5,3,S,2.5,1,extra,ben_nevada,irregular,mantell molt variable,3
+110,0,3,S+SW,0.0,1,extra,sense,,,0
+111,5,3,S,2.5,1,normal,ben_nevada,irregular,mantell molt variable,4
+112,0,3,E,0.0,1,extra,sense,,,0
+113,0,3,S+SW+E,0.0,1,normal,sense,,,0
+114,0,4,,0.0,1,normal,sense,,,0
+115,0,3,E+SE,0.0,1,extra,sense,,,0
+116,2,4,,2.0,1,normal,justa,,,2
+117,2,3,S+E,1.5,1,extra,justa,irregular,mantell molt variable,1
+118,2,3,,2.0,1,normal,justa,,,2
+119,5,3,S,2.5,1,normal,ben_nevada,irregular,mantell molt variable,4
+120,0,3,S,0.0,1,normal,sense,,,0

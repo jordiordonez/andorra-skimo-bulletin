@@ -32,7 +32,9 @@ export default function RouteProfile({ detail, onHover, pointer }) {
   const frame = useRef(null);
   const [width, setWidth] = useState(0);
   const [terrain, setTerrain] = useState({ status: "loading", index: [] });
-  const [chosen, setChosen] = useState(() => defaultTrailIndex(detail.trails));
+  const [chosen, setChosen] = useState(() =>
+    defaultTrailIndex(detail.trails, detail.departure),
+  );
   const [cursor, setCursor] = useState(null);
   useEffect(() => {
     let alive = true;
@@ -289,6 +291,8 @@ export default function RouteProfile({ detail, onHover, pointer }) {
         exagerada.
         {profile.estimated > 0 &&
           ` AR+I no publica l’altitud de ${profile.estimated} ${profile.estimated === 1 ? "punt" : "punts"} d’aquest traçat: s’ha estimat entre els punts veïns.`}
+        {detail.dem_altitudes > 0 &&
+          ` AR+I no publica l’altitud de ${detail.dem_altitudes} ${detail.dem_altitudes === 1 ? "punt" : "punts"} d’aquesta ruta: s’ha pres del model d’elevació ASTER GDEM (malla de 30 m), amb un error habitual de menys de 10 m.`}
       </p>
     </div>
   );

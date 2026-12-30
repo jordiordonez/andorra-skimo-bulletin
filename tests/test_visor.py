@@ -92,5 +92,32 @@ class VisorCopyTest(unittest.TestCase):
             self.assertEqual([p.name for p in Path(folder).iterdir()], ['visor'])
 
 
+class AltitudeFillTest(unittest.TestCase):
+    def route(self):
+        line = {'type': 'LineString', 'coordinates': [[1.5, 42.5, 2000.0], [1.51, 42.51, 0], [1.52, 42.52]]}
+        return {'code': 'TST01', 'trails': [{'main': True, 'down': False, 'geometry': line}]}
+
+    def test_only_points_without_altitude_take_the_model_altitude(self):
+        import fill_altitudes as fill
+        cache = {'1.500000,42.500000': 1111.0, '1.510000,42.510000': 2100.5}
+        route = self.route()
+        self.assertEqual(fill.apply_cache(route, cache), 1)
+        points = route['trails'][0]['geometry']['coordinates']
+        self.assertEqual(points[0][2], 2000.0)  # AR+I's altitude is kept
+        self.assertEqual(points[1], [1.51, 42.51, 2100.5])
+        self.assertEqual(len(points[2]), 2)  # unknown to the model too: left as it was
+        self.assertEqual(route['dem_altitudes'], 1)
+        self.assertEqual(len(fill.missing_points(route)), 1)
+        # A second pass counts the same point and changes nothing.
+        self.assertEqual(fill.apply_cache(route, cache), 1)
+        self.assertEqual(points[1], [1.51, 42.51, 2100.5])
+
+    def test_a_route_with_nothing_to_fill_is_not_marked(self):
+        import fill_altitudes as fill
+        route = self.route()
+        self.assertEqual(fill.apply_cache(route, {}), 0)
+        self.assertNotIn('dem_altitudes', route)
+
+
 if __name__ == '__main__':
     unittest.main()

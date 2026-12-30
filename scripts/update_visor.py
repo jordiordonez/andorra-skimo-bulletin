@@ -27,6 +27,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+import fill_altitudes
+
 # Public anonymous read credential embedded by visor.allaus.ad (not a private
 # account key). Source inspected 2026-12-11: /assets/index-bdd1ac6e.js.
 VISOR_API = "https://fqtehorsnyympjzzlrxr.supabase.co/rest/v1/"
@@ -303,6 +305,11 @@ def main() -> int:
     except VisorError as error:
         print(f"ERROR: {error}. The previous copy is kept.", file=sys.stderr)
         return 1
+    # Altitudes AR+I does not publish, from the elevation model (no network
+    # here: fill_altitudes.py fetches the ones that are not known yet).
+    known = fill_altitudes.load_cache()
+    for route in routes:
+        fill_altitudes.apply_cache(route, known)
     retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_copy(routes, terrain, args.output, retrieved_at)
     for message in skipped:

@@ -42,6 +42,11 @@ jobs:
     - name: Copy routes, waypoints and terrain from the public Visor
       run: python3 scripts/update_visor.py
 
+    # Points AR+I publishes without altitude take it from an elevation model.
+    # If the service is down the points stay without altitude, as before.
+    - name: Fill the altitudes AR+I does not publish
+      run: python3 scripts/fill_altitudes.py
+
     # The ATES class of each route is AR+I's: copy it into routes.csv before
     # the check below, which fails if any route keeps another class.
     - name: Take each route's ATES class from the copy
@@ -62,7 +67,7 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add public/data/visor public/data/routes.csv src/data/minimap.json
+        git add public/data/visor public/data/routes.csv src/data/minimap.json scripts/altitude_fill.json
         if git diff --staged --quiet; then
           echo "No changes to commit"
         else

@@ -6,6 +6,8 @@ import {
   defaultTrailIndex,
   isDescent,
   joinTrails,
+  orderTrails,
+  departureAltitude,
   gradeLengths,
   gradeRuns,
   metresBetween,
@@ -189,20 +191,75 @@ test("the profile opens on the main ascent, also when AR+I lists a descent first
   assert.ok(line[0][2] < line.at(-1)[2]);
 });
 
-test("no route opens on a trail that starts above the lowest ascent (GRC08)", () => {
+test("every route opens on the ascent that leaves its starting point", () => {
   const folder = "public/data/visor/routes";
-  const illa = JSON.parse(readFileSync(`${folder}/GRC08.json`, "utf8"));
-  assert.equal(defaultTrailIndex(illa.trails), 1);
+  const read = (code) => JSON.parse(readFileSync(`${folder}/${code}.json`, "utf8"));
+  const opens = (code) => {
+    const route = read(code);
+    const trails = orderTrails(joinTrails(route.trails), route.departure);
+    assert.equal(defaultTrailIndex(trails, route.departure), 0, code);
+    return Math.round(trails[0].geometry.coordinates[0][2]);
+  };
+  assert.equal(departureAltitude("Refugi de l'Illa, a 2.488m"), 2488);
+  assert.equal(departureAltitude("Bordes d’Envalira, a 2 010 m"), 2010);
+  assert.equal(departureAltitude("Soldeu"), null);
+  assert.equal(opens("GRC08"), 2106); // Grau Roig, not the way back
+  assert.equal(opens("MON01"), 1919); // Montaup car park, not the summit ridge
+  assert.equal(opens("ILL04"), 2485); // the hut, not a later ascent that starts lower
+  assert.equal(opens("ILL05"), 2485);
   for (const file of readdirSync(folder)) {
-    const { code, trails } = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
-    const start = (trail) =>
-      trail.geometry.coordinates.find((point) => point[2] > 0)?.[2] ?? Infinity;
-    const chosen = trails[defaultTrailIndex(trails)];
-    assert.equal(chosen.down, false, code);
-    for (const trail of trails)
-      if (trail.main && !trail.down)
-        assert.ok(start(chosen) <= start(trail), code);
+    const route = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
+    const trails = orderTrails(joinTrails(route.trails), route.departure);
+    assert.equal(isDescent(trails[0]), false, route.code);
+    assert.equal(trails.length, joinTrails(route.trails).length, route.code);
+    // Within 150 m of the altitude AR+I writes for the starting point.
+    const written = departureAltitude(route.departure);
+    const start = trails[0].geometry.coordinates[0][2];
+    if (written !== null && start > 0)
+      assert.ok(Math.abs(start - written) < 150, `${route.code}: ${start} / ${written}`);
   }
+});
+
+test("trails follow the route: each one starts where the last one ended", () => {
+  const read = (code) =>
+    JSON.parse(readFileSync(`public/data/visor/routes/${code}.json`, "utf8"));
+  const sequence = (code) => {
+    const route = read(code);
+    return orderTrails(joinTrails(route.trails), route.departure).map((trail) => {
+      const line = trail.geometry.coordinates;
+      return `${isDescent(trail) ? "B" : "P"}${Math.round(line[0][2])}>${Math.round(line.at(-1)[2])}`;
+    });
+  };
+  const chained = (code) => {
+    const route = read(code);
+    const trails = orderTrails(joinTrails(route.trails), route.departure);
+    return trails.slice(1).every(
+      (trail, i) =>
+        metresBetween(trails[i].geometry.coordinates.at(-1), trail.geometry.coordinates[0]) < 30,
+    );
+  };
+  assert.ok(chained("ILL04"));
+  assert.ok(chained("ILL05"));
+  assert.deepEqual(sequence("ILL04").map((x) => x[0]).join(""), "PBPBPB");
+  assert.deepEqual(sequence("ILL05").map((x) => x[0]).join(""), "PBPB");
+  // Pic dels Llacs: up, then the descent from the top down, variants together.
+  assert.deepEqual(sequence("PAL06"), [
+    "P2076>2688", "B2688>2627", "B2627>2387", "B2627>2387", "B2387>2307",
+  ]);
+});
+
+test("altitudes are plausible and the ones from the elevation model are counted", () => {
+  let fromModel = 0;
+  for (const file of readdirSync("public/data/visor/routes")) {
+    const route = JSON.parse(readFileSync(`public/data/visor/routes/${file}`, "utf8"));
+    for (const trail of route.trails)
+      for (const point of trail.geometry.coordinates)
+        // 0 is AR+I's "no altitude": allowed if the elevation service was down.
+        assert.ok(!point[2] || (point[2] > 800 && point[2] < 3000), route.code);
+    fromModel += route.dem_altitudes || 0;
+    assert.equal(Boolean(route.dem_altitudes), Boolean(route.dem_source), route.code);
+  }
+  assert.ok(fromModel > 0);
 });
 
 test("a trail that clearly goes down is a descent whatever AR+I marks", () => {

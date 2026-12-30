@@ -138,6 +138,8 @@ export function niceTicks(low, high, count = 4) {
 // as ascents (ENV02, GRC08, VDR05): when the altitudes of both ends differ by
 // more than this, they decide; otherwise (loops, missing altitudes) AR+I does.
 export const DIRECTION_THRESHOLD = 50;
+// Two trails meet when one ends this close (metres) to where the other starts.
+export const JOINT_TOLERANCE = 30;
 export function isDescent(trail) {
   const altitudes = (trail.geometry?.coordinates || [])
     .map((point) => point[2])
@@ -149,26 +151,39 @@ export function isDescent(trail) {
   return Boolean(trail.down);
 }
 
-// The trail the profile and the GPX open with: the main ascent. AR+I lists a
-// descent first in several routes, and in a few (MON01) a summit ridge comes
-// before the way up: among the ascents, the one that starts lowest is the way
-// out from the car park.
-export function defaultTrailIndex(trails = []) {
-  const startAltitude = (trail) => {
-    const start = trail.geometry?.coordinates?.find((point) => hasAltitude(point[2]));
-    return start ? start[2] : Infinity;
-  };
-  const lowest = (candidates) =>
-    candidates.reduce(
-      (best, index) =>
-        startAltitude(trails[index]) < startAltitude(trails[best]) ? index : best,
-      candidates[0],
-    );
+// The trail the profile and the GPX open with: the main ascent that leaves the
+// starting point. AR+I lists a descent first in several routes and, in a few,
+// a later ascent before the first one. An ascent that starts where another
+// trail ends comes later in the route; among the rest the lowest start is the
+// car park. In a loop every ascent follows something (ILL04): there the one
+// that starts nearest the altitude written in `departure` ("…, a 2.488 m").
+const startAltitude = (trail) => {
+  const start = trail.geometry?.coordinates?.find((point) => hasAltitude(point[2]));
+  return start ? start[2] : Infinity;
+};
+export function departureAltitude(text) {
+  const found = /(\d)[.\s]?(\d{3})\s*m\b/.exec(String(text ?? ""));
+  return found ? Number(found[1] + found[2]) : null;
+}
+export function defaultTrailIndex(trails = [], departure) {
   const indexes = trails.map((_, index) => index);
-  const mainAscents = indexes.filter((i) => trails[i].main && !isDescent(trails[i]));
-  if (mainAscents.length) return lowest(mainAscents);
-  const ascents = indexes.filter((i) => !isDescent(trails[i]));
-  return ascents.length ? lowest(ascents) : 0;
+  let candidates = indexes.filter((i) => trails[i].main && !isDescent(trails[i]));
+  if (!candidates.length) candidates = indexes.filter((i) => !isDescent(trails[i]));
+  if (!candidates.length) return 0;
+  const follows = (index) => {
+    const start = trails[index].geometry?.coordinates?.[0];
+    return trails.some((other, i) => {
+      const end = other.geometry?.coordinates?.at(-1);
+      return i !== index && start && end && metresBetween(end, start) < JOINT_TOLERANCE;
+    });
+  };
+  const heads = candidates.filter((index) => !follows(index));
+  const best = (list, score) =>
+    list.reduce((chosen, index) => (score(index) < score(chosen) ? index : chosen), list[0]);
+  if (heads.length) return best(heads, (index) => startAltitude(trails[index]));
+  const altitude = departureAltitude(departure);
+  if (altitude === null) return candidates[0];
+  return best(candidates, (index) => Math.abs(startAltitude(trails[index]) - altitude));
 }
 
 // AR+I sometimes cuts one way up in pieces (MON01: car park to the first
@@ -176,7 +191,6 @@ export function defaultTrailIndex(trails = []) {
 // that is a single ascent: drop exact repeats and join a trail to the one that
 // continues it, when both are the same kind and nothing else of that kind
 // starts or ends at the joint (a fork stays as separate variants).
-export const JOINT_TOLERANCE = 30;
 export function joinTrails(trails = []) {
   const line = (trail) => trail.geometry.coordinates;
   const kind = (trail) => `${isDescent(trail)}|${Boolean(trail.main)}`;
@@ -223,4 +237,30 @@ export function joinTrails(trails = []) {
       .filter((trail) => trail !== second)
       .map((trail) => (trail === first ? joined : trail));
   }
+}
+
+// Trails in the order they are travelled, so that "Pujada 1, Baixada 1,
+// Pujada 2…" reads like the route: the starting ascent, then whatever starts
+// where the last one ended (variants that leave from the same point together),
+// and what is left over in AR+I's order.
+export function orderTrails(trails = [], departure) {
+  if (trails.length < 2) return trails;
+  const line = (trail) => trail.geometry.coordinates;
+  let left = [...trails];
+  const ordered = [];
+  const take = (group) => {
+    ordered.push(...group);
+    left = left.filter((trail) => !group.includes(trail));
+  };
+  take([trails[defaultTrailIndex(trails, departure)]]);
+  let ends = [line(ordered[0]).at(-1)];
+  while (left.length) {
+    const next = left.filter((trail) =>
+      ends.some((end) => metresBetween(end, line(trail)[0]) < JOINT_TOLERANCE),
+    );
+    const group = next.length ? next : [left[0]];
+    take(group);
+    ends = group.map((trail) => line(trail).at(-1));
+  }
+  return ordered;
 }

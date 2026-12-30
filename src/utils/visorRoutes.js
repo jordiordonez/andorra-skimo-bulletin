@@ -1,5 +1,5 @@
 import { normalizeSearch } from "./explorer.js";
-import { joinTrails } from "./profile.js";
+import { joinTrails, orderTrails } from "./profile.js";
 
 // The catalogue, trails, waypoints and ATES terrain of visor.allaus.ad (AR+I)
 // are served from our own copy in public/data/visor, written by
@@ -106,7 +106,7 @@ export async function loadVisorRoute(code) {
     throw new Error("El traçat no està disponible o no té un format vàlid.");
   const detail = {
     ...route,
-    trails: joinTrails(route.trails),
+    trails: orderTrails(joinTrails(route.trails), route.departure),
     // null means "unknown", never "this route has no waypoints".
     waypoints: Array.isArray(route.waypoints) ? route.waypoints : null,
     retrievedAt: route.retrievedAt || retrievedAt,

@@ -1,6 +1,6 @@
 // Builds a GPX 1.1 file from the AR+I route detail already loaded by the dialog.
 // Coordinates arrive as GeoJSON [longitude, latitude, elevation?].
-import { defaultTrailIndex, hasAltitude, isDescent } from "./profile.js";
+import { hasAltitude, isDescent, orderTrails } from "./profile.js";
 
 const escapeXml = (value) =>
   String(value ?? "")
@@ -41,14 +41,9 @@ export function buildGpx(detail) {
     (trail) => trail.geometry?.coordinates?.length >= 2,
   );
   if (!trails.length) throw new Error("La ruta no té cap traçat per exportar.");
-  // Main ascent first: many devices only follow the first track of a file.
-  const first = trails[defaultTrailIndex(trails)];
-  const ordered = [...trails].sort(
-    (a, b) =>
-      Number(b === first) - Number(a === first) ||
-      Number(Boolean(b.main)) - Number(Boolean(a.main)) ||
-      Number(isDescent(a)) - Number(isDescent(b)),
-  );
+  // The ascent that leaves the starting point first (many devices only follow
+  // the first track of a file), then the rest as the route is travelled.
+  const ordered = orderTrails(trails, detail.departure);
   const name = detail.name || "Ruta";
   const waypoints = (detail.waypoints || [])
     .filter(
@@ -93,7 +88,7 @@ ${points}
   <metadata>
     <name>${escapeXml(name)}</name>
     <desc>${escapeXml(
-      `Traçat orientatiu d’Andorra Recerca + Innovació (visor.allaus.ad)${detail.code ? `, ruta ${detail.code}` : ""}. No inclou informació de perill d’allaus ni substitueix el butlletí oficial.`,
+      `Traçat orientatiu d’Andorra Recerca + Innovació (visor.allaus.ad)${detail.code ? `, ruta ${detail.code}` : ""}.${detail.dem_altitudes > 0 ? ` L’altitud de ${detail.dem_altitudes} ${detail.dem_altitudes === 1 ? "punt" : "punts"} que AR+I no publica és del model ASTER GDEM (NASA/METI).` : ""} No inclou informació de perill d’allaus ni substitueix el butlletí oficial.`,
     )}</desc>
     <author>
       <name>Andorra Recerca + Innovació (AR+I)</name>

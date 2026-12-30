@@ -133,3 +133,12 @@ export function niceTicks(low, high, count = 4) {
     ticks.push(Math.round(value * 1000) / 1000);
   return ticks;
 }
+
+// The trail the profile opens on: the main ascent. AR+I lists a descent first
+// in several routes, and a profile that starts at the summit reads as wrong.
+export function defaultTrailIndex(trails = []) {
+  const mainAscent = trails.findIndex((trail) => trail.main && !trail.down);
+  if (mainAscent >= 0) return mainAscent;
+  const ascent = trails.findIndex((trail) => !trail.down);
+  return ascent >= 0 ? ascent : 0;
+}

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import {
   buildProfile,
+  defaultTrailIndex,
   gradeLengths,
   gradeRuns,
   metresBetween,
@@ -168,4 +169,20 @@ test("every copied trail either gives a monotonic profile inside Andorra's altit
   }
   assert.ok(drawn > 150);
   console.log(`profiles drawn: ${drawn}, refused: ${refused}`);
+});
+
+test("the profile opens on the main ascent, also when AR+I lists a descent first", () => {
+  const ascent = { main: true, down: false };
+  const descent = { main: true, down: true };
+  assert.equal(defaultTrailIndex([descent, ascent]), 1);
+  assert.equal(defaultTrailIndex([ascent, descent]), 0);
+  assert.equal(defaultTrailIndex([descent, { main: false, down: false }]), 1);
+  assert.equal(defaultTrailIndex([descent]), 0);
+  const cataperdis = JSON.parse(
+    readFileSync("public/data/visor/routes/ARC05.json", "utf8"),
+  );
+  const first = cataperdis.trails[defaultTrailIndex(cataperdis.trails)];
+  const line = first.geometry.coordinates;
+  assert.equal(first.down, false);
+  assert.ok(line[0][2] < line.at(-1)[2]);
 });

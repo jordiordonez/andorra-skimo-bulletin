@@ -3,6 +3,7 @@ import { loadVisorTerrain } from "../utils/visorRoutes";
 import { TERRAIN, UNCLASSIFIED, terrainIndex, terrainStyle } from "../utils/terrain";
 import {
   buildProfile,
+  defaultTrailIndex,
   gradeLengths,
   gradeRuns,
   nearestSample,
@@ -30,7 +31,7 @@ export default function RouteProfile({ detail, onHover, pointer }) {
   const frame = useRef(null);
   const [width, setWidth] = useState(0);
   const [terrain, setTerrain] = useState({ status: "loading", index: [] });
-  const [chosen, setChosen] = useState(0);
+  const [chosen, setChosen] = useState(() => defaultTrailIndex(detail.trails));
   const [cursor, setCursor] = useState(null);
   useEffect(() => {
     let alive = true;

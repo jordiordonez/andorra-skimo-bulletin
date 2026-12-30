@@ -1,12 +1,12 @@
 {
-  "timestamp_scraping": "2026-12-30T14:23:31.351010+00:00",
+  "timestamp_scraping": "2026-12-30T15:15:51.765842+00:00",
   "url": "https://www.meteo.ad/estatneu",
   "metadata": {
-    "data_elaboracio": "29/12/2026 16:00",
-    "valid_fins": "30/12/2026",
-    "propera_actualitzacio": "30/12/2026 16:00",
-    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1699.pdf",
-    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_29122026160014.jpg"
+    "data_elaboracio": "30/12/2026 16:00",
+    "valid_fins": "31/12/2026",
+    "propera_actualitzacio": "31/12/2026 16:00",
+    "pdf_url": "https://www.meteo.ad/uploads/neu/estatNeu1700.pdf",
+    "mapa_url": "https://www.meteo.ad/images/ico-neu/mapes/mapa_general_30122026160017.jpg"
   },
   "zones": {
     "zona_nord": {
@@ -172,12 +172,12 @@
   },
   "espais_protegits": {
     "Sorteny": {
-      "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Aquesta primera part de la setmana el temps és estable, amb forts contrastos entre obagues i solanes. Les condicions de neu per esquiar encara són molt precàries o insuficients.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_29122026160014.jpg"
+      "descripcio": "Les successives nevades acompanyades de vent han deixat algunes acumulacions de neu ventada als vessants sud. Aquestes acumulacions poden reposar a sobre d´algunes capes febles sensibles a sobrecàrregues. Tot i el canvi de temps, de moment, la nevada serà molt minsa i no canviaran les condicions d´estabilitat. Hi ha forts contrastos entre obagues i solanes, amb neu dura als vessants assolellats i neu pols als obacs. Les condicions de neu per esquiar encara són molt precàries.",
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_sorteny_30122026160017.jpg"
     },
     "Comapedrosa": {
       "descripcio": "Les parts baixes del Parc natural encara hi ha poca neu, mentre que a les parts altes el vent ha deixat els vessants nord molt escombrats. El nou episodi de vent torna a crear noves acumulacions de neu ventada als vessants sud. Les opcions per fer esquí de muntanya encara són molt limitades o gairebé inexistents.",
-      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_29122026160014.jpg"
+      "mapa_url": "https://www.meteo.ad/Images/ico-neu/mapes/mapa_comapedrosa_30122026160017.jpg"
     },
     "Madriu-Perafita-Claror": {
       "descripcio": "Les acumulacions rocalloses típiques de la vall encara no han quedat tapades i encara no es pot circular amb esquís. Les condicions d´estabilitat de la neu, quant a plaques de vent, són les mateixes que a Sorteny i el Comapedrosa.",
@@ -185,26 +185,41 @@
     }
   },
   "estabilitat_text": "Les plaques de vent de mida petita del diumenge poden desencadenar-se de manera aïllada i en general només per sobrecàrregues fortes en vessants de pendent extrem orientats a sud-est, sud i sud-oest per sobre dels 2300 m aproximadament , especialment als seus marges. A les zones protegides del vent a la part central del mantell de neu hi ha capes febles de cristalls facetats. Els indrets perillosos es troben sobretot als vessants inclinats sud-oest a sud-oest pel sud i també a l'entrada de canals i cubetes.",
-  "qualitat_neu_text": "La superfície del mantell de neu es regelarà per formar una crosta portant. En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. Si és possible les excursions haurien de limitar-se a terreny moderadament inclinat. Les condicions per les excursions són primaverals.",
+  "qualitat_neu_text": "La superfície del mantell de neu es regelarà per formar una crosta portant. Això es dona en vessants assolellats. Als vessants obacs, per sota dels 2100 m aproximadament : la part superior del mantell és tova , amb una superfície trasformada a cristalls facetats. En cotes altes i a l'alta muntanya la quantitat de neu és molt variable a escala local. Hi ha poca neu. Les condicions són molt precàries. El dijous caurà una mica de neu sobretot al nord.",
   "validation": {
     "status": "ok",
     "warnings": []
   },
   "snow_quality": {
-    "source_hash": "92baa97d5a098e974bf4579036351493f11391d5395c1381d28894db91d9be12",
-    "source_date": "29/12/2026 16:00",
+    "source_hash": "716928af7ac6d3a7b117911b79585aa51cd0ec96ca5769c5d676c3500129faab",
+    "source_date": "30/12/2026 16:00",
     "model": "gpt-6-luna",
     "prompt_version": "1",
     "status": "ok",
-    "generated_at": "2026-12-29T15:00:57.248087+00:00",
+    "generated_at": "2026-12-30T15:15:55.485009+00:00",
     "analysis": {
-      "summary": "El text preveu que la superfície del mantell es regelarà i formarà una crosta portant; no concreta quan ni on. Les referències a poca neu i a condicions primaverals no descriuen prou la textura per valorar-la més enllà d’això.",
-      "confidence": "mitjana",
+      "summary": "La superfície del mantell es regelarà i formarà una crosta portant als vessants assolellats. Als vessants obacs per sota d’uns 2100 m, la part superior és tova i la superfície està transformada a cristalls facetats. Per al dijous, el text preveu una mica de neu sobretot al nord; no descriu com afectarà el lliscament.",
+      "confidence": "alta",
       "conditions": [
         {
           "snow_type": "crosta",
-          "context": "Previsió; no s’hi especifiquen hora ni zona.",
-          "evidence": "La superfície del mantell de neu es regelarà per formar una crosta portant."
+          "context": "Vessants assolellats; el text descriu que la superfície es regelarà.",
+          "evidence": "La superfície del mantell de neu es regelarà per formar una crosta portant. Això es dona en vessants assolellats."
+        },
+        {
+          "snow_type": "variable",
+          "context": "Vessants obacs per sota d’uns 2100 m; part superior tova i superfície transformada a cristalls facetats.",
+          "evidence": "Als vessants obacs, per sota dels 2100 m aproximadament : la part superior del mantell és tova , amb una superfície trasformada a cristalls facetats."
+        },
+        {
+          "snow_type": "transformada",
+          "context": "Vessants obacs per sota d’uns 2100 m; la superfície presenta cristalls facetats.",
+          "evidence": "la part superior del mantell és tova , amb una superfície trasformada a cristalls facetats."
+        },
+        {
+          "snow_type": "desconeguda",
+          "context": "Previsió per al dijous, sobretot al nord; no s’especifica la qualitat de la neu que caurà.",
+          "evidence": "El dijous caurà una mica de neu sobretot al nord."
         }
       ]
     }

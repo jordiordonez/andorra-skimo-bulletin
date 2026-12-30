@@ -134,11 +134,39 @@ export function niceTicks(low, high, count = 4) {
   return ticks;
 }
 
-// The trail the profile opens on: the main ascent. AR+I lists a descent first
-// in several routes, and a profile that starts at the summit reads as wrong.
+// Whether a trail is a descent. AR+I marks a few trails that clearly go down
+// as ascents (ENV02, GRC08, VDR05): when the altitudes of both ends differ by
+// more than this, they decide; otherwise (loops, missing altitudes) AR+I does.
+export const DIRECTION_THRESHOLD = 50;
+export function isDescent(trail) {
+  const altitudes = (trail.geometry?.coordinates || [])
+    .map((point) => point[2])
+    .filter(hasAltitude);
+  if (altitudes.length >= 2) {
+    const net = altitudes[altitudes.length - 1] - altitudes[0];
+    if (Math.abs(net) > DIRECTION_THRESHOLD) return net < 0;
+  }
+  return Boolean(trail.down);
+}
+
+// The trail the profile and the GPX open with: the main ascent. AR+I lists a
+// descent first in several routes, and in a few (MON01) a summit ridge comes
+// before the way up: among the ascents, the one that starts lowest is the way
+// out from the car park.
 export function defaultTrailIndex(trails = []) {
-  const mainAscent = trails.findIndex((trail) => trail.main && !trail.down);
-  if (mainAscent >= 0) return mainAscent;
-  const ascent = trails.findIndex((trail) => !trail.down);
-  return ascent >= 0 ? ascent : 0;
+  const startAltitude = (trail) => {
+    const start = trail.geometry?.coordinates?.find((point) => hasAltitude(point[2]));
+    return start ? start[2] : Infinity;
+  };
+  const lowest = (candidates) =>
+    candidates.reduce(
+      (best, index) =>
+        startAltitude(trails[index]) < startAltitude(trails[best]) ? index : best,
+      candidates[0],
+    );
+  const indexes = trails.map((_, index) => index);
+  const mainAscents = indexes.filter((i) => trails[i].main && !isDescent(trails[i]));
+  if (mainAscents.length) return lowest(mainAscents);
+  const ascents = indexes.filter((i) => !isDescent(trails[i]));
+  return ascents.length ? lowest(ascents) : 0;
 }

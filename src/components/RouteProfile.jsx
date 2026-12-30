@@ -4,6 +4,7 @@ import { TERRAIN, UNCLASSIFIED, terrainIndex, terrainStyle } from "../utils/terr
 import {
   buildProfile,
   defaultTrailIndex,
+  isDescent,
   gradeLengths,
   gradeRuns,
   nearestSample,
@@ -16,10 +17,10 @@ const km = (metres) => (metres / 1000).toFixed(1).replace(".", ",");
 const metres = (value) => Math.round(value).toLocaleString("ca");
 
 const trailLabel = (trail, index, trails) => {
-  const kind = trail.down ? "Baixada" : trail.main ? "Pujada" : "Variant";
-  const same = trails.filter(
-    (other) => other.down === trail.down && other.main === trail.main,
-  );
+  const kindOf = (item) =>
+    isDescent(item) ? "Baixada" : item.main ? "Pujada" : "Variant";
+  const kind = kindOf(trail);
+  const same = trails.filter((other) => kindOf(other) === kind);
   return same.length > 1 ? `${kind} ${same.indexOf(trail) + 1}` : kind;
 };
 

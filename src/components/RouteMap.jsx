@@ -3,6 +3,7 @@ import { loadLeaflet } from "../utils/leafletLoader";
 import { hasPosition, waypointLabel } from "../utils/waypoints";
 import { loadVisorTerrain } from "../utils/visorRoutes";
 import { TERRAIN, terrainStyle } from "../utils/terrain";
+import { isDescent } from "../utils/profile";
 
 // `active` is { id, scroll }: the waypoint chosen in the list (or on the map).
 // `cursor` is [lat, lon]: the position pointed at on the elevation profile.
@@ -64,7 +65,7 @@ export default function RouteMap({
           type: "FeatureCollection",
           features: detail.trails.map((trail) => ({
             type: "Feature",
-            properties: { down: trail.down, main: trail.main },
+            properties: { down: isDescent(trail), main: trail.main },
             geometry: trail.geometry,
           })),
         };

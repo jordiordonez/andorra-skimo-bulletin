@@ -1,6 +1,6 @@
 // Builds a GPX 1.1 file from the AR+I route detail already loaded by the dialog.
 // Coordinates arrive as GeoJSON [longitude, latitude, elevation?].
-import { hasAltitude } from "./profile.js";
+import { defaultTrailIndex, hasAltitude, isDescent } from "./profile.js";
 
 const escapeXml = (value) =>
   String(value ?? "")
@@ -20,7 +20,7 @@ const elevationTag = (value, indent) =>
 
 function trailName(routeName, trail, index, total) {
   if (total === 1) return routeName;
-  const kind = trail.down ? "baixada" : trail.main ? "pujada" : "variant";
+  const kind = isDescent(trail) ? "baixada" : trail.main ? "pujada" : "variant";
   return `${routeName} · ${kind} ${index + 1}`;
 }
 
@@ -42,10 +42,12 @@ export function buildGpx(detail) {
   );
   if (!trails.length) throw new Error("La ruta no té cap traçat per exportar.");
   // Main ascent first: many devices only follow the first track of a file.
+  const first = trails[defaultTrailIndex(trails)];
   const ordered = [...trails].sort(
     (a, b) =>
+      Number(b === first) - Number(a === first) ||
       Number(Boolean(b.main)) - Number(Boolean(a.main)) ||
-      Number(Boolean(a.down)) - Number(Boolean(b.down)),
+      Number(isDescent(a)) - Number(isDescent(b)),
   );
   const name = detail.name || "Ruta";
   const waypoints = (detail.waypoints || [])
@@ -77,7 +79,7 @@ export function buildGpx(detail) {
       .join("\n");
     return `  <trk>
     <name>${escapeXml(trailName(name, trail, index, ordered.length))}</name>
-    <type>${trail.down ? "descent" : "ascent"}</type>
+    <type>${isDescent(trail) ? "descent" : "ascent"}</type>
     <trkseg>
 ${points}
     </trkseg>

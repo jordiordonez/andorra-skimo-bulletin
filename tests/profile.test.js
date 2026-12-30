@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import {
   buildProfile,
   defaultTrailIndex,
+  isDescent,
   gradeLengths,
   gradeRuns,
   metresBetween,
@@ -185,4 +186,38 @@ test("the profile opens on the main ascent, also when AR+I lists a descent first
   const line = first.geometry.coordinates;
   assert.equal(first.down, false);
   assert.ok(line[0][2] < line.at(-1)[2]);
+});
+
+test("no route opens on a trail that starts above the lowest ascent (GRC08)", () => {
+  const folder = "public/data/visor/routes";
+  const illa = JSON.parse(readFileSync(`${folder}/GRC08.json`, "utf8"));
+  assert.equal(defaultTrailIndex(illa.trails), 1);
+  for (const file of readdirSync(folder)) {
+    const { code, trails } = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
+    const start = (trail) =>
+      trail.geometry.coordinates.find((point) => point[2] > 0)?.[2] ?? Infinity;
+    const chosen = trails[defaultTrailIndex(trails)];
+    assert.equal(chosen.down, false, code);
+    for (const trail of trails)
+      if (trail.main && !trail.down)
+        assert.ok(start(chosen) <= start(trail), code);
+  }
+});
+
+test("a trail that clearly goes down is a descent whatever AR+I marks", () => {
+  const trail = (down, ...altitudes) => ({
+    down,
+    geometry: { coordinates: altitudes.map((altitude) => [1.5, 42.5, altitude]) },
+  });
+  assert.equal(isDescent(trail(false, 2568, 2000, 1755)), true);
+  assert.equal(isDescent(trail(true, 1800, 2400)), false);
+  // Loops and trails without altitude keep what AR+I says.
+  assert.equal(isDescent(trail(false, 2106, 2677, 2103)), false);
+  assert.equal(isDescent(trail(true, 2106, 2677, 2103)), true);
+  assert.equal(isDescent(trail(true, 0, 0)), true);
+  const route = (code) =>
+    JSON.parse(readFileSync(`public/data/visor/routes/${code}.json`, "utf8")).trails;
+  assert.deepEqual(route("ENV02").map(isDescent), [false, true]);
+  assert.deepEqual(route("GRC08").map(isDescent), [true, false]);
+  assert.deepEqual(route("VDR05").map(isDescent), [true, false, true]);
 });

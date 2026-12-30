@@ -170,3 +170,57 @@ export function defaultTrailIndex(trails = []) {
   const ascents = indexes.filter((i) => !isDescent(trails[i]));
   return ascents.length ? lowest(ascents) : 0;
 }
+
+// AR+I sometimes cuts one way up in pieces (MON01: car park to the first
+// summit, then the ridge to the second) or repeats a trail. For the visitor
+// that is a single ascent: drop exact repeats and join a trail to the one that
+// continues it, when both are the same kind and nothing else of that kind
+// starts or ends at the joint (a fork stays as separate variants).
+export const JOINT_TOLERANCE = 30;
+export function joinTrails(trails = []) {
+  const line = (trail) => trail.geometry.coordinates;
+  const kind = (trail) => `${isDescent(trail)}|${Boolean(trail.main)}`;
+  const close = (a, b) => metresBetween(a, b) < JOINT_TOLERANCE;
+  let list = trails.filter(
+    (trail, index) =>
+      !trails.some(
+        (other, earlier) =>
+          earlier < index &&
+          kind(other) === kind(trail) &&
+          JSON.stringify(line(other)) === JSON.stringify(line(trail)),
+      ),
+  );
+  for (;;) {
+    let pair = null;
+    for (const first of list) {
+      const end = line(first).at(-1);
+      const same = list.filter((trail) => kind(trail) === kind(first));
+      const next = same.filter(
+        (trail) => trail !== first && close(end, line(trail)[0]),
+      );
+      if (next.length !== 1) continue;
+      const start = line(next[0])[0];
+      const before = same.filter(
+        (trail) => trail !== next[0] && close(line(trail).at(-1), start),
+      );
+      // A loop back to its own start is not a continuation.
+      if (before.length !== 1 || close(line(first)[0], line(next[0]).at(-1)))
+        continue;
+      pair = [first, next[0]];
+      break;
+    }
+    if (!pair) return list;
+    const [first, second] = pair;
+    const joint = close(line(first).at(-1), line(second)[0]) ? 1 : 0;
+    const joined = {
+      ...first,
+      geometry: {
+        ...first.geometry,
+        coordinates: [...line(first), ...line(second).slice(joint)],
+      },
+    };
+    list = list
+      .filter((trail) => trail !== second)
+      .map((trail) => (trail === first ? joined : trail));
+  }
+}

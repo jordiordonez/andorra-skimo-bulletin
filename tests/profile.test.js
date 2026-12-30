@@ -5,6 +5,7 @@ import {
   buildProfile,
   defaultTrailIndex,
   isDescent,
+  joinTrails,
   gradeLengths,
   gradeRuns,
   metresBetween,
@@ -220,4 +221,28 @@ test("a trail that clearly goes down is a descent whatever AR+I marks", () => {
   assert.deepEqual(route("ENV02").map(isDescent), [false, true]);
   assert.deepEqual(route("GRC08").map(isDescent), [true, false]);
   assert.deepEqual(route("VDR05").map(isDescent), [true, false, true]);
+});
+
+test("pieces of one ascent are joined and repeats dropped (MON01), forks are kept", () => {
+  const route = (code) =>
+    JSON.parse(readFileSync(`public/data/visor/routes/${code}.json`, "utf8")).trails;
+  const casamanya = joinTrails(route("MON01"));
+  assert.deepEqual(casamanya.map(isDescent), [false, true, true, true]);
+  const up = casamanya[defaultTrailIndex(casamanya)].geometry.coordinates;
+  assert.equal(Math.round(up[0][2]), 1919);
+  assert.equal(Math.round(up.at(-1)[2]), 2746);
+  assert.equal(up.length, 59 + 29 - 1);
+  // Pic dels Llacs: two ways down between the same points stay apart.
+  assert.equal(joinTrails(route("PAL06")).length, 5);
+  // Nothing changes where there is nothing to join.
+  const cataperdis = route("ARC05");
+  assert.deepEqual(joinTrails(cataperdis), cataperdis);
+  for (const file of readdirSync("public/data/visor/routes")) {
+    const { code } = JSON.parse(
+      readFileSync(`public/data/visor/routes/${file}`, "utf8"),
+    );
+    const before = route(code);
+    const after = joinTrails(before);
+    if (!["MON01", "ARC04"].includes(code)) assert.equal(after.length, before.length, code);
+  }
 });
